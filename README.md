@@ -4,8 +4,9 @@
 
 ## 状态
 
-- [x] `design/00-全书结构设计.md` —— 整书结构设计（v1.0，待确认）
-- [ ] 正文生成（6 篇 39 章 + 附录，约 29 万字 / 53 张 SVG）
+- [x] `design/00-全书结构设计.md` —— 整书结构设计（v1.0）
+- [x] 正文生成（6 篇 39 章 + 前言 + 附录 A–D，264,944 汉字 / 57 张 SVG，校验通过）
+- 合并版：`build/AI-Agent-原理与实践-合并版.md` · 统计：`build/BOOK-STATS.md`（`python3 build/build_book.py --merge` 可重建）
 
 ## 材料来源
 
