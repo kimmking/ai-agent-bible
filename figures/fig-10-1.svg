@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 10-1 评测回流闭环</title>
+  <desc>黄金集→门禁→线上→坏样本→回流转正的环形闭环，未过门禁的改动沿红色虚线回退修复。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+  <rect x="0" y="0" width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 10-1　评测回流闭环：黄金集 → 门禁 → 坏样本 → 修正底座</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">顺时针一圈是正常发布；未过门禁的改动沿红色虚线回退，线上失败沿黄色路径回流变资产。</text>
+
+  <rect x="120" y="120" width="220" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230" y="146" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">黄金集</text>
+  <text x="230" y="168" font-size="10.5" fill="#475569" text-anchor="middle">200 条 · 常态 / 边界 / 对抗分层</text>
+  <rect x="620" y="120" width="220" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="730" y="146" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">回归门禁 CI</text>
+  <text x="730" y="168" font-size="10.5" fill="#475569" text-anchor="middle">退化超 2% 阻断合并</text>
+  <rect x="620" y="300" width="220" height="64" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="730" y="326" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">线上运行</text>
+  <text x="730" y="348" font-size="10.5" fill="#475569" text-anchor="middle">真流量 · 分布漂移</text>
+  <rect x="120" y="300" width="220" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="230" y="326" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">坏样本回流</text>
+  <text x="230" y="348" font-size="10.5" fill="#92400e" text-anchor="middle">评审转正 · 修正底座</text>
+
+  <path d="M340,152 L618,152" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="479" y="140" font-size="11" fill="#475569" text-anchor="middle">每次提交跑集</text>
+  <path d="M730,184 L730,298" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="740" y="246" font-size="11" fill="#475569">放行发布</text>
+  <path d="M620,332 L342,332" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="481" y="320" font-size="11" fill="#475569" text-anchor="middle">差评 / 人工接管 / 客诉</text>
+  <path d="M230,298 L230,186" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="218" y="246" font-size="11" fill="#b45309" text-anchor="end">每周评审转正 · 修提示词 / 库 / 切分</text>
+
+  <path d="M730,118 L730,84 L230,84 L230,118" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)" fill="none"/>
+  <text x="480" y="76" font-size="11" fill="#b91c1c" text-anchor="middle">未过门禁：回退修复后重跑</text>
+
+  <rect x="360" y="222" width="240" height="64" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="480" y="248" font-size="12.5" font-weight="bold" fill="#5b21b6" text-anchor="middle">评测 = (任务集, 评分器, 指标)</text>
+  <text x="480" y="270" font-size="10.5" fill="#6d28d9" text-anchor="middle">通过率 94% · P50 六轮 · $0.014/turn</text>
+
+  <text x="48" y="400" font-size="12" fill="#0f172a">离线门禁管「改对没」，在线监控管「没炸」；坏样本每周转正，护栏随事故一件件变厚。</text>
+  <text x="24" y="424" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+</svg>
