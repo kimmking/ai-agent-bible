@@ -1,0 +1,906 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="kimmking"><meta name="date" content="2026-11-16"><meta name="version" content="v0.1"><title>AI Agent 原理与实践 · 目录</title><style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#1d4ed8;--panel:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"PingFang SC","Songti SC",sans-serif;font-size:14px;line-height:1.6}
+.masthead{padding:32px 40px 22px;border-bottom:2px solid var(--ink);background:linear-gradient(90deg,#eff6ff,#fff 70%)}
+.masthead .bar{height:5px;width:110px;background:linear-gradient(90deg,#1d4ed8,#93c5fd);margin-bottom:18px}
+.masthead h1{font-size:28px;margin:0 0 6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.masthead .meta{color:var(--muted);font-size:13px}
+.masthead .meta b{color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:24px 32px 80px}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:20px}
+#q{flex:1;padding:8px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+button{padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.part{margin:28px 0 12px;border-top:2px solid var(--ink);padding-top:10px}
+.part>.pt{font:700 19px/1.5 -apple-system,"PingFang SC",sans-serif;margin:0 0 10px}
+.part>.pt a{color:var(--ink);text-decoration:none}
+.chapter{margin:14px 0 6px}
+.chapter>.ct{font:600 15px/1.5 -apple-system,"PingFang SC",sans-serif;margin:0}
+.chapter>.ct a{color:var(--accent);text-decoration:none}
+ul{list-style:none;margin:4px 0 10px;padding:0 0 0 18px}
+li{display:flex;align-items:baseline;gap:6px;break-inside:avoid}
+li a{flex:0 1 auto;color:#334155;text-decoration:none;min-width:0}
+li a:hover{color:var(--accent);text-decoration:underline}
+.dots{flex:1 1 auto;border-bottom:1px dotted #cbd5e1;min-width:12px;transform:translateY(-3px)}
+.pg{flex:0 0 42px;text-align:right;color:var(--muted);font:12px/1.5 -apple-system,sans-serif}
+li.sub{padding-left:18px;font-size:12.5px;color:var(--muted)}
+li.sub a{color:#64748b}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media print{
+ @page{size:A4;margin:15mm 14mm}
+ body{font-size:9.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .masthead{padding:0 0 12px}
+ .masthead h1{font-size:18pt}
+ .wrap{max-width:none;margin:0;padding:10px 0 0}
+ .tools,.foot{display:none}
+ .part{break-inside:auto;margin-top:16px}
+ .chapter{margin-top:9px}
+ .part>.pt,.chapter>.ct{break-after:avoid}
+ li{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style></head><body><div class="masthead"><div class="bar"></div><h1>AI Agent 原理与实践 · 目录</h1><div class="meta">作者 <b>kimmking</b>　·　2026-11-16　·　<b>v0.1</b>　·　39 章 / 六篇 / 750 个小节　·　页码对应《AI Agent 原理与实践》PDF（501 页）</div></div>
+<div class="wrap"><div class="tools"><input id="q" placeholder="搜索章节或小节…"><button id="printBtn">打印 / 存为 PDF</button></div>
+<section class="part"><h2 class="pt"><a>前言</a> <span class="pg">P2</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0001">前言</a> <span class="pg">P2</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0002">为什么是「工程化地驾驭模型」</a><span class="dots"></span><span class="pg">P2</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0003">从五部曲到一本书</a><span class="dots"></span><span class="pg">P2</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0004">如何阅读本书</a><span class="dots"></span><span class="pg">P3</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0005">三条约定</a><span class="dots"></span><span class="pg">P4</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-1">第一篇 原理篇</a> <span class="pg">P5</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0006">第 1 章 导论：从用模型到工程化地驾驭模型</a> <span class="pg">P6</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0007">1.1 Agent 到底是什么</a><span class="dots"></span><span class="pg">P6</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0008">1.1.1 模型不是 Agent，Agent 也不是 Prompt</a><span class="dots"></span><span class="pg">P7</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0009">1.2 Agent = 循环 + 一份接口契约</a><span class="dots"></span><span class="pg">P7</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0010">1.2.1 循环：四拍与一个出口</a><span class="dots"></span><span class="pg">P7</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0011">1.2.2 契约：三层含义</a><span class="dots"></span><span class="pg">P7</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0012">1.3 Harness 工程观：为什么用「挽具」这个词</a><span class="dots"></span><span class="pg">P8</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0013">1.3.1 与相邻概念的边界</a><span class="dots"></span><span class="pg">P9</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0014">1.4 五层知识体系</a><span class="dots"></span><span class="pg">P9</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0015">1.5 FinBot：贯穿全书的案例</a><span class="dots"></span><span class="pg">P10</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0016">1.6 全书地图与阅读路线</a><span class="dots"></span><span class="pg">P11</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0017">本章小结</a><span class="dots"></span><span class="pg">P12</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0018">FinBot 实战</a><span class="dots"></span><span class="pg">P11</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0019">延伸阅读</a><span class="dots"></span><span class="pg">P13</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0020">第 2 章 底座：规格驱动与文档工程</a> <span class="pg">P14</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0021">2.1 为什么先写规格</a><span class="dots"></span><span class="pg">P14</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0022">2.2 SDD：Spec → Plan → Tasks → Contract</a><span class="dots"></span><span class="pg">P15</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0023">2.3 写好一份可测试规格</a><span class="dots"></span><span class="pg">P19</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0024">2.3.1 Given-When-Then 三段式</a><span class="dots"></span><span class="pg">P20</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0025">2.3.2 边界条件清单</a><span class="dots"></span><span class="pg">P20</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0026">2.3.3 规格反模式</a><span class="dots"></span><span class="pg">P20</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0027">2.3.4 优先级与「不做」清单</a><span class="dots"></span><span class="pg">P21</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0028">2.4 文档工程：Agent 的长期记忆</a><span class="dots"></span><span class="pg">P21</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0029">2.5 Docs as Code 与六段式结构</a><span class="dots"></span><span class="pg">P22</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0030">2.6 底座如何喂给循环</a><span class="dots"></span><span class="pg">P25</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0031">本章小结</a><span class="dots"></span><span class="pg">P26</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0032">FinBot 实战</a><span class="dots"></span><span class="pg">P27</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0033">延伸阅读</a><span class="dots"></span><span class="pg">P28</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0034">第 3 章 引擎：循环工程与提示词工程</a> <span class="pg">P29</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0035">3.1 ReAct：感知→推理→动作→观察</a><span class="dots"></span><span class="pg">P29</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0036">3.1.1 七拍：一圈转完</a><span class="dots"></span><span class="pg">P30</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0037">3.1.2 感知的四块拼装</a><span class="dots"></span><span class="pg">P31</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0038">3.1.3 一次真实对话的循环</a><span class="dots"></span><span class="pg">P31</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0039">3.1.4 循环会跑飞：一次真实的 19 次重试</a><span class="dots"></span><span class="pg">P32</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0040">3.1.5 快循环与慢循环</a><span class="dots"></span><span class="pg">P32</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0041">3.1.6 与采样循环的同构（为第 35 章埋线）</a><span class="dots"></span><span class="pg">P33</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0042">3.2 Plan-Execute 与 Reflexion</a><span class="dots"></span><span class="pg">P33</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0043">3.2.1 Plan-Execute：先规划全套，再分步执行</a><span class="dots"></span><span class="pg">P34</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0044">3.2.2 Reflexion：失败之后，重写策略</a><span class="dots"></span><span class="pg">P35</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0045">3.2.3 三者怎么选</a><span class="dots"></span><span class="pg">P35</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0046">3.3 终止条件与状态推进</a><span class="dots"></span><span class="pg">P35</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0047">3.3.1 三重终止</a><span class="dots"></span><span class="pg">P36</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0048">3.3.2 状态推进：只追加，不重写</a><span class="dots"></span><span class="pg">P36</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0049">3.3.3 死循环的三种形态</a><span class="dots"></span><span class="pg">P37</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0050">3.3.4 反模式：让模型自己说「我做完了」</a><span class="dots"></span><span class="pg">P37</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0051">3.4 Spec as Prompt</a><span class="dots"></span><span class="pg">P38</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0052">3.4.1 六段式</a><span class="dots"></span><span class="pg">P38</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0053">3.4.2 运行时是四层拼装</a><span class="dots"></span><span class="pg">P39</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0054">3.4.3 少样本：给例子比讲规则稳</a><span class="dots"></span><span class="pg">P39</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0055">3.4.4 结构即约束</a><span class="dots"></span><span class="pg">P39</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0056">3.4.5 结构化输出与校验</a><span class="dots"></span><span class="pg">P40</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0057">3.4.6 思维链放在哪里</a><span class="dots"></span><span class="pg">P40</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0058">3.5 提示词的版本与回归</a><span class="dots"></span><span class="pg">P40</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0059">3.6 防注入的提示词设计</a><span class="dots"></span><span class="pg">P41</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0060">本章小结</a><span class="dots"></span><span class="pg">P43</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0061">FinBot 实战</a><span class="dots"></span><span class="pg">P43</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0062">延伸阅读</a><span class="dots"></span><span class="pg">P45</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0063">第 4 章 支柱一：上下文工程</a> <span class="pg">P46</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0064">4.1 窗口是稀缺资源</a><span class="dots"></span><span class="pg">P46</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0065">4.1.1 一次典型的翻车</a><span class="dots"></span><span class="pg">P47</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0066">4.2 上下文解剖</a><span class="dots"></span><span class="pg">P47</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0067">4.2.1 一次装配长什么样</a><span class="dots"></span><span class="pg">P49</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0068">4.2.2 四块的「预算性格」</a><span class="dots"></span><span class="pg">P49</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0069">4.3 四件事：Select / Order / Compress / Trim</a><span class="dots"></span><span class="pg">P50</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0070">4.3.1 Select：先问「这一拍需要它吗」</a><span class="dots"></span><span class="pg">P50</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0071">4.3.2 Order：位置就是权重</a><span class="dots"></span><span class="pg">P51</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0072">4.3.3 Compress：保密度而不是保字数</a><span class="dots"></span><span class="pg">P51</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0073">4.3.4 Trim：删比加更需要纪律</a><span class="dots"></span><span class="pg">P52</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0074">4.3.5 六拍最小拼装</a><span class="dots"></span><span class="pg">P52</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0075">4.3.6 四件事的单点失效</a><span class="dots"></span><span class="pg">P52</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0076">4.4 三种范式：写时 / 读时 / 压缩</a><span class="dots"></span><span class="pg">P53</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0077">4.4.1 写时：把状态结构化写进草稿</a><span class="dots"></span><span class="pg">P53</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0078">4.4.2 读时：别死记，去检索</a><span class="dots"></span><span class="pg">P54</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0079">4.4.3 压缩：窗口满了就瘦身</a><span class="dots"></span><span class="pg">P55</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0080">4.4.4 三者怎么组合</a><span class="dots"></span><span class="pg">P55</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0081">4.4.5 一个能上生产的 build_context</a><span class="dots"></span><span class="pg">P55</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0082">4.4.6 三范式的成本账</a><span class="dots"></span><span class="pg">P56</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0083">4.5 位置即信息</a><span class="dots"></span><span class="pg">P57</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0084">4.6 上下文污染与隔离</a><span class="dots"></span><span class="pg">P58</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0085">4.6.1 进窗前的校验清单</a><span class="dots"></span><span class="pg">P59</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0086">4.6.2 隔离的三个粒度</a><span class="dots"></span><span class="pg">P59</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0087">4.6.3 一次污染的处理流程</a><span class="dots"></span><span class="pg">P59</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0088">4.7 预算怎么分配</a><span class="dots"></span><span class="pg">P60</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0089">本章小结</a><span class="dots"></span><span class="pg">P61</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0090">FinBot 实战</a><span class="dots"></span><span class="pg">P61</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0091">延伸阅读</a><span class="dots"></span><span class="pg">P63</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0092">第 5 章 支柱二：工具工程</a> <span class="pg">P65</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0093">5.1 动作空间设计</a><span class="dots"></span><span class="pg">P65</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0094">5.1.1 粒度：粗工具少轮次，细工具可控</a><span class="dots"></span><span class="pg">P65</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0095">5.1.2 暴露原则</a><span class="dots"></span><span class="pg">P66</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0096">5.1.3 动作空间的形状</a><span class="dots"></span><span class="pg">P67</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0097">5.2 只读 / 写入 / 危险三级</a><span class="dots"></span><span class="pg">P67</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0098">5.2.1 FinBot 的六个工具</a><span class="dots"></span><span class="pg">P68</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0099">5.2.2 白名单与沙箱的初探</a><span class="dots"></span><span class="pg">P69</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0100">5.2.3 声明式与命令式的差别</a><span class="dots"></span><span class="pg">P69</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0101">5.3 工具描述的写法</a><span class="dots"></span><span class="pg">P70</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0102">5.3.1 参数 schema</a><span class="dots"></span><span class="pg">P70</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0103">5.3.2 错误消息也是接口</a><span class="dots"></span><span class="pg">P71</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0104">5.3.3 token 账</a><span class="dots"></span><span class="pg">P71</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0105">5.3.4 描述的四种反模式</a><span class="dots"></span><span class="pg">P71</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0106">5.3.5 工具与提示词的分工</a><span class="dots"></span><span class="pg">P72</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0107">5.4 Function Calling 机制</a><span class="dots"></span><span class="pg">P72</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0108">5.4.1 一次调用在消息序列里长什么样</a><span class="dots"></span><span class="pg">P73</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0109">5.5 HITL：人不是备胎，是闸门</a><span class="dots"></span><span class="pg">P73</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0110">5.5.1 三态流转与响应时间</a><span class="dots"></span><span class="pg">P74</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0111">本章小结</a><span class="dots"></span><span class="pg">P75</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0112">FinBot 实战</a><span class="dots"></span><span class="pg">P75</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0113">延伸阅读</a><span class="dots"></span><span class="pg">P76</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0114">第 6 章 支柱三：记忆工程</a> <span class="pg">P78</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0115">6.1 三种记忆：语义 / 情景 / 程序</a><span class="dots"></span><span class="pg">P78</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0116">6.1.1 最小实现：四件事，六拍</a><span class="dots"></span><span class="pg">P79</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0117">6.2 跨循环持久化：三层作用域</a><span class="dots"></span><span class="pg">P80</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0118">6.2.1 键设计与迁移</a><span class="dots"></span><span class="pg">P81</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0119">6.3 写入与遗忘策略</a><span class="dots"></span><span class="pg">P81</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0120">6.3.1 固化的三种粒度</a><span class="dots"></span><span class="pg">P82</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0121">6.3.2 三个可度量的指标</a><span class="dots"></span><span class="pg">P83</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0122">6.4 记忆、上下文与检索的合流</a><span class="dots"></span><span class="pg">P83</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0123">6.4.1 什么时候不要记忆</a><span class="dots"></span><span class="pg">P84</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0124">本章小结</a><span class="dots"></span><span class="pg">P85</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0125">FinBot 实战</a><span class="dots"></span><span class="pg">P85</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0126">延伸阅读</a><span class="dots"></span><span class="pg">P86</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0127">第 7 章 支柱四：多 Agent 系统</a> <span class="pg">P87</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0128">7.1 为什么需要多体</a><span class="dots"></span><span class="pg">P87</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0129">7.2 拓扑结构：四种组织形态</a><span class="dots"></span><span class="pg">P88</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0130">7.2.1 主管-工人（Manager-Worker）</a><span class="dots"></span><span class="pg">P88</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0131">7.2.2 流水线（Pipeline）</a><span class="dots"></span><span class="pg">P89</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0132">7.2.3 辩论（Debate）</a><span class="dots"></span><span class="pg">P90</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0133">7.2.4 群聊（Group Chat）</a><span class="dots"></span><span class="pg">P90</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0134">7.3 任务分解与交接</a><span class="dots"></span><span class="pg">P91</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0135">7.3.1 分解粒度</a><span class="dots"></span><span class="pg">P91</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0136">7.3.2 交接契约：只交工件，不交控制权</a><span class="dots"></span><span class="pg">P91</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0137">7.3.3 可验证交接</a><span class="dots"></span><span class="pg">P92</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0138">7.4 防死锁与防雪崩</a><span class="dots"></span><span class="pg">P93</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0139">7.4.1 死锁：互相等待</a><span class="dots"></span><span class="pg">P93</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0140">7.4.2 防雪崩：错误传播阻断</a><span class="dots"></span><span class="pg">P93</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0141">7.4.3 把编排记成链路</a><span class="dots"></span><span class="pg">P94</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0142">7.4.4 编排级评测与闭环</a><span class="dots"></span><span class="pg">P94</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0143">7.5 什么时候不要多体</a><span class="dots"></span><span class="pg">P95</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0144">本章小结</a><span class="dots"></span><span class="pg">P95</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0145">FinBot 实战</a><span class="dots"></span><span class="pg">P96</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0146">延伸阅读</a><span class="dots"></span><span class="pg">P97</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0147">第 8 章 编排：图工程</a> <span class="pg">P98</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0148">8.1 显式 &gt; 隐式</a><span class="dots"></span><span class="pg">P98</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0149">8.2 节点 + 边 + 状态</a><span class="dots"></span><span class="pg">P99</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0150">8.2.1 四要素</a><span class="dots"></span><span class="pg">P99</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0151">8.2.2 最小建模：六拍</a><span class="dots"></span><span class="pg">P100</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0152">8.2.3 拓扑编排：并行与串行是策略</a><span class="dots"></span><span class="pg">P100</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0153">8.3 循环边、条件边与熔断</a><span class="dots"></span><span class="pg">P101</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0154">8.3.1 条件边：把 if/else 变成 route</a><span class="dots"></span><span class="pg">P101</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0155">8.3.2 循环边：允许回退，但别转圈</a><span class="dots"></span><span class="pg">P102</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0156">8.3.3 熔断出口：宁可拒绝，不可带着坏状态继续</a><span class="dots"></span><span class="pg">P102</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0157">8.4 GraphRAG：图结构知识 + 检索</a><span class="dots"></span><span class="pg">P104</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0158">8.5 图的版本与回放</a><span class="dots"></span><span class="pg">P105</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0159">本章小结</a><span class="dots"></span><span class="pg">P107</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0160">FinBot 实战</a><span class="dots"></span><span class="pg">P107</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0161">延伸阅读</a><span class="dots"></span><span class="pg">P108</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0162">第 9 章 知识：检索增强生成 RAG</a> <span class="pg">P109</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0163">9.1 检索 → 增强 → 生成</a><span class="dots"></span><span class="pg">P109</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0164">9.1.1 RAG 在 Agent 系统里的位置</a><span class="dots"></span><span class="pg">P110</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0165">9.2 切分、嵌入与向量检索</a><span class="dots"></span><span class="pg">P111</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0166">9.2.1 切分策略</a><span class="dots"></span><span class="pg">P111</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0167">9.2.2 嵌入选型与检索</a><span class="dots"></span><span class="pg">P112</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0168">9.2.3 时效性：库要跟着业务走</a><span class="dots"></span><span class="pg">P112</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0169">9.3 混合检索与重排</a><span class="dots"></span><span class="pg">P112</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0170">9.4 引用溯源与防幻觉</a><span class="dots"></span><span class="pg">P114</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0171">9.5 用评测驱动 RAG 迭代</a><span class="dots"></span><span class="pg">P115</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0172">9.5.1 什么时候不用 RAG</a><span class="dots"></span><span class="pg">P115</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0173">9.5.2 RAG 与记忆的合流</a><span class="dots"></span><span class="pg">P116</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0174">本章小结</a><span class="dots"></span><span class="pg">P116</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0175">FinBot 实战</a><span class="dots"></span><span class="pg">P117</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0176">延伸阅读</a><span class="dots"></span><span class="pg">P118</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0177">第 10 章 护栏：评测工程</a> <span class="pg">P119</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0178">10.1 把「好不好」变成数字</a><span class="dots"></span><span class="pg">P119</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0179">10.2 黄金集构建</a><span class="dots"></span><span class="pg">P120</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0180">10.2.1 采样真实问句</a><span class="dots"></span><span class="pg">P120</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0181">10.2.2 标注规范</a><span class="dots"></span><span class="pg">P120</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0182">10.2.3 难度分层</a><span class="dots"></span><span class="pg">P121</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0183">10.2.4 规模与维护</a><span class="dots"></span><span class="pg">P121</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0184">10.3 LLM-as-Judge</a><span class="dots"></span><span class="pg">P122</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0185">10.3.1 三类评分器怎么选</a><span class="dots"></span><span class="pg">P122</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0186">10.3.2 裁判的偏置与校准</a><span class="dots"></span><span class="pg">P122</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0187">10.3.3 三层评测：结果、轨迹、过程</a><span class="dots"></span><span class="pg">P123</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0188">10.4 回归门禁与 CI</a><span class="dots"></span><span class="pg">P124</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0189">10.4.1 门禁的设计</a><span class="dots"></span><span class="pg">P124</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0190">10.4.2 与发布流程的衔接</a><span class="dots"></span><span class="pg">P125</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0191">10.4.3 坏样本回流</a><span class="dots"></span><span class="pg">P125</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0192">10.4.4 什么时候别建评测体系</a><span class="dots"></span><span class="pg">P126</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0193">10.5 FinBot 评测面板</a><span class="dots"></span><span class="pg">P126</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0194">本章小结</a><span class="dots"></span><span class="pg">P127</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0195">FinBot 实战</a><span class="dots"></span><span class="pg">P127</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0196">延伸阅读</a><span class="dots"></span><span class="pg">P128</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-2">第二篇 生产篇</a> <span class="pg">P129</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0197">第 11 章 可观测性：看不见就治理不了</a> <span class="pg">P130</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0198">篇首语：敢上生产，先补六件事</a><span class="dots"></span><span class="pg">P130</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0199">11.1 看不见就治理不了</a><span class="dots"></span><span class="pg">P130</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0200">11.1.1 为什么不能直接复用 APM</a><span class="dots"></span><span class="pg">P131</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0201">11.1.2 黑箱的三个症状</a><span class="dots"></span><span class="pg">P131</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0202">11.1.3 反模式：埋了日志，但没有链路</a><span class="dots"></span><span class="pg">P132</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0203">11.2 全链路 trace</a><span class="dots"></span><span class="pg">P132</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0204">11.2.1 四层结构</a><span class="dots"></span><span class="pg">P132</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0205">11.2.2 trace ID 的三段式纪律</a><span class="dots"></span><span class="pg">P133</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0206">11.2.3 打标纪律：每类 span 只记它该记的</a><span class="dots"></span><span class="pg">P134</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0207">11.2.4 采样：先全量，再谈省钱</a><span class="dots"></span><span class="pg">P134</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0208">11.2.5 三种落地姿势</a><span class="dots"></span><span class="pg">P135</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0209">11.3 token 与成本计量</a><span class="dots"></span><span class="pg">P135</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0210">11.3.1 一次会话的成本由四项构成</a><span class="dots"></span><span class="pg">P135</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0211">11.3.2 计量粒度与聚合键</a><span class="dots"></span><span class="pg">P135</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0212">11.3.3 反模式：只记总量</a><span class="dots"></span><span class="pg">P136</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0213">11.3.4 分摊：把账单切到业务</a><span class="dots"></span><span class="pg">P136</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0214">11.4 错误归因</a><span class="dots"></span><span class="pg">P136</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0215">11.4.1 归因决策树</a><span class="dots"></span><span class="pg">P137</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0216">11.4.2 反模式：追责式复盘</a><span class="dots"></span><span class="pg">P137</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0217">11.4.3 错误传播：一条 trace 里的连锁</a><span class="dots"></span><span class="pg">P138</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0218">11.5 指标面板与告警</a><span class="dots"></span><span class="pg">P138</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0219">11.5.1 告警分级</a><span class="dots"></span><span class="pg">P138</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0220">11.5.2 阈值从哪来</a><span class="dots"></span><span class="pg">P139</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0221">本章小结</a><span class="dots"></span><span class="pg">P139</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0222">FinBot 实战</a><span class="dots"></span><span class="pg">P139</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0223">延伸阅读</a><span class="dots"></span><span class="pg">P140</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0224">第 12 章 成本与缓存：一样的答案，别付两次钱</a> <span class="pg">P141</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0225">12.1 成本结构解剖</a><span class="dots"></span><span class="pg">P141</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0226">12.1.1 三种隐形成本</a><span class="dots"></span><span class="pg">P141</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0227">12.1.2 成本公式与轮次放大</a><span class="dots"></span><span class="pg">P142</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0228">12.1.3 看均值还是看长尾</a><span class="dots"></span><span class="pg">P142</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0229">12.2 语义缓存</a><span class="dots"></span><span class="pg">P142</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0230">12.2.1 键设计的四条纪律</a><span class="dots"></span><span class="pg">P143</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0231">12.2.2 失效策略：缓存必须会过期</a><span class="dots"></span><span class="pg">P143</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0232">12.2.3 embedding 也是成本</a><span class="dots"></span><span class="pg">P143</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0233">12.2.4 适配面：缓存不是普适的</a><span class="dots"></span><span class="pg">P144</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0234">12.3 Prompt Cache 与 KV 复用</a><span class="dots"></span><span class="pg">P144</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0235">12.3.1 缓存什么时候失效</a><span class="dots"></span><span class="pg">P145</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0236">12.4 小模型降级与分级</a><span class="dots"></span><span class="pg">P145</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0237">12.4.1 降级链的兜底：错了要能升回去</a><span class="dots"></span><span class="pg">P146</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0238">12.4.2 批处理与异步：最后一档折扣</a><span class="dots"></span><span class="pg">P147</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0239">12.5 FinBot 成本账本</a><span class="dots"></span><span class="pg">P147</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0240">本章小结</a><span class="dots"></span><span class="pg">P148</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0241">FinBot 实战</a><span class="dots"></span><span class="pg">P148</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0242">延伸阅读</a><span class="dots"></span><span class="pg">P148</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0243">第 13 章 流式与体验：用户等的是反应，不是答案</a> <span class="pg">P150</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0244">13.1 感觉快比真的快更重要</a><span class="dots"></span><span class="pg">P150</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0245">13.1.1 为什么 Agent 天然慢</a><span class="dots"></span><span class="pg">P150</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0246">13.1.2 心智模型：有楼层显示的电梯</a><span class="dots"></span><span class="pg">P150</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0247">13.1.3 首 token：一切体验的地基</a><span class="dots"></span><span class="pg">P151</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0248">13.2 流式协议与步骤流</a><span class="dots"></span><span class="pg">P151</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0249">13.2.1 SSE 与 WebSocket 怎么选</a><span class="dots"></span><span class="pg">P151</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0250">13.2.2 步骤事件的三条设计规则</a><span class="dots"></span><span class="pg">P152</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0251">13.2.3 中间步骤可视化的分寸</a><span class="dots"></span><span class="pg">P153</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0252">13.3 可中断与可恢复</a><span class="dots"></span><span class="pg">P153</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0253">13.3.1 干净收尾的三件事</a><span class="dots"></span><span class="pg">P154</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0254">13.3.2 断点续跑与持久底座</a><span class="dots"></span><span class="pg">P154</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0255">13.4 长任务的进度设计</a><span class="dots"></span><span class="pg">P155</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0256">13.4.1 等待体验模式库</a><span class="dots"></span><span class="pg">P155</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0257">13.4.2 卡住就先给摘要</a><span class="dots"></span><span class="pg">P155</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0258">13.4.3 流式的边界与护栏</a><span class="dots"></span><span class="pg">P156</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0259">本章小结</a><span class="dots"></span><span class="pg">P156</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0260">FinBot 实战</a><span class="dots"></span><span class="pg">P156</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0261">延伸阅读</a><span class="dots"></span><span class="pg">P157</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0262">第 14 章 线上评测：上线不是终点，是评测的开始</a> <span class="pg">P158</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0263">14.1 离线好 ≠ 线上好</a><span class="dots"></span><span class="pg">P158</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0264">14.1.1 心智模型：从驾校到上路</a><span class="dots"></span><span class="pg">P159</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0265">14.2 影子模式</a><span class="dots"></span><span class="pg">P159</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0266">14.2.1 影子的三条硬约束</a><span class="dots"></span><span class="pg">P160</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0267">14.2.2 对照口径怎么定</a><span class="dots"></span><span class="pg">P160</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0268">14.2.3 影子的成本账</a><span class="dots"></span><span class="pg">P160</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0269">14.3 灰度与回滚</a><span class="dots"></span><span class="pg">P161</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0270">14.3.1 放量节奏与观察窗口</a><span class="dots"></span><span class="pg">P161</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0271">14.3.2 自动回滚：伤害指标做开关</a><span class="dots"></span><span class="pg">P161</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0272">14.3.3 回滚预案的日常维护</a><span class="dots"></span><span class="pg">P162</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0273">14.4 坏样本回流</a><span class="dots"></span><span class="pg">P162</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0274">14.4.1 回流的质检：别污染黄金集</a><span class="dots"></span><span class="pg">P162</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0275">14.4.2 漂移监控：盯输入，不只盯输出</a><span class="dots"></span><span class="pg">P163</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0276">14.5 A/B 与因果</a><span class="dots"></span><span class="pg">P163</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0277">本章小结</a><span class="dots"></span><span class="pg">P163</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0278">FinBot 实战</a><span class="dots"></span><span class="pg">P164</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0279">延伸阅读</a><span class="dots"></span><span class="pg">P164</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0280">第 15 章 安全、合规与人在回路</a> <span class="pg">P165</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0281">15.1 攻击面全景</a><span class="dots"></span><span class="pg">P165</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0282">15.2 提示注入攻防</a><span class="dots"></span><span class="pg">P168</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0283">15.3 工具沙箱与最小权限</a><span class="dots"></span><span class="pg">P170</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0284">15.4 决策留痕与引用溯源</a><span class="dots"></span><span class="pg">P172</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0285">15.5 PII 治理与数据分级</a><span class="dots"></span><span class="pg">P174</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0286">15.6 HITL：人不是备胎，是闸门</a><span class="dots"></span><span class="pg">P176</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0287">本章小结</a><span class="dots"></span><span class="pg">P178</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0288">FinBot 实战</a><span class="dots"></span><span class="pg">P178</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0289">延伸阅读</a><span class="dots"></span><span class="pg">P180</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0290">第 16 章 模型选型、路由与推理</a> <span class="pg">P181</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0291">16.1 任务分级选型</a><span class="dots"></span><span class="pg">P181</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0292">16.2 微调三件套</a><span class="dots"></span><span class="pg">P183</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0293">16.3 路由与门控</a><span class="dots"></span><span class="pg">P184</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0294">16.4 推理模型</a><span class="dots"></span><span class="pg">P187</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0295">16.5 模型组合实战</a><span class="dots"></span><span class="pg">P189</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0296">本章小结</a><span class="dots"></span><span class="pg">P191</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0297">FinBot 实战</a><span class="dots"></span><span class="pg">P191</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0298">延伸阅读</a><span class="dots"></span><span class="pg">P192</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0299">第 17 章 协议与检索基建</a> <span class="pg">P193</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0300">17.1 工具标准化：MCP</a><span class="dots"></span><span class="pg">P193</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0301">17.2 即插即用与治理</a><span class="dots"></span><span class="pg">P196</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0302">17.3 向量库选型</a><span class="dots"></span><span class="pg">P198</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0303">17.4 混合检索与重排基建</a><span class="dots"></span><span class="pg">P200</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0304">17.5 检索质量评估</a><span class="dots"></span><span class="pg">P202</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0305">本章小结</a><span class="dots"></span><span class="pg">P203</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0306">FinBot 实战</a><span class="dots"></span><span class="pg">P204</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0307">延伸阅读</a><span class="dots"></span><span class="pg">P205</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-3">第三篇 业务落地篇</a> <span class="pg">P206</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0308">第 18 章 市场增长</a> <span class="pg">P207</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0309">18.1 场景地图</a><span class="dots"></span><span class="pg">P207</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0310">18.1.1 三种姿势与选择依据</a><span class="dots"></span><span class="pg">P208</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0311">18.1.2 什么时候不该上</a><span class="dots"></span><span class="pg">P208</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0312">18.2 工作流设计（一）：内容生产线</a><span class="dots"></span><span class="pg">P209</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0313">18.2.1 第一段：口径装载</a><span class="dots"></span><span class="pg">P209</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0314">18.2.2 第二段：批量生成</a><span class="dots"></span><span class="pg">P209</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0315">18.2.3 第三段：分渠道改写</a><span class="dots"></span><span class="pg">P210</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0316">18.2.4 第四段：合规门禁</a><span class="dots"></span><span class="pg">P210</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0317">18.2.5 第五段：投放与回流</a><span class="dots"></span><span class="pg">P211</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0318">18.3 工作流设计（二）：投放 A/B 与归因</a><span class="dots"></span><span class="pg">P211</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0319">18.4 工作流设计（三）：客群洞察</a><span class="dots"></span><span class="pg">P213</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0320">18.5 护栏：闸门必须前置</a><span class="dots"></span><span class="pg">P213</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0321">18.6 指标：四个数字与一道门禁</a><span class="dots"></span><span class="pg">P214</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0322">本章小结</a><span class="dots"></span><span class="pg">P215</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0323">FinBot 实战</a><span class="dots"></span><span class="pg">P215</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0324">延伸阅读</a><span class="dots"></span><span class="pg">P216</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0325">第 19 章 运营</a> <span class="pg">P217</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0326">19.1 场景与三段式工单工作流</a><span class="dots"></span><span class="pg">P217</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0327">19.1.1 三段式：分类、草拟、人工确认</a><span class="dots"></span><span class="pg">P217</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0328">19.1.3 分类器怎么建</a><span class="dots"></span><span class="pg">P219</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0329">19.2 工作流设计（二）：SOP 数字化</a><span class="dots"></span><span class="pg">P219</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0330">19.2.1 SOP 的版本与回归</a><span class="dots"></span><span class="pg">P220</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0331">19.2.2 可观测是流程的地基</a><span class="dots"></span><span class="pg">P220</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0332">19.3 工作流设计（三）：用户运营</a><span class="dots"></span><span class="pg">P221</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0333">19.4 护栏：涉资金与身份，必须人在回路</a><span class="dots"></span><span class="pg">P221</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0334">19.5 指标：解决率、接管率、时延</a><span class="dots"></span><span class="pg">P222</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0335">本章小结</a><span class="dots"></span><span class="pg">P223</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0336">FinBot 实战</a><span class="dots"></span><span class="pg">P223</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0337">延伸阅读</a><span class="dots"></span><span class="pg">P224</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0338">第 20 章 风控</a> <span class="pg">P225</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0339">20.1 场景：三重断裂与合体架构</a><span class="dots"></span><span class="pg">P225</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0340">20.1.1 三道防线的心智模型</a><span class="dots"></span><span class="pg">P225</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0341">20.1.2 合体架构</a><span class="dots"></span><span class="pg">P227</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0342">20.1.3 时延预算：快与对的分层</a><span class="dots"></span><span class="pg">P227</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0343">20.2 知识图谱与规则引擎：分工与补库</a><span class="dots"></span><span class="pg">P228</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0344">20.2.1 规则引擎：底线与编号</a><span class="dots"></span><span class="pg">P228</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0345">20.2.2 知识图谱：把「正常」连成「异常」</a><span class="dots"></span><span class="pg">P228</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0346">20.2.3 新案补库：让系统跟得上对抗</a><span class="dots"></span><span class="pg">P229</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0347">20.3 工作流：调查助手的证据链流</a><span class="dots"></span><span class="pg">P229</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0348">20.3.1 在线拦截链：一次完整的判定</a><span class="dots"></span><span class="pg">P229</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0349">20.3.2 三段式调查：证据、归因、报告</a><span class="dots"></span><span class="pg">P230</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0350">20.3.3 全程留痕：可回放是底线</a><span class="dots"></span><span class="pg">P231</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0351">20.4 护栏：可解释与审计</a><span class="dots"></span><span class="pg">P231</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0352">20.4.1 人机协同的三档策略</a><span class="dots"></span><span class="pg">P231</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0353">20.4.2 审计回放的三要素</a><span class="dots"></span><span class="pg">P232</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0354">20.5 指标：召回、误杀与多层告警阈值</a><span class="dots"></span><span class="pg">P232</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0355">20.5.1 三层监控的通用设计</a><span class="dots"></span><span class="pg">P233</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0356">本章小结</a><span class="dots"></span><span class="pg">P233</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0357">FinBot 实战</a><span class="dots"></span><span class="pg">P234</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0358">延伸阅读</a><span class="dots"></span><span class="pg">P234</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0359">第 21 章 数据分析</a> <span class="pg">P236</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0360">21.1 场景与 NL2SQL 的生成-校验-执行环</a><span class="dots"></span><span class="pg">P236</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0361">21.1.1 六步环：生成、校验、执行</a><span class="dots"></span><span class="pg">P237</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0362">21.1.2 生成不等于放行</a><span class="dots"></span><span class="pg">P238</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0363">21.1.3 什么时候不用</a><span class="dots"></span><span class="pg">P238</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0364">21.2 工作流：自助分析</a><span class="dots"></span><span class="pg">P238</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0365">21.2.1 自助 BI：下钻也走同一个环</a><span class="dots"></span><span class="pg">P238</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0366">21.2.2 口径管理：注册而非约定</a><span class="dots"></span><span class="pg">P239</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0367">21.2.3 数据质量门禁：垃圾进，图表炸</a><span class="dots"></span><span class="pg">P239</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0368">21.2.4 图表与洞察的纪律</a><span class="dots"></span><span class="pg">P239</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0369">21.3 工作流：自动报告</a><span class="dots"></span><span class="pg">P239</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0370">21.4 护栏：数据集授权、字段脱敏、SQL 审计</a><span class="dots"></span><span class="pg">P240</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0371">21.5 指标与陷阱：幻觉数字防线</a><span class="dots"></span><span class="pg">P241</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0372">本章小结</a><span class="dots"></span><span class="pg">P241</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0373">FinBot 实战</a><span class="dots"></span><span class="pg">P242</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0374">延伸阅读</a><span class="dots"></span><span class="pg">P242</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-4">第四篇 生态与工具篇</a> <span class="pg">P243</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0375">第 22 章 方法论：Superpowers 与 Loop 工程</a> <span class="pg">P244</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0376">22.1 纪律引擎：把「想清楚」变成强制步骤</a><span class="dots"></span><span class="pg">P244</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0377">22.1.1 一个可以复现的失效现场</a><span class="dots"></span><span class="pg">P244</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0378">22.1.2 三个根因</a><span class="dots"></span><span class="pg">P245</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0379">22.1.3 三层劫持：为什么它绕不过去</a><span class="dots"></span><span class="pg">P245</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0380">22.1.4 四种「给 AI 立规矩」的姿势</a><span class="dots"></span><span class="pg">P246</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0381">22.1.5 装上并验证：一个 hook，一次拦截</a><span class="dots"></span><span class="pg">P246</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0382">22.1.6 写技能的五个约束</a><span class="dots"></span><span class="pg">P247</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0383">22.1.7 代价、边界与计数器</a><span class="dots"></span><span class="pg">P248</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0384">22.2 流水线：把一次交付做成可回归的产线</a><span class="dots"></span><span class="pg">P249</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0385">22.2.1 单会话的天花板</a><span class="dots"></span><span class="pg">P249</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0386">22.2.2 14 个技能，四组分工</a><span class="dots"></span><span class="pg">P249</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0387">22.2.3 SDD 派发循环与状态协议</a><span class="dots"></span><span class="pg">P250</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0388">22.2.4 三个必设参数</a><span class="dots"></span><span class="pg">P251</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0389">22.2.5 三种档位与「何时不开」</a><span class="dots"></span><span class="pg">P252</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0390">22.3 循环引擎：tick、终止与状态推进</a><span class="dots"></span><span class="pg">P252</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0391">22.3.1 三样都没长出来</a><span class="dots"></span><span class="pg">P252</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0392">22.3.2 先认清楚自己在第几级</a><span class="dots"></span><span class="pg">P252</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0393">22.3.3 一次循环的八段</a><span class="dots"></span><span class="pg">P253</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0394">22.3.4 五种积木与一根横切线</a><span class="dots"></span><span class="pg">P254</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0395">22.3.5 四个开关，把 Agent 接进脚本</a><span class="dots"></span><span class="pg">P254</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0396">22.3.6 跨运行状态必须只有一个写者</a><span class="dots"></span><span class="pg">P254</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0397">22.3.7 五条实践与六条杠杆</a><span class="dots"></span><span class="pg">P255</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0398">22.3.8 不是什么都该循环</a><span class="dots"></span><span class="pg">P255</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0399">22.4 生产护栏：能跑 ≠ 敢跑</a><span class="dots"></span><span class="pg">P256</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0400">22.4.1 凌晨三点的四十七次重试</a><span class="dots"></span><span class="pg">P256</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0401">22.4.2 头号大忌与四道安全阀</a><span class="dots"></span><span class="pg">P256</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0402">22.4.3 七个可以直接克隆的生产模式</a><span class="dots"></span><span class="pg">P257</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0403">22.4.4 断路器的阈值要用钱设，不要用轮数</a><span class="dots"></span><span class="pg">P257</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0404">22.4.5 禁改清单要机械强制，不要靠恳求</a><span class="dots"></span><span class="pg">P258</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0405">22.4.6 就三份文件</a><span class="dots"></span><span class="pg">P258</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0406">22.4.7 四种信任档位</a><span class="dots"></span><span class="pg">P259</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0407">22.5 四讲作为一把尺子</a><span class="dots"></span><span class="pg">P259</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0408">本章小结</a><span class="dots"></span><span class="pg">P261</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0409">FinBot 实战</a><span class="dots"></span><span class="pg">P261</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0410">延伸阅读</a><span class="dots"></span><span class="pg">P262</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0411">第 23 章 控制平面内核：LoopX</a> <span class="pg">P263</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0412">23.1 四层架构：把状态从聊天记录里搬出来</a><span class="dots"></span><span class="pg">P263</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0413">23.1.1 四层职责分离</a><span class="dots"></span><span class="pg">P263</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0414">23.1.2 两条路径：执行与控制</a><span class="dots"></span><span class="pg">P264</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0415">23.1.3 六个维度，都是文件</a><span class="dots"></span><span class="pg">P265</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0416">23.1.4 三步接进来</a><span class="dots"></span><span class="pg">P265</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0417">23.1.5 一个反模式：把控制平面当框架用</a><span class="dots"></span><span class="pg">P266</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0418">23.2 五问框架与五步 tick</a><span class="dots"></span><span class="pg">P266</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0419">23.2.1 五问框架</a><span class="dots"></span><span class="pg">P266</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0420">23.2.2 五步 tick</a><span class="dots"></span><span class="pg">P267</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0421">23.2.3 为什么是五个命令，而不是一个 API</a><span class="dots"></span><span class="pg">P268</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0422">23.2.4 一条 tick 的完整形态</a><span class="dots"></span><span class="pg">P269</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0423">23.3 人机协作三态</a><span class="dots"></span><span class="pg">P269</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0424">23.3.1 三态闭环</a><span class="dots"></span><span class="pg">P269</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0425">23.3.2 停，就问一个具体问题</a><span class="dots"></span><span class="pg">P270</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0426">23.3.3 auto-merge 默认关</a><span class="dots"></span><span class="pg">P270</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0427">23.4 Capability 契约与可验证交接</a><span class="dots"></span><span class="pg">P270</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0428">23.4.1 契约三要素</a><span class="dots"></span><span class="pg">P270</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0429">23.4.2 租约：防撞车的具体机制</a><span class="dots"></span><span class="pg">P271</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0430">23.4.3 lane 与角色：交接不靠聊天</a><span class="dots"></span><span class="pg">P271</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0431">23.4.4 写回三件套</a><span class="dots"></span><span class="pg">P272</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0432">23.4.5 一行 connect，接 9+ 运行时</a><span class="dots"></span><span class="pg">P272</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0433">23.5 配额治理</a><span class="dots"></span><span class="pg">P273</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0434">23.5.1 三种计量口径</a><span class="dots"></span><span class="pg">P273</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0435">23.5.2 只计已验证的切片</a><span class="dots"></span><span class="pg">P273</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0436">23.5.3 三级压力与调度提示</a><span class="dots"></span><span class="pg">P273</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0437">23.5.4 审计留痕与真实轨迹</a><span class="dots"></span><span class="pg">P274</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0438">23.5.5 什么时候该上，什么时候该等</a><span class="dots"></span><span class="pg">P274</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0439">本章小结</a><span class="dots"></span><span class="pg">P275</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0440">FinBot 实战</a><span class="dots"></span><span class="pg">P275</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0441">延伸阅读</a><span class="dots"></span><span class="pg">P276</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0442">第 24 章 五层工具坐标系</a> <span class="pg">P277</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0443">24.1 为什么先定层再选型</a><span class="dots"></span><span class="pg">P277</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0444">24.1.1「类似」至少有三种含义</a><span class="dots"></span><span class="pg">P277</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0445">24.1.2 五层坐标系</a><span class="dots"></span><span class="pg">P278</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0446">24.1.3 唯一判据：两个工具回答的是同一个问题吗</a><span class="dots"></span><span class="pg">P278</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0447">24.1.4 数据的来源与口径</a><span class="dots"></span><span class="pg">P279</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0448">24.1.5 三步定层法</a><span class="dots"></span><span class="pg">P279</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0449">24.2 L5 通用编排框架：怎么把 agent 搭起来</a><span class="dots"></span><span class="pg">P279</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0450">24.3 L4 状态与记忆层：跨 run 记住什么</a><span class="dots"></span><span class="pg">P280</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0451">24.4 L3 控制平面 / 循环编排层：下一步做什么、何时停</a><span class="dots"></span><span class="pg">P281</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0452">24.5 L2 执行层 harness：谁来干活</a><span class="dots"></span><span class="pg">P283</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0453">24.6 L1 持久执行底座：挂了怎么办</a><span class="dots"></span><span class="pg">P283</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0454">24.7 43 仓库实测与组合配方</a><span class="dots"></span><span class="pg">P284</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0455">24.7.1 组合矩阵</a><span class="dots"></span><span class="pg">P285</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0456">24.7.2 三套配方</a><span class="dots"></span><span class="pg">P286</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0457">24.7.3 五道引入闸与一张评分卡</a><span class="dots"></span><span class="pg">P286</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0458">24.7.4 引入顺序：一个一个加</a><span class="dots"></span><span class="pg">P286</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0459">24.7.5 六条原则</a><span class="dots"></span><span class="pg">P287</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0460">24.7.6 与全书的接口</a><span class="dots"></span><span class="pg">P287</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0461">本章小结</a><span class="dots"></span><span class="pg">P287</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0462">FinBot 实战</a><span class="dots"></span><span class="pg">P288</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0463">延伸阅读</a><span class="dots"></span><span class="pg">P288</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0464">第 25 章 执行层与控制平面工具巡礼</a> <span class="pg">P290</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0465">25.1 控制平面 / 循环编排层（9 个）</a><span class="dots"></span><span class="pg">P290</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0466">25.1.1 ruflo：把「一个 Agent 跑循环」升级成「一群 Agent 分工跑」</a><span class="dots"></span><span class="pg">P292</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0467">25.1.2 deepagents：官方把默认值想清楚了</a><span class="dots"></span><span class="pg">P293</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0468">25.1.3 ralph：一行 while 循环 + 一份 PRD</a><span class="dots"></span><span class="pg">P294</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0469">25.1.4 gastown：先分地盘，再谈协作</a><span class="dots"></span><span class="pg">P294</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0470">25.1.5 ralph-claude-code：退出检测才是难点</a><span class="dots"></span><span class="pg">P295</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0471">25.1.6 strands harness-sdk：一个给你零件，一个给你发动机</a><span class="dots"></span><span class="pg">P296</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0472">25.1.7 ralphy：引擎可以换，循环才是本体</a><span class="dots"></span><span class="pg">P296</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0473">25.1.8 continuous-claude：让 CI 当第一道门</a><span class="dots"></span><span class="pg">P297</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0474">25.1.9 ralph-loop-agent：生态绑定决定适用面</a><span class="dots"></span><span class="pg">P298</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0475">25.1.10 九台怎么记：四组，不是九个名字</a><span class="dots"></span><span class="pg">P298</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0476">25.1.11 九台在五项治理能力上的横切</a><span class="dots"></span><span class="pg">P299</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0477">25.2 执行层六台</a><span class="dots"></span><span class="pg">P300</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0478">25.2.1 opencode：执行层是最吸星的一层</a><span class="dots"></span><span class="pg">P300</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0479">25.2.2 claude-code：最强的执行层，仍需上面那层</a><span class="dots"></span><span class="pg">P301</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0480">25.2.3 codex：轻量的代价是能力边界</a><span class="dots"></span><span class="pg">P301</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0481">25.2.4 goose：扩展性强，治理需外挂</a><span class="dots"></span><span class="pg">P302</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0482">25.2.5 crush：体验好不等于可治理</a><span class="dots"></span><span class="pg">P303</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0483">25.2.6 OpenHarness：研究原型与生产系统是两种东西</a><span class="dots"></span><span class="pg">P303</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0484">25.2.7 一个反模式：把执行层当控制平面用</a><span class="dots"></span><span class="pg">P304</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0485">25.2.8 六台的三个岔路口</a><span class="dots"></span><span class="pg">P304</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0486">25.2.9 一小时对照实验：怎么试一台执行层工具</a><span class="dots"></span><span class="pg">P305</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0487">25.3 运行时内核三台（概览）</a><span class="dots"></span><span class="pg">P305</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0488">25.3.1 DeepSeek Harness：九个能力面全是插件</a><span class="dots"></span><span class="pg">P306</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0489">25.3.2 Pi：内核小到你读得完</a><span class="dots"></span><span class="pg">P306</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0490">25.3.3 Muse Code：模型与 harness 一起训</a><span class="dots"></span><span class="pg">P307</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0491">25.3.4 三台内核，对应三种组织状态</a><span class="dots"></span><span class="pg">P308</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0492">本章小结</a><span class="dots"></span><span class="pg">P308</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0493">FinBot 实战</a><span class="dots"></span><span class="pg">P309</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0494">延伸阅读</a><span class="dots"></span><span class="pg">P310</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0495">第 26 章 状态记忆层与持久底座</a> <span class="pg">P311</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0496">26.1 状态与记忆层：mem0 / beads / letta</a><span class="dots"></span><span class="pg">P311</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0497">26.1.1 mem0：抽取、存储、检索，三步一个闭环</a><span class="dots"></span><span class="pg">P312</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0498">26.1.2 beads：只为编码 Agent 做，专注换来贴合</a><span class="dots"></span><span class="pg">P313</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0499">26.1.3 letta：不做插件，做有状态平台</a><span class="dots"></span><span class="pg">P313</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0500">26.1.4 三种哲学的对照，与第 6 章的映射</a><span class="dots"></span><span class="pg">P314</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0501">26.2 持久执行底座：temporal / inngest / restate</a><span class="dots"></span><span class="pg">P315</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0502">26.2.1 temporal：要「不丢」用它，要「可控」用 LoopX</a><span class="dots"></span><span class="pg">P316</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0503">26.2.2 inngest：持久执行，不必自建</a><span class="dots"></span><span class="pg">P316</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0504">26.2.3 restate：把容错做成底座能力</a><span class="dots"></span><span class="pg">P317</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0505">26.2.4 底座三选一：按故障率与运维能力选，不按 star 选</a><span class="dots"></span><span class="pg">P318</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0506">26.3 组合模式：记忆层 × 底座 × 执行层</a><span class="dots"></span><span class="pg">P318</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0507">本章小结</a><span class="dots"></span><span class="pg">P319</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0508">FinBot 实战</a><span class="dots"></span><span class="pg">P320</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0509">延伸阅读</a><span class="dots"></span><span class="pg">P320</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0510">第 27 章 通用编排框架</a> <span class="pg">P321</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0511">27.1 langgraph：图即代码</a><span class="dots"></span><span class="pg">P322</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0512">27.2 crewAI：角色是组织隐喻，不是控制机制</a><span class="dots"></span><span class="pg">P323</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0513">27.3 OpenHands：平台解决「能做什么」</a><span class="dots"></span><span class="pg">P324</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0514">27.4 autogen：6 万 star 已停更的启示</a><span class="dots"></span><span class="pg">P325</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0515">27.5 框架选型原则：何时用框架，何时直接写循环</a><span class="dots"></span><span class="pg">P326</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0516">本章小结</a><span class="dots"></span><span class="pg">P327</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0517">FinBot 实战</a><span class="dots"></span><span class="pg">P328</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0518">延伸阅读</a><span class="dots"></span><span class="pg">P328</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0519">第 28 章 重叠、组合与运行时内核</a> <span class="pg">P329</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0520">28.1 Superpowers × LoopX：重叠分析与配合</a><span class="dots"></span><span class="pg">P329</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0521">28.2 DeepSeek Harness：内核与生态</a><span class="dots"></span><span class="pg">P331</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0522">28.3 Pi：内核与团队</a><span class="dots"></span><span class="pg">P333</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0523">28.4 组合守则：十条收敛</a><span class="dots"></span><span class="pg">P335</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0524">本章小结</a><span class="dots"></span><span class="pg">P336</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0525">FinBot 实战</a><span class="dots"></span><span class="pg">P337</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0526">延伸阅读</a><span class="dots"></span><span class="pg">P338</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-5">第五篇 源码解剖篇</a> <span class="pg">P339</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0527">第 29 章 八个决策点坐标系</a> <span class="pg">P340</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0528">29.1 从功能列表到默认值</a><span class="dots"></span><span class="pg">P340</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0529">29.1.1 默认值有三层</a><span class="dots"></span><span class="pg">P341</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0530">29.1.2 一句话的判据</a><span class="dots"></span><span class="pg">P341</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0531">29.2 八个决策点</a><span class="dots"></span><span class="pg">P341</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0532">29.2.1 第 1 行：工具面</a><span class="dots"></span><span class="pg">P342</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0533">29.2.2 第 2 行：编辑原语是根决策</a><span class="dots"></span><span class="pg">P342</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0534">29.2.3 第 3 行与第 4 行：为什么不放在一起</a><span class="dots"></span><span class="pg">P343</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0535">29.2.4 第 5 至 8 行：决定「能不能上生产」的四列</a><span class="dots"></span><span class="pg">P343</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0536">29.2.5 一个反模式：先定工具清单</a><span class="dots"></span><span class="pg">P344</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0537">29.3 边界强度光谱</a><span class="dots"></span><span class="pg">P344</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0538">29.3.1 两个极端都自洽</a><span class="dots"></span><span class="pg">P345</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0539">29.3.2 光谱的用法</a><span class="dots"></span><span class="pg">P346</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0540">29.3.3 三种常见错位</a><span class="dots"></span><span class="pg">P346</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0541">29.4 解剖方法</a><span class="dots"></span><span class="pg">P346</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0542">29.4.1 反模式：读博客不读代码</a><span class="dots"></span><span class="pg">P347</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0543">29.4.2 每一列该找什么证据</a><span class="dots"></span><span class="pg">P347</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0544">本章小结</a><span class="dots"></span><span class="pg">P348</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0545">FinBot 实战</a><span class="dots"></span><span class="pg">P348</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0546">延伸阅读</a><span class="dots"></span><span class="pg">P349</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0547">第 30 章 五台 harness 纵深解剖</a> <span class="pg">P350</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0548">30.1 Codex：把权限做成三层防御</a><span class="dots"></span><span class="pg">P350</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0549">30.1.1 现象：一条命令的三道闸</a><span class="dots"></span><span class="pg">P350</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0550">30.1.2 第一层：审批策略</a><span class="dots"></span><span class="pg">P351</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0551">30.1.3 第二层：静态命令分析</a><span class="dots"></span><span class="pg">P351</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0552">30.1.4 第三层：OS 沙箱</a><span class="dots"></span><span class="pg">P352</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0553">30.1.5 三道闸怎么协同：快路径与慢路径</a><span class="dots"></span><span class="pg">P352</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0554">30.1.6 取证清单与迁移结论</a><span class="dots"></span><span class="pg">P353</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0555">30.2 Claude Code：可编程性长在 hook 上</a><span class="dots"></span><span class="pg">P354</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0556">30.2.1 现象：一个矛盾的组合</a><span class="dots"></span><span class="pg">P354</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0557">30.2.2 机制一：六个 hook 事件</a><span class="dots"></span><span class="pg">P355</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0558">30.2.3 机制二：权限判定顺序就是语义</a><span class="dots"></span><span class="pg">P355</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0559">30.2.4 机制三：五种 permission mode</a><span class="dots"></span><span class="pg">P357</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0560">30.2.5 机制四：subagent 与 skills 是上下文装置</a><span class="dots"></span><span class="pg">P357</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0561">30.2.6 取证清单与迁移结论</a><span class="dots"></span><span class="pg">P358</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0562">30.3 WorkBuddy：产品级 harness 的治理面</a><span class="dots"></span><span class="pg">P358</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0563">30.3.1 方法：闭源怎么取证</a><span class="dots"></span><span class="pg">P358</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0564">30.3.2 五个治理面</a><span class="dots"></span><span class="pg">P359</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0565">30.3.3 记忆为什么分三层</a><span class="dots"></span><span class="pg">P360</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0566">30.3.4 行为面：可现场演示的三件事</a><span class="dots"></span><span class="pg">P360</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0567">30.3.5 迁移结论</a><span class="dots"></span><span class="pg">P361</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0568">30.4 Pi：把内核冻进 1,000 个 token</a><span class="dots"></span><span class="pg">P361</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0569">30.4.1 工具面与上下文税</a><span class="dots"></span><span class="pg">P361</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0570">30.4.2 冻结的内核</a><span class="dots"></span><span class="pg">P362</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0571">30.4.3 会话树与换模型：状态不丢，靠的不是窗口</a><span class="dots"></span><span class="pg">P363</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0572">30.4.4 不设防的边界：「无沙箱」不是漏洞，是契约</a><span class="dots"></span><span class="pg">P363</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0573">30.4.5 迁移结论</a><span class="dots"></span><span class="pg">P364</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0574">30.5 DeepSeek Harness：侧效应可撤销</a><span class="dots"></span><span class="pg">P364</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0575">30.5.1 现象：hook 回调为什么不够</a><span class="dots"></span><span class="pg">P364</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0576">30.5.2 九个能力面：能力全在插件，内核只管挂载</a><span class="dots"></span><span class="pg">P365</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0577">30.5.3 三个事件域与一个账本</a><span class="dots"></span><span class="pg">P365</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0578">30.5.4 四种模式：配置组合替代代码分叉</a><span class="dots"></span><span class="pg">P366</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0579">30.5.5 启动与账本</a><span class="dots"></span><span class="pg">P366</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0580">30.5.6 与 Claude Code、Pi 的对比：可逆性是分水岭</a><span class="dots"></span><span class="pg">P367</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0581">30.5.7 迁移结论</a><span class="dots"></span><span class="pg">P368</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0582">30.6 五家对照小结</a><span class="dots"></span><span class="pg">P368</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0583">本章小结</a><span class="dots"></span><span class="pg">P370</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0584">FinBot 实战</a><span class="dots"></span><span class="pg">P370</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0585">延伸阅读</a><span class="dots"></span><span class="pg">P370</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0586">第 31 章 横切三刀：工具面、权限、上下文</a> <span class="pg">P372</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0587">31.1 工具面横切：同样是 read / edit / bash</a><span class="dots"></span><span class="pg">P372</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0588">31.1.1 三派编辑原语</a><span class="dots"></span><span class="pg">P372</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0589">31.1.2 失败可判定性决定一切</a><span class="dots"></span><span class="pg">P374</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0590">31.1.3 grep 该内建还是交给 shell</a><span class="dots"></span><span class="pg">P375</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0591">31.1.4 上下文税怎么算</a><span class="dots"></span><span class="pg">P375</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0592">31.1.5 反模式：按失败率选原语</a><span class="dots"></span><span class="pg">P376</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0593">31.2 权限横切：五种边界模型</a><span class="dots"></span><span class="pg">P376</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0594">31.2.1 五种边界模型</a><span class="dots"></span><span class="pg">P377</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0595">31.2.2 拒绝粒度：命令 / 路径 / 能力</a><span class="dots"></span><span class="pg">P378</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0596">31.2.3 审批缓存键：一次批准别放大成永久放行</a><span class="dots"></span><span class="pg">P379</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0597">31.2.4 默认拒绝 + 白名单：把策略写成配置而不是流程</a><span class="dots"></span><span class="pg">P380</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0598">31.3 上下文横切：压缩、树、账本、按需</a><span class="dots"></span><span class="pg">P380</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0599">31.3.1 为什么长任务总会崩</a><span class="dots"></span><span class="pg">P380</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0600">31.3.2 压缩的不可逆性</a><span class="dots"></span><span class="pg">P382</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0601">31.3.3 skill 渐进加载与 RAG 根本不是一回事</a><span class="dots"></span><span class="pg">P383</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0602">31.3.4 subagent 再解释：它是上下文装置</a><span class="dots"></span><span class="pg">P383</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0603">31.3.5 一套可叠加的默认配置</a><span class="dots"></span><span class="pg">P384</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0604">31.4 三刀合璧</a><span class="dots"></span><span class="pg">P384</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0605">本章小结</a><span class="dots"></span><span class="pg">P385</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0606">FinBot 实战</a><span class="dots"></span><span class="pg">P385</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0607">延伸阅读</a><span class="dots"></span><span class="pg">P386</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0608">第 32 章 扩展点与自建内核</a> <span class="pg">P387</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0609">32.1 五档可编程性</a><span class="dots"></span><span class="pg">P387</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0610">32.1.1 五档各自欠什么债</a><span class="dots"></span><span class="pg">P388</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0611">32.1.2 同一个需求走五遍</a><span class="dots"></span><span class="pg">P389</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0612">32.1.3 允许升档的三条判断线</a><span class="dots"></span><span class="pg">P390</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0613">32.1.4 五家分别落在哪几档</a><span class="dots"></span><span class="pg">P391</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0614">32.2 两百行最小内核</a><span class="dots"></span><span class="pg">P392</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0615">32.2.1 骨架：八个空位</a><span class="dots"></span><span class="pg">P392</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0616">32.2.2 停止条件不归模型</a><span class="dots"></span><span class="pg">P393</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0617">32.2.3 从骨架到可评测</a><span class="dots"></span><span class="pg">P394</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0618">32.3 八个必须先定的默认值</a><span class="dots"></span><span class="pg">P395</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0619">本章小结</a><span class="dots"></span><span class="pg">P396</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0620">FinBot 实战</a><span class="dots"></span><span class="pg">P397</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0621">延伸阅读</a><span class="dots"></span><span class="pg">P397</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0622">第 33 章 选型矩阵与团队落地</a> <span class="pg">P398</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0623">33.1 六场景选型矩阵</a><span class="dots"></span><span class="pg">P398</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0624">33.2 组合的边界</a><span class="dots"></span><span class="pg">P401</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0625">33.3 三条落地路线</a><span class="dots"></span><span class="pg">P403</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0626">33.4 三件别做的事</a><span class="dots"></span><span class="pg">P404</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0627">本章小结</a><span class="dots"></span><span class="pg">P404</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0628">FinBot 实战</a><span class="dots"></span><span class="pg">P404</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0629">延伸阅读</a><span class="dots"></span><span class="pg">P405</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0630">第 34 章 OpenCode 与六台横比</a> <span class="pg">P406</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0631">34.1 治理面：client/server 与 policies</a><span class="dots"></span><span class="pg">P406</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0632">34.1.1 TUI 是客户端，agent 是服务</a><span class="dots"></span><span class="pg">P406</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0633">34.1.2 三层机制各管一件事</a><span class="dots"></span><span class="pg">P408</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0634">34.1.3 v1 → v2：口径税</a><span class="dots"></span><span class="pg">P409</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0635">34.1.4 成本模型：三件套别混为一谈</a><span class="dots"></span><span class="pg">P410</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0636">34.2 运行时原理</a><span class="dots"></span><span class="pg">P410</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0637">34.2.1 一次 prompt 的六步</a><span class="dots"></span><span class="pg">P411</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0638">34.2.2 LSP 诊断回灌：最硬的差异点，也是最容易讲错的一处</a><span class="dots"></span><span class="pg">P411</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0639">34.2.3 Code Mode：改的是工具发现方式</a><span class="dots"></span><span class="pg">P412</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0640">34.2.4 能力从哪来：六步加载顺序</a><span class="dots"></span><span class="pg">P412</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0641">34.3 六台 harness 八决策点横比</a><span class="dots"></span><span class="pg">P413</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0642">34.4 「可治理的开源 harness」的启示</a><span class="dots"></span><span class="pg">P416</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0643">本章小结</a><span class="dots"></span><span class="pg">P417</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0644">FinBot 实战</a><span class="dots"></span><span class="pg">P417</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0645">延伸阅读</a><span class="dots"></span><span class="pg">P418</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-6">第六篇 多模态篇</a> <span class="pg">P419</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0646">第 35 章 扩散模型原理</a> <span class="pg">P420</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0647">35.1 扩散的直觉：加噪可控、去噪可学、迭代必要</a><span class="dots"></span><span class="pg">P420</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0648">35.1.1 一步画完为什么一定糊</a><span class="dots"></span><span class="pg">P421</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0649">35.1.2 把「生成一张图」拆成三段</a><span class="dots"></span><span class="pg">P421</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0650">35.1.3 训练目标为什么能简化成一句 MSE</a><span class="dots"></span><span class="pg">P422</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0651">35.1.4 模型怎么知道自己在第几步</a><span class="dots"></span><span class="pg">P422</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0652">35.1.5 噪声调度：scheduler 决定的那条曲线</a><span class="dots"></span><span class="pg">P423</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0653">35.1.6 ε、v、score：同一个目标的三种说法</a><span class="dots"></span><span class="pg">P423</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0654">35.1.7 四个旋钮分别改的是哪一段</a><span class="dots"></span><span class="pg">P424</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0655">35.2 采样与引导：从 1,000 步到 4 步</a><span class="dots"></span><span class="pg">P425</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0656">35.2.1 三代求解器：同一条路，走法不同</a><span class="dots"></span><span class="pg">P425</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0657">35.2.2 CFG：一条方向向量，以及它过冲的代价</a><span class="dots"></span><span class="pg">P426</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0658">35.2.3 蒸馏：买时间，付上限</a><span class="dots"></span><span class="pg">P427</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0659">35.2.4 步数-质量-耗时三角，与单图成本公式</a><span class="dots"></span><span class="pg">P427</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0660">35.2.5 负向提示其实是同一个式子的复用</a><span class="dots"></span><span class="pg">P427</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0661">35.2.6 采样器怎么选：一张可执行的清单</a><span class="dots"></span><span class="pg">P428</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0662">35.2.7 反模式：一次改四个参数</a><span class="dots"></span><span class="pg">P428</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0663">35.3 架构演化：为什么 2026 年的模型都长这一套</a><span class="dots"></span><span class="pg">P429</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0664">35.3.1 潜空间这笔账：8× 压缩换来什么</a><span class="dots"></span><span class="pg">P429</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0665">35.3.2 UNet → DiT → MMDiT：骨干换了，条件注入也换了</a><span class="dots"></span><span class="pg">P430</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0666">35.3.3 流匹配：把路径拉直，才能少走几步</a><span class="dots"></span><span class="pg">P431</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0667">35.3.4 视频：多出来的那一维最贵</a><span class="dots"></span><span class="pg">P431</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0668">35.3.6 文本编码器：第四件，也是最容易被忽略的一件</a><span class="dots"></span><span class="pg">P432</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0669">35.3.7 baseline 表：为什么正文不复述数字</a><span class="dots"></span><span class="pg">P432</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0670">35.3.8 四件套加一件：MoE 为什么出现在视频模型里</a><span class="dots"></span><span class="pg">P433</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0671">35.4 与 Agent 循环的同构：为什么这两件事是同一个骨架</a><span class="dots"></span><span class="pg">P433</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0672">35.4.1 三条可以直接搬过来的经验</a><span class="dots"></span><span class="pg">P434</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0673">本章小结</a><span class="dots"></span><span class="pg">P435</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0674">FinBot 实战</a><span class="dots"></span><span class="pg">P435</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0675">延伸阅读</a><span class="dots"></span><span class="pg">P435</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0676">第 36 章 ComfyUI：图即程序</a> <span class="pg">P437</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0677">36.1 心智模型：节点图就是程序</a><span class="dots"></span><span class="pg">P437</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0678">36.1.1 三个等价关系</a><span class="dots"></span><span class="pg">P437</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0679">36.1.2 一条请求的完整生命周期</a><span class="dots"></span><span class="pg">P438</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0680">36.1.3 源码结构走读：哪一块负责什么</a><span class="dots"></span><span class="pg">P439</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0681">36.1.4 缓存四档：为什么改一个参数不用全图重跑</a><span class="dots"></span><span class="pg">P439</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0682">36.1.5 两种 JSON：能存的不一定能进服务</a><span class="dots"></span><span class="pg">P440</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0683">36.1.6 自定义节点：扩展的入口也是风险的入口</a><span class="dots"></span><span class="pg">P441</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0684">36.1.7 反模式：三块画布三套环境</a><span class="dots"></span><span class="pg">P441</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0685">36.2 生产级工作流：能出图和能上线是两回事</a><span class="dots"></span><span class="pg">P442</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0686">36.2.1 五层分层：每层只做一件事</a><span class="dots"></span><span class="pg">P442</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0687">36.2.2 ModelPatcher：八个 LoRA 为什么能叠加</a><span class="dots"></span><span class="pg">P444</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0688">36.2.3 版本规范：三件套写进产物元数据</a><span class="dots"></span><span class="pg">P444</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0689">36.2.4 一个 API 出口：从工作流到服务</a><span class="dots"></span><span class="pg">P445</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0690">36.2.5 从画布到服务的四个前置问题</a><span class="dots"></span><span class="pg">P445</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0691">36.2.6 一张上线检查清单</a><span class="dots"></span><span class="pg">P446</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0692">36.3 视频与规模化：显存账与跨卡三坑</a><span class="dots"></span><span class="pg">P447</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0693">36.3.1 硬件基线：先钉死卡，再谈能跑什么</a><span class="dots"></span><span class="pg">P447</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0694">36.3.2 显存账：五项分开算</a><span class="dots"></span><span class="pg">P447</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0695">36.3.3 量级参考表：所有数字带快照</a><span class="dots"></span><span class="pg">P448</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0696">36.3.4 跨卡移植的三处坑</a><span class="dots"></span><span class="pg">P449</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0697">36.3.5 单条成本公式与规模化四件事</a><span class="dots"></span><span class="pg">P449</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0698">36.3.6 队列与失败模式：规模化之后问题全变了</a><span class="dots"></span><span class="pg">P449</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0699">本章小结</a><span class="dots"></span><span class="pg">P450</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0700">FinBot 实战</a><span class="dots"></span><span class="pg">P450</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0701">延伸阅读</a><span class="dots"></span><span class="pg">P451</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0702">第 37 章 可控性与一致性资产</a> <span class="pg">P452</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0703">37.1 提示词与可控性：把抽卡变成调参</a><span class="dots"></span><span class="pg">P452</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0704">37.1.1 抽卡的根源：不可控、不可复现、不可复用</a><span class="dots"></span><span class="pg">P452</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0705">37.1.2 五段式结构</a><span class="dots"></span><span class="pg">P452</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0706">37.1.3 权重、负向与分区：三个旋钮的适用范围与副作用</a><span class="dots"></span><span class="pg">P454</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0707">37.1.4 什么时候用参考图：文字说不清的就给图</a><span class="dots"></span><span class="pg">P455</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0708">37.2 一致性资产：把「同一个」变成可版本化的资产</a><span class="dots"></span><span class="pg">P456</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0709">37.2.1 为什么提示词解决不了一致性</a><span class="dots"></span><span class="pg">P456</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0710">37.2.2 LoRA 最小训练流程：四步</a><span class="dots"></span><span class="pg">P456</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0711">37.2.3 三类 LoRA 不能混着训</a><span class="dots"></span><span class="pg">P458</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0712">37.2.4 参考图体系：比 LoRA 轻的一致性手段</a><span class="dots"></span><span class="pg">P458</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0713">37.2.5 资产版本管理：配对关系写死</a><span class="dots"></span><span class="pg">P459</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0714">37.3 编辑与合成：生成只是起点，改图才是日常</a><span class="dots"></span><span class="pg">P460</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0715">37.3.1 局部重绘：改动 5%，不必重抽 100%</a><span class="dots"></span><span class="pg">P460</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0716">37.3.2 先判断：局部问题还是全局问题</a><span class="dots"></span><span class="pg">P460</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0717">37.3.3 视频侧的编辑：条件驱动优先</a><span class="dots"></span><span class="pg">P461</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0718">37.3.4 编辑链即留痕链</a><span class="dots"></span><span class="pg">P461</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0719">本章小结</a><span class="dots"></span><span class="pg">P462</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0720">FinBot 实战</a><span class="dots"></span><span class="pg">P462</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0721">延伸阅读</a><span class="dots"></span><span class="pg">P463</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0722">第 38 章 评测门禁与工程化平台</a> <span class="pg">P464</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0723">38.1 把「好不好看」变成数字</a><span class="dots"></span><span class="pg">P464</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0724">38.1.1 三层指标</a><span class="dots"></span><span class="pg">P464</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0725">38.1.2 FID 与 CLIP score 的局限</a><span class="dots"></span><span class="pg">P465</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0726">38.1.3 硬门禁与软指标分开</a><span class="dots"></span><span class="pg">P466</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0727">38.2 质量门禁流水线</a><span class="dots"></span><span class="pg">P466</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0728">38.2.1 四步流水线</a><span class="dots"></span><span class="pg">P467</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0729">38.2.2 单变量对照规范</a><span class="dots"></span><span class="pg">P467</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0730">38.2.3 坏样本回流：门禁的第二职能</a><span class="dots"></span><span class="pg">P468</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0731">38.2.4 评测记录即合规留痕</a><span class="dots"></span><span class="pg">P468</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0732">38.3 工程化平台（选修）：把画布变成服务</a><span class="dots"></span><span class="pg">P468</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0733">38.3.1 四层平台</a><span class="dots"></span><span class="pg">P468</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0734">38.3.2 四类资产</a><span class="dots"></span><span class="pg">P469</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0735">38.3.3 多租户：配额、隔离、计费</a><span class="dots"></span><span class="pg">P470</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0736">38.3.4 与组织落地的接口</a><span class="dots"></span><span class="pg">P470</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0737">本章小结</a><span class="dots"></span><span class="pg">P470</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0738">FinBot 实战</a><span class="dots"></span><span class="pg">P471</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0739">延伸阅读</a><span class="dots"></span><span class="pg">P471</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0740">第 39 章 选型、成本与金融合规</a> <span class="pg">P473</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0741">39.1 模型与生态选型</a><span class="dots"></span><span class="pg">P473</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0742">39.1.1 为什么顺序不能反</a><span class="dots"></span><span class="pg">P473</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0743">39.1.2 许可证四类：别用「社区许可」四个字做摘要</a><span class="dots"></span><span class="pg">P474</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0744">39.1.3 开源权重 vs 闭源 API</a><span class="dots"></span><span class="pg">P474</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0745">39.1.4 质量四维与四场景决策</a><span class="dots"></span><span class="pg">P475</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0746">39.1.5 baseline 表：数字只写一处</a><span class="dots"></span><span class="pg">P476</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0747">39.2 许可证红线：一行一条</a><span class="dots"></span><span class="pg">P476</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0748">39.3 金融场景合规：10 条口径表</a><span class="dots"></span><span class="pg">P477</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0749">39.3.1 先分场景：哪些能用，哪些一步都别碰</a><span class="dots"></span><span class="pg">P478</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0750">39.3.2 合规口径表（10 条）</a><span class="dots"></span><span class="pg">P479</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0751">39.3.3 待确认清单：交给法务的最小集合</a><span class="dots"></span><span class="pg">P480</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0752">39.3.4 三条硬要求与标识做法</a><span class="dots"></span><span class="pg">P480</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0753">39.4 落地路线图：先划红线，再谈效率</a><span class="dots"></span><span class="pg">P481</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0754">39.4.1 四阶段路线</a><span class="dots"></span><span class="pg">P481</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0755">39.4.2 与第 33 章选型矩阵的交叉引用</a><span class="dots"></span><span class="pg">P482</span></li>
+<li class="sub"><a href="AI-Agent-原理与实践.html#sec-0756">39.4.3 FinBot 的视觉红线清单</a><span class="dots"></span><span class="pg">P482</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0757">本章小结</a><span class="dots"></span><span class="pg">P482</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0758">FinBot 实战</a><span class="dots"></span><span class="pg">P482</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0759">延伸阅读</a><span class="dots"></span><span class="pg">P483</span></li>
+</ul></div>
+</section>
+<section class="part"><h2 class="pt"><a href="AI-Agent-原理与实践.html#part-7">附录</a> <span class="pg">P485</span></h2>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0760">附录 A 五系列讲次 ↔ 章节映射总表</a> <span class="pg">P486</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0761">Part 1 · 原理（11 讲 → 第一篇）</a><span class="dots"></span><span class="pg">P486</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0762">Part 2 · 生产化与部门落地（16 讲 → 第二、三篇）</a><span class="dots"></span><span class="pg">P487</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0763">Part 3 · 工具巡礼（38 讲 → 第四篇）</a><span class="dots"></span><span class="pg">P488</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0764">Part 4 · 源码解剖（14 讲 → 第五篇）</a><span class="dots"></span><span class="pg">P490</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0765">Part 5 · 扩散与视觉产线（13 讲 → 第六篇）</a><span class="dots"></span><span class="pg">P491</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0766">附录 B 工具速查卡</a> <span class="pg">P492</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0767">L2 执行层 harness —— 解决「谁来干活」</a><span class="dots"></span><span class="pg">P492</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0768">L3 控制平面 / 循环编排层 —— 解决「下一步做什么、何时停」</a><span class="dots"></span><span class="pg">P493</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0769">L4 状态与记忆层 —— 解决「跨 run 记住什么」</a><span class="dots"></span><span class="pg">P493</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0770">L1 持久执行底座 —— 解决「挂了怎么办」</a><span class="dots"></span><span class="pg">P493</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0771">L5 通用编排框架 —— 解决「怎么把 agent 搭起来」</a><span class="dots"></span><span class="pg">P494</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0772">使用守则</a><span class="dots"></span><span class="pg">P494</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0773">附录 C 术语表</a> <span class="pg">P495</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0774">基础概念</a><span class="dots"></span><span class="pg">P495</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0775">契约与规格</a><span class="dots"></span><span class="pg">P495</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0776">上下文与记忆</a><span class="dots"></span><span class="pg">P496</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0777">工具与多体</a><span class="dots"></span><span class="pg">P496</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0778">生产化</a><span class="dots"></span><span class="pg">P497</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0779">协议与检索</a><span class="dots"></span><span class="pg">P497</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0780">工具生态（第四、五篇）</a><span class="dots"></span><span class="pg">P498</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0781">多模态（第六篇）</a><span class="dots"></span><span class="pg">P499</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0782">案例与约定</a><span class="dots"></span><span class="pg">P499</span></li>
+</ul></div>
+<div class="chapter"><h3 class="ct"><a href="AI-Agent-原理与实践.html#sec-0783">附录 D 参考与快照基线</a> <span class="pg">P500</span></h3><ul>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0784">数据基线</a><span class="dots"></span><span class="pg">P500</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0785">取证与引用纪律</a><span class="dots"></span><span class="pg">P500</span></li>
+<li class=""><a href="AI-Agent-原理与实践.html#sec-0786">主要参考材料</a><span class="dots"></span><span class="pg">P500</span></li>
+</ul></div>
+</section>
+<div class="foot">目录由 build/gen_menu.py 从全书 HTML 自动提炼，页码取自主 PDF 正文首现位置；点击条目可跳转到全书对应位置。</div></div><script>
+document.getElementById('q').addEventListener('input',function(){
+ const q=this.value.trim().toLowerCase();
+ document.querySelectorAll('.chapter').forEach(ch=>{
+   let vis=!!ch.textContent.toLowerCase().includes(q);
+   if(!q) vis=true;
+   ch.querySelectorAll('li').forEach(li=>{
+     li.style.display=(!q||li.textContent.toLowerCase().includes(q))?'':'none';
+   });
+   if(q){let any=false;ch.querySelectorAll('li').forEach(li=>{if(li.style.display!=='none')any=true});
+     ch.style.display=any?'':'none';}else ch.style.display='';
+ });
+ document.querySelectorAll('.part').forEach(p=>{if(q){let any=false;p.querySelectorAll('.chapter').forEach(c=>{if(c.style.display!=='none')any=true});p.style.display=any?'':'none';}else p.style.display='';});
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+</script></body></html>
