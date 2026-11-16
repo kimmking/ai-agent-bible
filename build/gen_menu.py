@@ -175,14 +175,17 @@ print("目录 HTML →", OUT, "%.0f KB" % (os.path.getsize(OUT) / 1024), "篇", 
 # 若 menu.pdf 已由 Chrome 打印生成，则补上篇级书签（可重复运行）
 MPDF = os.path.join(BUILD, "menu.pdf")
 if os.path.exists(MPDF):
-    from pypdf import PdfWriter
+    from pypdf import PdfReader, PdfWriter
     marks = [(re.sub(r"<[^>]+>", "", t), int(p) - 1) for t, p in
              re.findall(r'<h2 class="pt"><a[^>]*>(.*?)</a> <span class="pg">P(\d+)</span>', doc)]
-    writer = PdfWriter(clone_from=MPDF)
-    for title, pg in marks:
+    if PdfReader(MPDF).outline:
+        print("目录 PDF 已有书签，跳过")
+    else:
+      writer = PdfWriter(clone_from=MPDF)
+      for title, pg in marks:
         writer.add_outline_item(title=title, page_number=pg)
-    tmp = MPDF + ".tmp"
-    with open(tmp, "wb") as f:
-        writer.write(f)
-    os.replace(tmp, MPDF)
-    print("目录 PDF 书签 →", len(marks), "个篇级书签")
+      tmp = MPDF + ".tmp"
+      with open(tmp, "wb") as f:
+          writer.write(f)
+      os.replace(tmp, MPDF)
+      print("目录 PDF 书签 →", len(marks), "个篇级书签")
