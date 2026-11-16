@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 36-2 ComfyUI 五层生产分层架构</title>
+  <desc>生产级工作流按模型、条件、采样、后处理、输出五层切分，层间靠标准数据类型连接；右侧标出替换各层的影响半径，底部是版本规范与 API 出口。</desc>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 36-2　五层分层：任何一层的替换，都不该改动另外四层</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">读法：看最右列的影响半径——只有模型层是全局变更；改一个参数要同时调三层，说明分层切错了位置。</text>
+  <text x="24" y="94" font-size="12" font-weight="bold" fill="#334155">层</text><text x="182" y="94" font-size="12" font-weight="bold" fill="#334155">包含节点 / 内容</text><text x="612" y="94" font-size="12" font-weight="bold" fill="#334155">输入 / 输出</text><text x="826" y="94" font-size="12" font-weight="bold" fill="#334155">替换影响</text>
+<rect x="24" y="118" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="154.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">① 模型层</text>
+<rect x="166" y="118" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="145" font-size="12" fill="#475569">checkpoint / diffusion + CLIP / VAE</text>
+<text x="182" y="165" font-size="12" fill="#475569">三类分开加载，哈希逐个钉死</text>
+<rect x="598" y="118" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="145" font-size="10.5" fill="#475569">输入：模型文件 + 哈希</text>
+<text x="612" y="165" font-size="10.5" fill="#475569">输出：MODEL / CLIP / VAE</text>
+<rect x="810" y="118" width="126" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="873" y="154.0" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">需重验全部下游</text>
+<rect x="24" y="192" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="228.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">② 条件层</text>
+<rect x="166" y="192" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="219" font-size="12" fill="#475569">prompt 编码、negative、</text>
+<text x="182" y="239" font-size="12" fill="#475569">ControlNet、IPAdapter、mask</text>
+<rect x="598" y="192" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="219" font-size="10.5" fill="#475569">输入：文本 / 参考图 / 遮罩</text>
+<text x="612" y="239" font-size="10.5" fill="#475569">输出：CONDITIONING</text>
+<rect x="810" y="192" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="228.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">局部</text>
+<rect x="24" y="266" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="302.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">③ 采样层</text>
+<rect x="166" y="266" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="293" font-size="12" fill="#475569">sampler × scheduler、</text>
+<text x="182" y="313" font-size="12" fill="#475569">steps、cfg、seed、denoise</text>
+<rect x="598" y="266" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="293" font-size="10.5" fill="#475569">输入：LATENT + 条件</text>
+<text x="612" y="313" font-size="10.5" fill="#475569">输出：LATENT</text>
+<rect x="810" y="266" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="302.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">局部</text>
+<rect x="24" y="340" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="376.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">④ 后处理层</text>
+<rect x="166" y="340" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="367" font-size="12" fill="#475569">放大、局部重绘、</text>
+<text x="182" y="387" font-size="12" fill="#475569">色彩校正、水印</text>
+<rect x="598" y="340" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="367" font-size="10.5" fill="#475569">输入：IMAGE</text>
+<text x="612" y="387" font-size="10.5" fill="#475569">输出：IMAGE</text>
+<rect x="810" y="340" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="376.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">局部</text>
+<rect x="24" y="414" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="450.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">⑤ 输出层</text>
+<rect x="166" y="414" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="441" font-size="12" fill="#475569">保存 / 命名规范 / PNG 元数据</text>
+<text x="182" y="461" font-size="12" fill="#475569">/ 回流资产库</text>
+<rect x="598" y="414" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="441" font-size="10.5" fill="#475569">输入：IMAGE + 元数据</text>
+<text x="612" y="461" font-size="10.5" fill="#475569">输出：文件 / 资产</text>
+<rect x="810" y="414" width="126" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="873" y="450.0" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">需定规范</text>
+  <rect x="24" y="492" width="450" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="44" y="514" font-size="12.5" font-weight="bold" fill="#0f172a">版本规范（写进 PNG 元数据）</text>
+  <text x="44" y="534" font-size="11.5" fill="#475569">workflow 版本 + 模型哈希 + seed 三件套；</text>
+  <text x="44" y="552" font-size="11.5" fill="#475569">另带操作人 / 审批人字段，供合规留痕（第 39 章）。</text>
+  <rect x="486" y="492" width="450" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="506" y="514" font-size="12.5" font-weight="bold" fill="#0f172a">一个 API 出口</text>
+  <text x="506" y="534" font-size="11.5" fill="#475569">Export(API) JSON 模板 → POST /prompt → GET /history → GET /view；</text>
+  <text x="506" y="552" font-size="11.5" fill="#475569">重试系数、超时、队列优先级写在客户端。</text>
+  <text x="24" y="586" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11</text>
+</svg>

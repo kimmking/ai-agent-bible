@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 35-2 CFG 扫描：scale 1 / 3 / 7 / 12 / 20</title>
+  <desc>同一提示词在不同 CFG 强度下的示意对照：低 scale 自由但不管语义，中 scale 平衡，高 scale 外推过头、画面崩坏；下方曲线示意两条此消彼长的趋势。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 35-2　CFG 扫描：提高 scale 不是「更清晰」，是外推过头</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">公式 ε̂ = ε_uncond + s·(ε_cond − ε_uncond)；常用 s ≈ 3–7。下图为教学示意，非真实出图。</text>
+  <text x="60" y="100" font-size="13" font-weight="bold" fill="#334155">同一提示词 · 仅改 CFG · 其余参数固定</text>
+<g>
+<rect x="60" y="120" width="150" height="104" fill="rgb(227, 239, 251)"/>
+<rect x="60" y="190" width="150" height="34" fill="rgb(152, 166, 127)"/>
+<circle cx="135" cy="170" r="24" fill="rgb(47, 97, 229)"/>
+<rect x="60" y="120" width="150" height="104" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+</g>
+<text x="135.0" y="244" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cfg = 1</text>
+<text x="135.0" y="262" font-size="10.5" fill="#64748b" text-anchor="middle">自由：基本不跟随提示</text>
+<text x="135.0" y="276" font-size="10.5" fill="#64748b" text-anchor="middle">，颜色灰淡、构图随机</text>
+<g>
+<rect x="236" y="120" width="150" height="104" fill="rgb(235, 237, 236)"/>
+<rect x="236" y="190" width="150" height="34" fill="rgb(175, 181, 122)"/>
+<circle cx="311" cy="170" r="24" fill="rgb(97, 87, 199)"/>
+<rect x="236" y="120" width="150" height="104" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+</g>
+<text x="311.0" y="244" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cfg = 3</text>
+<text x="311.0" y="262" font-size="10.5" fill="#64748b" text-anchor="middle">偏自由：语义</text>
+<text x="311.0" y="276" font-size="10.5" fill="#64748b" text-anchor="middle">，观感自然</text>
+<g>
+<rect x="412" y="120" width="150" height="104" fill="rgb(244, 233, 216)"/>
+<rect x="412" y="190" width="150" height="34" fill="rgb(203, 200, 115)"/>
+<circle cx="487" cy="170" r="24" fill="rgb(161, 74, 160)"/>
+<rect x="412" y="120" width="150" height="104" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+</g>
+<text x="487.0" y="244" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cfg = 7</text>
+<text x="487.0" y="262" font-size="10.5" fill="#64748b" text-anchor="middle">平衡点：语义与观感兼顾（常用</text>
+<text x="487.0" y="276" font-size="10.5" fill="#64748b" text-anchor="middle">3–7）</text>
+<g>
+<rect x="588" y="120" width="150" height="104" fill="rgb(252, 231, 201)"/>
+<rect x="588" y="190" width="150" height="34" fill="rgb(227, 215, 110)"/>
+<circle cx="663" cy="170" r="24" fill="rgb(213, 63, 129)" stroke="rgb(30,20,90)" stroke-width="2"/>
+<rect x="588" y="120" width="150" height="104" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+</g>
+<text x="663.0" y="244" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cfg = 12</text>
+<text x="663.0" y="262" font-size="10.5" fill="#64748b" text-anchor="middle">外推过头：过</text>
+<text x="663.0" y="276" font-size="10.5" fill="#64748b" text-anchor="middle">和、对比过强</text>
+<g>
+<rect x="764" y="120" width="150" height="104" fill="rgb(255, 232, 232)"/>
+<rect x="764" y="190" width="150" height="34" fill="rgb(232, 232, 104)"/>
+<rect x="816" y="148" width="46" height="46" fill="rgb(232, 40, 104)"/>
+<rect x="764" y="120" width="150" height="104" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+</g>
+<text x="839.0" y="244" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cfg = 20</text>
+<text x="839.0" y="262" font-size="10.5" fill="#64748b" text-anchor="middle">严重过冲：色</text>
+<text x="839.0" y="276" font-size="10.5" fill="#64748b" text-anchor="middle">化、细节僵化</text>
+  <text x="90" y="320" font-size="12" font-weight="bold" fill="#334155">趋势示意（纵轴：相对水平，横轴：CFG scale）</text>
+  <line x1="120" y1="500" x2="820" y2="500" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="120" y1="500" x2="120" y2="324" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="120.0" y1="330" x2="120.0" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="120.0" y="518" font-size="11" fill="#64748b" text-anchor="middle">1</text>
+<line x1="193.68421052631578" y1="330" x2="193.68421052631578" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="193.68421052631578" y="518" font-size="11" fill="#64748b" text-anchor="middle">3</text>
+<line x1="341.0526315789474" y1="330" x2="341.0526315789474" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="341.0526315789474" y="518" font-size="11" fill="#64748b" text-anchor="middle">7</text>
+<line x1="525.2631578947369" y1="330" x2="525.2631578947369" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="525.2631578947369" y="518" font-size="11" fill="#64748b" text-anchor="middle">12</text>
+<line x1="820.0" y1="330" x2="820.0" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="820.0" y="518" font-size="11" fill="#64748b" text-anchor="middle">20</text>
+  <path d="M120,469 L194,412 L341,364 L525,342 L820,333" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M120,378 L194,354 L341,354 L525,412 L820,463" fill="none" stroke="#d97706" stroke-width="2"/>
+  <circle cx="120.0" cy="469.4" r="3.5" fill="#2563eb"/>
+<circle cx="193.68421052631578" cy="411.6" r="3.5" fill="#2563eb"/>
+<circle cx="341.0526315789474" cy="364.0" r="3.5" fill="#2563eb"/>
+<circle cx="525.2631578947369" cy="341.9" r="3.5" fill="#2563eb"/>
+<circle cx="820.0" cy="333.4" r="3.5" fill="#2563eb"/>
+  <circle cx="120.0" cy="377.6" r="3.5" fill="#d97706"/>
+<circle cx="193.68421052631578" cy="353.8" r="3.5" fill="#d97706"/>
+<circle cx="341.0526315789474" cy="353.8" r="3.5" fill="#d97706"/>
+<circle cx="525.2631578947369" cy="411.6" r="3.5" fill="#d97706"/>
+<circle cx="820.0" cy="462.6" r="3.5" fill="#d97706"/>
+  <text x="598.9473684210527" y="331.9" font-size="11.5" fill="#2563eb">提示词遵循（单调升，后段收益递减）</text>
+  <text x="430" y="472" font-size="11.5" fill="#b45309">观感自然（峰值在 3–7，之后快速下滑）</text>
+  <rect x="24" y="496" width="912" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="44" y="514" font-size="12" font-weight="bold" fill="#78350f">结论</text>
+  <text x="96" y="514" font-size="12" fill="#475569">cfg 与 steps 会互相影响：低步数常要略提 cfg 才守得住语义，但过高就崩。不同模型最优区间不同，须在自己模型上实测拐点。</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11 · 示意图，非真实出图</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 4-2 写时、读时、压缩三范式数据流</title>
+  <desc>固定锚走写时、外部知识走读时、运行历史走压缩，三条支流汇入一次拼装，再送入上下文窗口。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 4-2　三范式数据流：三条支流汇入一次拼装</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">写时锚定不变的东西，读时取来可变的知识，压缩让增长的部分瘦身；三者顺序固定。</text>
+
+  <rect x="30" y="96" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">固定锚</text>
+  <text x="46" y="140" font-size="11" fill="#475569">system + tools，人写</text>
+
+  <rect x="30" y="186" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">外部知识</text>
+  <text x="46" y="230" font-size="11" fill="#475569">知识库 / 规则库，按需取</text>
+
+  <rect x="30" y="276" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">运行状态</text>
+  <text x="46" y="320" font-size="11" fill="#475569">history + scratch，逐轮增长</text>
+
+  <path d="M250,127 L296,127" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,217 L296,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,307 L296,307" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="300" y="96" width="270" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="316" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">写时　Context Writing</text>
+  <text x="316" y="140" font-size="11" fill="#475569">结构化写入，只更新变化字段</text>
+
+  <rect x="300" y="186" width="270" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="316" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">读时　Context Retrieval</text>
+  <text x="316" y="230" font-size="11" fill="#475569">先过滤再重排，取 top-5 并标来源</text>
+
+  <rect x="300" y="276" width="270" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="316" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">压缩　Compaction</text>
+  <text x="316" y="320" font-size="11" fill="#475569">远期摘要 + 滑窗 + 优先级队列</text>
+
+  <path d="M570,127 L596,127 L596,206 L612,206" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M570,217 L612,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M570,307 L596,307 L596,238 L612,238" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+  <rect x="616" y="186" width="314" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="632" y="208" font-size="13" font-weight="bold" fill="#0f172a">assemble + trim → send</text>
+  <text x="632" y="228" font-size="11" fill="#475569">带边界标记拼装；超预算直接报错，不静默截断</text>
+  <text x="632" y="244" font-size="11" fill="#2563eb">keep = {system, last_observation}</text>
+
+  <path d="M773,252 L773,282" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="616" y="286" width="314" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="632" y="308" font-size="12" font-weight="bold" fill="#334155">上下文窗口（38k 预算）</text>
+  <text x="632" y="326" font-size="11" fill="#475569">每轮重新拼装，不是维护一份长文本</text>
+
+  <rect x="30" y="368" width="900" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="46" y="390" font-size="12" font-weight="bold" fill="#92400e">顺序固定：先锚定，再取新，再瘦身，最后修剪。</text>
+  <text x="46" y="408" font-size="11" fill="#b45309">反过来会出两类问题：先压缩再检索，压缩时不知道该留什么；先裁剪再压缩，删掉了归纳所需的线索。</text>
+
+  <text x="24" y="456" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 28-1 工具组合合法/非法叠加矩阵</title>
+  <desc>五层 × 五层的叠加矩阵：对角线为同层二选一，非对角线为跨层可叠加；L3 与 L4 相邻，叠加时须写清职责分界。</desc>
+  <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 28-1　工具组合叠加矩阵：五层 × 五层</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">行与列是同一组层；读法是「行上的工具」能否与「列上的工具」同时生效。先横后竖读。</text>
+
+  <text x="260" y="112" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">L5 编排</text>
+  <text x="388" y="112" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">L4 记忆</text>
+  <text x="516" y="112" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">L3 控制</text>
+  <text x="644" y="112" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">L2 执行</text>
+  <text x="772" y="112" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">L1 底座</text>
+
+  <text x="80" y="196" font-size="12" font-weight="bold" fill="#334155">L5 通用编排</text>
+  <text x="80" y="214" font-size="10.5" fill="#64748b">langgraph / crewAI</text>
+  <text x="80" y="284" font-size="12" font-weight="bold" fill="#334155">L4 状态记忆</text>
+  <text x="80" y="302" font-size="10.5" fill="#64748b">mem0 / beads / letta</text>
+  <text x="80" y="372" font-size="12" font-weight="bold" fill="#334155">L3 控制平面</text>
+  <text x="80" y="390" font-size="10.5" fill="#64748b">LoopX</text>
+  <text x="80" y="460" font-size="12" font-weight="bold" fill="#334155">L2 执行层</text>
+  <text x="80" y="476" font-size="10.5" fill="#64748b">claude-code 等</text>
+  <text x="80" y="490" font-size="10.5" fill="#64748b">DSH / Pi</text>
+  <text x="80" y="548" font-size="12" font-weight="bold" fill="#334155">L1 持久底座</text>
+  <text x="80" y="566" font-size="10.5" fill="#64748b">temporal / inngest</text>
+
+  <rect x="200" y="150" width="120" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="260" y="188" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">同层</text>
+  <text x="260" y="206" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">二选一</text>
+  <rect x="328" y="150" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="388" y="196" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="456" y="150" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="516" y="196" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="584" y="150" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="644" y="196" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="712" y="150" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="772" y="196" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+
+  <rect x="200" y="238" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="260" y="284" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="328" y="238" width="120" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="388" y="276" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">同层</text>
+  <text x="388" y="294" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">二选一</text>
+  <rect x="456" y="238" width="120" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="516" y="270" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle">可叠加</text>
+  <text x="516" y="288" font-size="10.5" fill="#92400e" text-anchor="middle">写清职责分界</text>
+  <rect x="584" y="238" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="644" y="284" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="712" y="238" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="772" y="284" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+
+  <rect x="200" y="326" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="260" y="372" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="328" y="326" width="120" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="388" y="358" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle">可叠加</text>
+  <text x="388" y="376" font-size="10.5" fill="#92400e" text-anchor="middle">写清职责分界</text>
+  <rect x="456" y="326" width="120" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="516" y="364" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">同层</text>
+  <text x="516" y="382" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">二选一</text>
+  <rect x="584" y="326" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="644" y="372" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="712" y="326" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="772" y="372" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+
+  <rect x="200" y="414" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="260" y="460" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="328" y="414" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="388" y="460" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="456" y="414" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="516" y="460" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="584" y="414" width="120" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="644" y="452" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">同层</text>
+  <text x="644" y="470" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">二选一</text>
+  <rect x="712" y="414" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="772" y="460" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+
+  <rect x="200" y="502" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="260" y="548" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="328" y="502" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="388" y="548" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="456" y="502" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="516" y="548" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="584" y="502" width="120" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="644" y="548" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">可叠加</text>
+  <rect x="712" y="502" width="120" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="772" y="540" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">同层</text>
+  <text x="772" y="558" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">三选一</text>
+
+  <rect x="200" y="596" width="18" height="18" rx="4" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="228" y="610" font-size="12" fill="#334155">跨层可叠加（互补）</text>
+  <rect x="380" y="596" width="18" height="18" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="408" y="610" font-size="12" fill="#334155">同层二选一（会打架）</text>
+  <rect x="580" y="596" width="18" height="18" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="608" y="610" font-size="12" fill="#334155">可叠加，但须写清职责分界</text>
+  <text x="24" y="644" font-size="11" fill="#94a3b8">来源：本书第 4 篇 · 快照 2026-11</text>
+</svg>

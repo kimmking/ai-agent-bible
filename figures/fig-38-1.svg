@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 38-1 三层评测指标门禁漏斗</title>
+  <desc>生成后依次过自动层硬门禁与人工复核，达标才进资产库；左侧三层指标挂到对应环节，右侧拦下废品分三路回流。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 38-1　评测门禁漏斗：不达标，不进资产库</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">硬门禁拦单张、软指标看趋势；自动层先拦，人只看幸存者——复核量通常因此下降一个数量级。</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">三层指标</text>
+  <text x="24" y="436" font-size="12" font-weight="bold" fill="#334155">废品三路回流（当周处理完，不堆积）</text>
+<rect x="238" y="118" width="464" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="470" y="144" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">生成（带 seed / 参数）</text>
+<text x="470" y="165" font-size="11" fill="#475569" text-anchor="middle">N 张进入评测；题集版本 + seed 组固定</text>
+<path d="M470 180 L470 196" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="254" y="196" width="432" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="470" y="222" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">自动层硬门禁</text>
+<text x="470" y="243" font-size="11" fill="#475569" text-anchor="middle">OCR 文字校验 / 人脸手部检测 / 内容安全分类</text>
+<path d="M470 258 L470 274" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="290" y="274" width="360" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="470" y="300" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">人工复核</text>
+<text x="470" y="321" font-size="11" fill="#475569" text-anchor="middle">成对比较 + Elo（版本 A/B）/ 合规会签</text>
+<path d="M470 336 L470 352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="320" y="352" width="300" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="470" y="378" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">资产库</text>
+<text x="470" y="399" font-size="11" fill="#475569" text-anchor="middle">达标才入库；元数据与评测记录随产物归档</text>
+<rect x="24" y="118" width="200" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="143" font-size="12.5" font-weight="bold" fill="#0f172a">产出层</text>
+<text x="40" y="163" font-size="10" fill="#475569">抽卡率 / 可用率 / 返工率</text>
+<text x="40" y="177" font-size="10" fill="#475569">写进 SLO</text>
+<rect x="24" y="274" width="200" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="40" y="299" font-size="12.5" font-weight="bold" fill="#0f172a">偏好层</text>
+<text x="40" y="319" font-size="10" fill="#475569">成对比较 + Elo——版本 A/B 与回</text>
+<text x="40" y="333" font-size="10" fill="#475569">归</text>
+<rect x="24" y="352" width="200" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="40" y="377" font-size="12.5" font-weight="bold" fill="#0f172a">自动层</text>
+<text x="40" y="397" font-size="10" fill="#475569">OCR / 检测 / 安全——硬门禁拦单张</text>
+<text x="40" y="411" font-size="10" fill="#475569"></text>
+<path d="M224 149 L234 149" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="242" y="140" font-size="10" fill="#2563eb">指标挂到对应环节</text>
+<rect x="736" y="118" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="141" font-size="12" font-weight="bold" fill="#dc2626">拦下：进编辑队列</text>
+<text x="752" y="160" font-size="10" fill="#92400e">局部瑕疵 → inpaint 修复后重走门禁</text>
+<rect x="736" y="196" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="219" font-size="12" font-weight="bold" fill="#dc2626">拦下：进参数基线</text>
+<text x="752" y="238" font-size="10" fill="#92400e">同类废品 → 调整默认参数</text>
+<rect x="736" y="274" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="297" font-size="12" font-weight="bold" fill="#dc2626">拦下：进题集</text>
+<text x="752" y="316" font-size="10" fill="#92400e">系统性缺陷 → 成为常驻考题</text>
+<path d="M700 180 L736 150" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<path d="M660 258 L736 228" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <rect x="24" y="462" width="912" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="44" y="478" font-size="12" font-weight="bold" fill="#0f172a">前提</text>
+  <text x="96" y="478" font-size="11.5" fill="#475569">题集版本化 + seed 组固定 + 单变量对照——门禁的一切结论都建立在对照干净的前提上。</text>
+  <text x="96" y="495" font-size="11.5" fill="#475569">评测记录随物料归档，成为合规留痕的一部分（第 39 章）。</text>
+  <text x="24" y="526" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11 · 阈值为示意，需按业务标定</text>
+</svg>

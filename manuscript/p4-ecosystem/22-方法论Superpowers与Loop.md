@@ -91,11 +91,11 @@ Superpowers 的做法是在会话生命周期的三个位置同时下钩子，�
 
 ```
 claude › "This is just a simple question."
-rule   › Questions are tasks. Check for skills.                    ⛔
+rule   › Questions are tasks. Check for skills.                    ✗
 claude › "I need more context first."
-rule   › Skill check comes BEFORE clarifying questions.            ⛔
+rule   › Skill check comes BEFORE clarifying questions.            ✗
 claude › "I know what that means."
-rule   › Knowing the concept ≠ using the skill.                    ⛔
+rule   › Knowing the concept ≠ using the skill.                    ✗
 ```
 
 三次都想跳过 TDD，三次被同一张表拦下。注意第二、三条：它们拦的不是「偷懒」，是**顺序错误**——先澄清再查技能，先查技能再回答。流程类纪律的多数失效，都发生在顺序上。
@@ -530,6 +530,8 @@ on_violation: reject       # 不是警告，是直接拒绝
 ## 22.5 四讲作为一把尺子
 
 先给判断：**这四讲不是四个产品，是一组判据。后面二十九讲讲的每个工具，都可以用它们量一遍。**
+
+![图 22-1 方法论四段：纪律 → 计划 → 执行 → 门控](../figures/fig-22-1.svg)
 
 四讲的分工可以压成一张表：
 

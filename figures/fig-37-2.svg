@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 37-2 LoRA 训练-资产-版本配对关系</title>
+  <desc>左列训练四步产出 LoRA 资产，进入注册表登记配对关系；右列引用链：基座 → LoRA → 产物，换基座即整链失效。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 37-2　LoRA：从训练四步到资产配对</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">一致性要能被测、被版本化：训练产出资产，注册表存配对关系，产物沿引用链携带全部上游版本。</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">训练四步（图 LoRA，4090 可跑）</text>
+  <text x="316" y="98" font-size="12" font-weight="bold" fill="#334155">资产注册表（YAML）</text>
+  <text x="668" y="98" font-size="12" font-weight="bold" fill="#334155">引用链</text>
+<rect x="24" y="118" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="143" font-size="13" font-weight="bold" fill="#0f172a">① 数据准备</text>
+<text x="40" y="164" font-size="10.5" fill="#475569">20–30 张；角度 / 光线 / 背景多样</text>
+<path d="M139 180 L139 196" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="196" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="221" font-size="13" font-weight="bold" fill="#0f172a">② 打标</text>
+<text x="40" y="242" font-size="10.5" fill="#475569">唯一触发词（如 FINBOT_CHAR），不用常</text>
+<path d="M139 258 L139 274" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="274" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="299" font-size="13" font-weight="bold" fill="#0f172a">③ 训练</text>
+<text x="40" y="320" font-size="10.5" fill="#475569">秩 / 步数 / 学习率，宁少勿多</text>
+<path d="M139 336 L139 352" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="352" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="377" font-size="13" font-weight="bold" fill="#0f172a">④ 验收</text>
+<text x="40" y="398" font-size="10.5" fill="#475569">同 LoRA × 5 组新提示词，看跨条件稳定</text>
+<rect x="300" y="118" width="320" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="316" y="142" font-size="12.5" font-weight="bold" fill="#0f172a">资产注册表：存配对关系，不只存文件</text>
+<text x="316" y="170" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">assets/registry.yaml</text>
+<text x="316" y="192" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">char_lora_v2:</text>
+<text x="316" y="214" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  base: sdxl_1.0      # 换基座即失效</text>
+<text x="316" y="236" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  trigger: FINBOT_CHAR</text>
+<text x="316" y="258" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  strength: 0.75</text>
+<text x="316" y="280" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  trained_on: 2026-11-11</text>
+<text x="316" y="302" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  license: 内部素材（有凭证）</text>
+<text x="316" y="324" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">style_lora_v1:</text>
+<text x="316" y="346" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  base: sdxl_1.0      # 与角色叠加都降权</text>
+<text x="316" y="368" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  strength: 0.55</text>
+<text x="316" y="396" font-size="10.5" fill="#d97706">缺任何一行，不进生产工作流</text>
+<rect x="668" y="118" width="150" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="743" y="142" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">基座 sdxl_1.0</text>
+<text x="743" y="160" font-size="10" fill="#64748b" text-anchor="middle">模型文件 + 哈希</text>
+<rect x="668" y="206" width="150" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="743" y="230" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">char_lora_v2</text>
+<text x="743" y="248" font-size="10" fill="#64748b" text-anchor="middle">触发词 + 强度 0.75</text>
+<rect x="668" y="294" width="150" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="743" y="318" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">style_lora_v1</text>
+<text x="743" y="336" font-size="10" fill="#64748b" text-anchor="middle">强度 0.55（叠加都降权）</text>
+<rect x="668" y="382" width="150" height="56" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="743" y="406" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">产物 PNG</text>
+<text x="743" y="424" font-size="10" fill="#64748b" text-anchor="middle">元数据含模型哈希 + seed</text>
+<path d="M743 174 L743 202" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M743 262 L743 290" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M743 350 L743 378" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="24" y="440" width="912" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="44" y="456" font-size="12" font-weight="bold" fill="#dc2626">两条红线</text>
+  <text x="128" y="456" font-size="11.5" fill="#475569">换基座即失效——补丁针对特定基座训练，基座变了增量无意义；</text>
+  <text x="128" y="474" font-size="11.5" fill="#475569">训练素材授权必须留凭证——品牌 / 人物类 LoRA 合规风险最高（第 39 章）。</text>
+  <text x="24" y="506" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 15-2 HITL 三态流转</title>
+  <desc>自动、建议、升级人审三态的迁移条件与人工结论回流路径。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">图 15-2　HITL 三态流转：自动 / 建议 / 升级人审</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">从左到右是风险升级，从右到左的虚线是经验回流——闸门不只是阻断，还要能教会系统。</text>
+
+  <rect x="60" y="118" width="220" height="124" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="76" y="146" font-size="15" font-weight="bold" fill="#0f172a">自动执行</text>
+  <text x="76" y="170" font-size="11.5" fill="#475569">无需人工介入，全量吞吐</text>
+  <text x="76" y="198" font-size="11" fill="#64748b">触发：置信 ≥ 0.9 且动作可逆</text>
+  <text x="76" y="216" font-size="11" fill="#64748b">（只读查询、内部低额写入）</text>
+
+  <rect x="370" y="118" width="220" height="124" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="386" y="146" font-size="15" font-weight="bold" fill="#0f172a">建议</text>
+  <text x="386" y="170" font-size="11.5" fill="#475569">Agent 出方案，人点确认</text>
+  <text x="386" y="198" font-size="11" fill="#64748b">触发：0.7 ≤ 置信 &lt; 0.9</text>
+  <text x="386" y="216" font-size="11" fill="#64748b">或有写动作但低于金额阈</text>
+
+  <rect x="680" y="118" width="220" height="124" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="696" y="146" font-size="15" font-weight="bold" fill="#0f172a">升级人审</text>
+  <text x="696" y="170" font-size="11.5" fill="#475569">审批 / 接管 / 双人复核</text>
+  <text x="696" y="198" font-size="11" fill="#64748b">触发：置信 &lt; 0.7、金额超阈、</text>
+  <text x="696" y="216" font-size="11" fill="#64748b">新场景、拒两次、超 SLA</text>
+
+  <path d="M280,180 L366,180" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="323" y="108" font-size="11" fill="#475569" text-anchor="middle">置信落入中间带</text>
+
+  <path d="M590,180 L676,180" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="633" y="108" font-size="11" fill="#475569" text-anchor="middle">拒两次 / 超 SLA</text>
+
+  <path d="M790,242 L790,330" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>
+  <path d="M790,330 L170,330" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>
+  <path d="M170,330 L170,246" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arp)" fill="none"/>
+  <text x="480" y="322" font-size="11.5" fill="#6d28d9" text-anchor="middle">人工结论回流：拒单与接管 → 反例集 + 微调队列 → 策略与提示词迭代</text>
+
+  <text x="60" y="372" font-size="12" fill="#0f172a">· 中间态「建议」是最该常驻的一档：Agent 干活但不签字，人力成本远低于全量审批。</text>
+  <text x="60" y="396" font-size="12" fill="#0f172a">· 三态迁移条件必须是可判定的谓词，不能写成「视情况而定」。</text>
+  <text x="60" y="420" font-size="12" fill="#0f172a">· 假 HITL 比没有更危险：弹窗默认同意、拒单无效、接管无回退、转人无路由。</text>
+
+  <text x="24" y="452" font-size="11.5" fill="#0f172a">验收口径：升级准确率、误升率、漏升率、人工接管时长——四个数字一起看，缺一个都判断不了闸的好坏。</text>
+  <text x="24" y="486" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+</svg>

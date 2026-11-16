@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 30-1 Codex 三层防御闸门</title>
+  <desc>一条命令从模型发出到真正执行要过三道闸：审批策略管要不要问人，静态分析管像不像危险命令，OS 沙箱管能碰到什么。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 30-1　Codex 三层防御闸门</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">三道闸不是同一件事的三次确认，而是三种互不重叠的判定：任何一道拦下都执行不了。</text>
+
+  <rect x="60" y="88" width="300" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="112" font-size="13.5" font-weight="bold" fill="#0f172a">模型发出 tool_call: shell</text>
+  <text x="80" y="132" font-size="11" fill="#64748b">例：rm -rf /tmp/build</text>
+
+  <path d="M210,142 L210,168" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="170" width="300" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="196" font-size="14" font-weight="bold" fill="#0f172a">闸 1 · 审批策略</text>
+  <text x="80" y="218" font-size="11" fill="#475569">suggest · auto-edit · full-auto</text>
+
+  <path d="M210,232 L210,258" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="260" width="300" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="80" y="286" font-size="14" font-weight="bold" fill="#0f172a">闸 2 · 静态命令分析 execpolicy</text>
+  <text x="80" y="308" font-size="11" fill="#475569">Starlark prefix_rule 白名单</text>
+
+  <path d="M210,322 L210,348" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="350" width="300" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="376" font-size="14" font-weight="bold" fill="#0f172a">闸 3 · OS 沙箱</text>
+  <text x="80" y="398" font-size="11" fill="#475569">Seatbelt · Landlock · seccomp</text>
+
+  <path d="M210,412 L210,438" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="440" width="300" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="464" font-size="13.5" font-weight="bold" fill="#0f172a">真正执行</text>
+  <text x="80" y="484" font-size="11" fill="#475569">受 writable_roots 约束</text>
+
+  <path d="M360,201 L396,201" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M360,291 L396,291" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M360,381 L396,381" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <rect x="400" y="170" width="480" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="420" y="196" font-size="12.5" font-weight="bold" fill="#1d4ed8">管「要不要问人」</text>
+  <text x="420" y="218" font-size="11" fill="#475569">策略层不判断命令内容；full-auto 不等于无沙箱</text>
+
+  <rect x="400" y="260" width="480" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="420" y="286" font-size="12.5" font-weight="bold" fill="#0f766e">管「像不像危险命令」</text>
+  <text x="420" y="308" font-size="11" fill="#475569">白名单未命中一律入沙箱，组合与别名绕不过</text>
+
+  <rect x="400" y="350" width="480" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="420" y="376" font-size="12.5" font-weight="bold" fill="#6d28d9">管「就算跑了能碰到什么」</text>
+  <text x="420" y="398" font-size="11" fill="#475569">内核强制、应用改不了；writable_roots 列可写根</text>
+
+  <text x="40" y="524" font-size="12" fill="#0f172a">三条路径：规则命中 allow 直跑（快）；未命中或判 prompt 入沙箱（慢）；命中 forbid 显式失败，不静默降级。</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">来源：openai/codex · crates/codex-execpolicy · 第 5 篇 · 快照 2026-11-11</text>
+</svg>

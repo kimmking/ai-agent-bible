@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 32-1 五档可编程性阶梯</title>
+  <desc>配置、Skill、Hook、Plugin、Fork 五档自下而上排列，表达力与组织成本递增，回滚确定性递减。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 32-1　五档可编程性阶梯：越往上越能表达，也越难收回</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">每一档写「形态」与「回滚方式」；下方三行是同一档位的成本、兼容与契约归属。</text>
+
+  <text x="48" y="200" font-size="12" fill="#64748b">升档方向：表达力 ↑　组织成本 ↑　回滚确定性 ↓</text>
+  <path d="M66,396 L66,236" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="96" y="324" width="148" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="112" y="348" font-size="13" font-weight="bold" fill="#0f172a">① 配置</text>
+  <text x="112" y="368" font-size="11" fill="#475569">JSON / TOML</text>
+  <text x="112" y="386" font-size="11" fill="#64748b">改回即回滚</text>
+
+  <rect x="260" y="296" width="148" height="104" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="276" y="320" font-size="13" font-weight="bold" fill="#0f172a">② Skill</text>
+  <text x="276" y="340" font-size="11" fill="#475569">提示词 + 脚本</text>
+  <text x="276" y="358" font-size="11" fill="#64748b">删文件即回滚</text>
+
+  <rect x="424" y="268" width="148" height="132" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="440" y="292" font-size="13" font-weight="bold" fill="#0f172a">③ Hook</text>
+  <text x="440" y="312" font-size="11" fill="#475569">生命周期回调</text>
+  <text x="440" y="330" font-size="11" fill="#64748b">需改宿主配置</text>
+
+  <rect x="588" y="240" width="148" height="160" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="604" y="264" font-size="13" font-weight="bold" fill="#0f172a">④ Plugin</text>
+  <text x="604" y="284" font-size="11" fill="#475569">注册新能力</text>
+  <text x="604" y="302" font-size="11" fill="#64748b">卸载即可</text>
+
+  <rect x="752" y="212" width="148" height="188" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="768" y="236" font-size="13" font-weight="bold" fill="#0f172a">⑤ Fork</text>
+  <text x="768" y="256" font-size="11" fill="#475569">改内核源码</text>
+  <text x="768" y="274" font-size="11" fill="#64748b">合并冲突</text>
+
+  <rect x="96" y="416" width="804" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="439" font-size="11" fill="#64748b">组织成本</text>
+  <text x="170" y="439" font-size="11" fill="#334155" text-anchor="middle">零</text>
+  <text x="334" y="439" font-size="11" fill="#334155" text-anchor="middle">低</text>
+  <text x="498" y="439" font-size="11" fill="#334155" text-anchor="middle">中</text>
+  <text x="662" y="439" font-size="11" fill="#334155" text-anchor="middle">高</text>
+  <text x="826" y="439" font-size="11" fill="#334155" text-anchor="middle">最高</text>
+  <path d="M244,416 L244,452 M408,416 L408,452 M572,416 L572,452 M736,416 L736,452" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="96" y="452" width="804" height="36" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="475" font-size="11" fill="#64748b">升级兼容</text>
+  <text x="170" y="475" font-size="11" fill="#334155" text-anchor="middle">最安全</text>
+  <text x="334" y="475" font-size="11" fill="#334155" text-anchor="middle">高</text>
+  <text x="498" y="475" font-size="11" fill="#334155" text-anchor="middle">中</text>
+  <text x="662" y="475" font-size="11" fill="#334155" text-anchor="middle">低</text>
+  <text x="826" y="475" font-size="11" fill="#334155" text-anchor="middle">自担</text>
+  <path d="M244,452 L244,488 M408,452 L408,488 M572,452 L572,488 M736,452 L736,488" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="96" y="488" width="804" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="511" font-size="11" fill="#64748b">契约归属</text>
+  <text x="170" y="511" font-size="11" fill="#334155" text-anchor="middle">宿主</text>
+  <text x="334" y="511" font-size="11" fill="#334155" text-anchor="middle">SKILL.md</text>
+  <text x="498" y="511" font-size="11" fill="#334155" text-anchor="middle">事件名与参数</text>
+  <text x="662" y="511" font-size="11" fill="#334155" text-anchor="middle">插件 API</text>
+  <text x="826" y="511" font-size="11" fill="#334155" text-anchor="middle">你自己</text>
+
+  <text x="48" y="556" font-size="12" fill="#0f172a">红线：能用 skill 解决就不写 hook；能用配置表达就不写插件。升档要有人署名维护契约。</text>
+  <text x="24" y="586" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 快照 2026-11</text>
+</svg>
