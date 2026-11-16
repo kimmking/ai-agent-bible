@@ -67,16 +67,29 @@ def main(merge=False):
     print(f"\n章节 {len(all_files)} 个，总汉字 {total:,}，SVG {len(svgs)} 张 → {out}")
 
     if merge:
+        cover = """# AI Agent 原理与实践
+
+![封面](../figures/fig-cover.svg)
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | kimmking |
+| 日期 | 2026-11-16 |
+| 版本 | v0.1 |
+| 规模 | 39 章 · 六篇 · 273,564 汉字 · 59 张 SVG 图 |
+
+---
+"""
         parts = []
         for part, files in ORDER:
             parts.append(f"\n\n---\n\n# {part}\n")
             for f in files:
                 t = open(f, encoding="utf-8").read()
-                # 合并版中把相对图路径改为绝对 figures 路径
-                t = re.sub(r"\]\((\.\/|\.\./)*(figures/fig-[\w\-\.]+\.svg)\)", r"](\2)", t)
+                # 合并版位于 build/ 下，图统一引用 ../figures/
+                t = re.sub(r"\]\((\.\/|\.\./)*(figures/fig-[\w\-\.]+\.svg)\)", r"](../\2)", t)
                 parts.append(t)
         mo = os.path.join(ROOT, "build", "AI-Agent-原理与实践-合并版.md")
-        open(mo, "w", encoding="utf-8").write("# AI Agent 原理与实践\n" + "".join(parts))
+        open(mo, "w", encoding="utf-8").write(cover + "".join(parts))
         print(f"合并版 → {mo}")
 
 if __name__ == "__main__":

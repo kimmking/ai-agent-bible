@@ -166,6 +166,10 @@ li{margin:3px 0}
 a{color:var(--accent)}
 figure.fig{margin:22px 0;text-align:center;break-inside:avoid}
 figure.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.cover-art{display:block;width:min(100%,680px);height:auto;margin:0 auto;
+ border:1px solid var(--line);box-shadow:0 10px 34px rgba(15,23,42,.09);background:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+ clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .print-btn{position:fixed;right:22px;top:20px;z-index:20;padding:9px 14px;border:1px solid var(--line);
  border-radius:6px;background:#fff;color:var(--ink);font:13px -apple-system,"PingFang SC",sans-serif;
  cursor:pointer;box-shadow:0 2px 8px #00000010}
@@ -177,7 +181,8 @@ figure.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-ra
  html,body{font-size:10.5pt;line-height:1.7}
  #sidebar,.print-btn,#progress{display:none!important}
  main{margin:0;max-width:none;padding:0}
- .cover{min-height:auto;page-break-after:always;padding-top:90px;border-bottom:none}
+ .cover{min-height:auto;page-break-after:always;padding:0;border-bottom:none;display:block}
+ .cover-art{width:100%;border:none;box-shadow:none;margin:0}
  .cover h1{font-size:34pt}
  .part-title{page-break-before:always;margin:0 0 24px;font-size:22pt}
  article{page-break-before:always}
@@ -247,21 +252,21 @@ def main():
             body.append('<article id="%s">%s</article>' % (recs[0][2] if recs else "article", rendered))
             chapters.append((recs, os.path.basename(f)))
         toc_parts.append((part, chapters))
+    cover_b64 = base64.b64encode(
+        open(os.path.join(FIG, "fig-cover.svg"), "rb").read()).decode("ascii")
     doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="kimmking"><meta name="date" content="2026-11-16"><meta name="version" content="v0.1">
 <title>AI Agent 原理与实践</title><style>%s</style></head><body>
 <div id="progress"></div><button class="print-btn" id="printBtn">打印 / 存为 PDF</button>
 <nav id="sidebar"><h2>目录</h2><input id="search" placeholder="搜索章节…" autocomplete="off">
 %s</nav><main>
-<section class="cover"><div class="kicker">AI AGENT · 从原理到落地</div>
-<h1>AI Agent<br>原理与实践</h1>
-<p class="sub">把 agent-series 五部曲（Part 1–5，共 92 讲）重组为一本体系化的书</p>
-<div class="stats"><div><b>39</b>章 · 六篇</div><div><b>273,564</b>汉字</div>
-<div><b>59</b>张 SVG 图</div><div><b>750</b>个小节</div></div>
-<p class="meta">快照基线：2026-09（工具 star） / 2026-11-11（源码、模型、合规）<br>
-生成日期：2026-11-16　·　证据分级 A/B/C · FinBot 示例数字均为教学口径</p></section>
+<section class="cover"><img class="cover-art" alt="AI Agent 原理与实践封面：作者 kimmking，2026-11-16，v0.1"
+ src="data:image/svg+xml;base64,%s">
+<h1 class="sr-only">AI Agent 原理与实践</h1>
+<p class="sr-only">作者 kimmking · 2026-11-16 · v0.1 · 39 章 · 273,564 汉字 · 59 张图</p></section>
 %s
-</main><script>%s</script></body></html>""" % (CSS, toc_html(toc_parts), "\n".join(body), JS)
+</main><script>%s</script></body></html>""" % (CSS, toc_html(toc_parts), cover_b64, "\n".join(body), JS)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(doc)
     print("HTML →", OUT, "%.1f MB" % (os.path.getsize(OUT) / 1024 / 1024))

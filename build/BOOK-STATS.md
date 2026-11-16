@@ -90,7 +90,7 @@
 
 ## SVG 图
 
-共 59 张：
+共 60 张：
 
 - fig-0-1.svg
 - fig-1-1.svg
@@ -151,3 +151,4 @@
 - fig-7-1.svg
 - fig-8-1.svg
 - fig-9-1.svg
+- fig-cover.svg（未被引用）
