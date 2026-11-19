@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 33-1 六场景 × 五层工具选型矩阵</title>
+  <desc>六个团队场景在五层坐标系上的默认组合；空格写「不引入」同样是决定。</desc>
+  <rect x="0" y="0" width="960" height="612" fill="#ffffff"/>
+  <text x="40" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 33-1　六场景 × 五层工具选型矩阵</text>
+  <text x="40" y="64" font-size="12" fill="#64748b">横向读：一个场景凑齐五层才算可交付；纵向读：同层只选一个，跨层才叠加。</text>
+
+  <rect x="40" y="84" width="124" height="52" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="115" font-size="12.5" font-weight="bold" fill="#334155">场景 \ 层</text>
+  <rect x="164" y="84" width="156" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180" y="106" font-size="12.5" font-weight="bold" fill="#1e40af">L1 持久底座</text>
+  <text x="180" y="124" font-size="10.5" fill="#64748b">挂了怎么办</text>
+  <rect x="320" y="84" width="156" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="336" y="106" font-size="12.5" font-weight="bold" fill="#1e40af">L2 执行层</text>
+  <text x="336" y="124" font-size="10.5" fill="#64748b">谁来干活</text>
+  <rect x="476" y="84" width="156" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="492" y="106" font-size="12.5" font-weight="bold" fill="#1e40af">L3 控制平面</text>
+  <text x="492" y="124" font-size="10.5" fill="#64748b">下一步做什么、何时停</text>
+  <rect x="632" y="84" width="156" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="648" y="106" font-size="12.5" font-weight="bold" fill="#1e40af">L4 状态与记忆</text>
+  <text x="648" y="124" font-size="10.5" fill="#64748b">跨 run 记住什么</text>
+  <rect x="788" y="84" width="156" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="804" y="106" font-size="12.5" font-weight="bold" fill="#1e40af">L5 编排框架</text>
+  <text x="804" y="124" font-size="10.5" fill="#64748b">流程怎么搭起来</text>
+
+  <rect x="40" y="136" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="172" font-size="12" font-weight="bold" fill="#0f172a">个人提效</text>
+  <rect x="164" y="136" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="176" y="172" font-size="11" fill="#334155">不引入</text>
+  <rect x="320" y="136" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="172" font-size="11" fill="#334155">Claude Code / Codex</text>
+  <rect x="476" y="136" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="488" y="172" font-size="11" fill="#334155">宿主自带循环</text>
+  <rect x="632" y="136" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="644" y="164" font-size="11" fill="#334155">AGENTS.md</text>
+  <text x="644" y="182" font-size="11" fill="#64748b">仓库文档</text>
+  <rect x="788" y="136" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="172" font-size="11" fill="#334155">不引入</text>
+
+  <rect x="40" y="198" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="226" font-size="12" font-weight="bold" fill="#0f172a">团队仓库</text>
+  <text x="52" y="244" font-size="12" font-weight="bold" fill="#0f172a">+ CI</text>
+  <rect x="164" y="198" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="176" y="234" font-size="11" fill="#334155">不引入</text>
+  <rect x="320" y="198" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="226" font-size="11" fill="#334155">Codex</text>
+  <text x="332" y="244" font-size="11" fill="#64748b">OS 沙箱可复现</text>
+  <rect x="476" y="198" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="488" y="234" font-size="11" fill="#334155">节点白名单</text>
+  <rect x="632" y="198" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="644" y="234" font-size="11" fill="#334155">版本钉死</text>
+  <rect x="788" y="198" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="234" font-size="11" fill="#334155">不引入</text>
+
+  <rect x="40" y="260" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="296" font-size="12" font-weight="bold" fill="#0f172a">企业治理</text>
+  <rect x="164" y="260" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="176" y="296" font-size="11" fill="#334155">仅追加账本</text>
+  <rect x="320" y="260" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="296" font-size="11" fill="#334155">WorkBuddy / DSH</text>
+  <rect x="476" y="260" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="488" y="288" font-size="11" fill="#334155">LoopX 式</text>
+  <text x="488" y="306" font-size="11" fill="#334155">控制平面</text>
+  <rect x="632" y="260" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="644" y="288" font-size="11" fill="#334155">目录树 + traces</text>
+  <rect x="788" y="260" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="296" font-size="11" fill="#334155">不引入</text>
+
+  <rect x="40" y="322" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="358" font-size="12" font-weight="bold" fill="#0f172a">CI 无人值守</text>
+  <rect x="164" y="322" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="176" y="350" font-size="11" fill="#334155">temporal</text>
+  <text x="176" y="368" font-size="11" fill="#334155">持久执行</text>
+  <rect x="320" y="322" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="350" font-size="11" fill="#334155">headless 入口</text>
+  <text x="332" y="368" font-size="11" fill="#64748b">opencode run</text>
+  <rect x="476" y="322" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="488" y="358" font-size="11" fill="#334155">配额 + 门控</text>
+  <rect x="632" y="322" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="644" y="358" font-size="11" fill="#334155">会话可续跑</text>
+  <rect x="788" y="322" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="350" font-size="11" fill="#334155">langgraph</text>
+  <text x="800" y="368" font-size="11" fill="#334155">图编排</text>
+
+  <rect x="40" y="384" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="420" font-size="12" font-weight="bold" fill="#0f172a">长跑任务</text>
+  <rect x="164" y="384" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="176" y="412" font-size="11" fill="#334155">temporal / restate</text>
+  <text x="176" y="430" font-size="11" fill="#64748b">崩溃后续跑</text>
+  <rect x="320" y="384" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="412" font-size="11" fill="#334155">DSH</text>
+  <text x="332" y="430" font-size="11" fill="#64748b">挂载可撤销</text>
+  <rect x="476" y="384" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="488" y="412" font-size="11" fill="#334155">五步 tick + 配额</text>
+  <rect x="632" y="384" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="644" y="412" font-size="11" fill="#334155">append-only 账本</text>
+  <rect x="788" y="384" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="412" font-size="11" fill="#334155">状态图 + 熔断</text>
+
+  <rect x="40" y="446" width="124" height="62" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="482" font-size="12" font-weight="bold" fill="#0f172a">多体协作</text>
+  <rect x="164" y="446" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="176" y="474" font-size="11" fill="#334155">视任务加</text>
+  <text x="176" y="492" font-size="11" fill="#334155">持久底座</text>
+  <rect x="320" y="446" width="156" height="62" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="332" y="482" font-size="11" fill="#334155">subagent 执行层</text>
+  <rect x="476" y="446" width="156" height="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="488" y="474" font-size="11" fill="#334155">交接契约 + 租约</text>
+  <rect x="632" y="446" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="644" y="482" font-size="11" fill="#334155">可验证交接</text>
+  <rect x="788" y="446" width="156" height="62" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="474" font-size="11" fill="#334155">crewai / langgraph</text>
+  <text x="800" y="492" font-size="11" fill="#64748b">按治理需求排序</text>
+
+  <text x="40" y="540" font-size="12" fill="#0f172a">读法：每行横向凑齐才算可交付；「不引入」是主动决定，强行填上就是过度设计。</text>
+  <text x="40" y="560" font-size="12" fill="#64748b">本表为 B 级教学归纳（2026-11-11 基线），逐工具结论回到第 24、25 章的 A 级证据；同层只选一个。</text>
+  <text x="24" y="598" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 快照 2026-11</text>
+</svg>

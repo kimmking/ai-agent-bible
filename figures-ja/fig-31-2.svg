@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 31-2 五种边界模型光谱：拦得住与留得下</title>
+  <desc>同一个「拒绝」可以落在内核级、回调级、插件级、产品策略级或不设防五个位置；越靠内核越拦得住，越靠应用越留得下。</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="470" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 31-2　五种边界模型光谱：拦得住与留得下</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">同一个「拒绝」，五个不同位置。位置决定了它能不能被绕过、能不能被审计、能不能被复用。</text>
+
+  <text x="48" y="110" font-size="13" font-weight="bold" fill="#0f172a">越靠内核：越「拦得住」（安全）</text>
+  <text x="912" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">越靠应用：越「留得下」（合规）</text>
+  <text x="480" y="110" font-size="11.5" fill="#64748b" text-anchor="middle">两者不是替代关系，是分工</text>
+
+  <path d="M48,140 L912,140" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <circle cx="128" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="304" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="480" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="656" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="832" cy="140" r="4" fill="#d97706"/>
+  <path d="M128,144 L128,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M304,144 L304,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M480,144 L480,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M656,144 L656,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M832,144 L832,164" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <rect x="48" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="64" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">内核级</text>
+  <text x="64" y="212" font-size="10.5" fill="#475569">Codex OS sandbox</text>
+  <text x="64" y="240" font-size="11" fill="#475569">绕过：难，除非出沙箱</text>
+  <text x="64" y="260" font-size="11" fill="#475569">可审计：中（只留结果）</text>
+  <text x="64" y="286" font-size="10.5" fill="#94a3b8">CI · 强隔离</text>
+
+  <rect x="224" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">回调级</text>
+  <text x="240" y="212" font-size="10.5" fill="#475569">Claude hooks + canUseTool</text>
+  <text x="240" y="240" font-size="11" fill="#475569">绕过：改宿主即可</text>
+  <text x="240" y="260" font-size="11" fill="#475569">可审计：高（留意图）</text>
+  <text x="240" y="286" font-size="10.5" fill="#94a3b8">可编程 · 企业接管</text>
+
+  <rect x="400" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="416" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">插件级</text>
+  <text x="416" y="212" font-size="10.5" fill="#475569">DSH sandbox 后端插件</text>
+  <text x="416" y="240" font-size="11" fill="#475569">绕过：换插件即可</text>
+  <text x="416" y="260" font-size="11" fill="#475569">可审计：中</text>
+  <text x="416" y="286" font-size="10.5" fill="#94a3b8">平台化 · 可替换</text>
+
+  <rect x="576" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="592" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">产品策略级</text>
+  <text x="592" y="212" font-size="10.5" fill="#475569">WorkBuddy 策略 + 批准</text>
+  <text x="592" y="240" font-size="11" fill="#475569">绕过：取决于实现</text>
+  <text x="592" y="260" font-size="11" fill="#475569">可审计：高（审计日志）</text>
+  <text x="592" y="286" font-size="10.5" fill="#94a3b8">组织级治理 · B 级证据</text>
+
+  <rect x="752" y="164" width="160" height="140" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="768" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">无</text>
+  <text x="768" y="212" font-size="10.5" fill="#475569">Pi：进程即权限</text>
+  <text x="768" y="240" font-size="11" fill="#475569">本就不设防</text>
+  <text x="768" y="260" font-size="11" fill="#475569">可审计：低</text>
+  <text x="768" y="286" font-size="10.5" fill="#94a3b8">一次一容器 · 自洽</text>
+
+  <text x="40" y="348" font-size="12" fill="#0f172a">组合建议：能力级做底座（内核），路径级收窄范围，命令级只做体验优化（快路径），不让命令级承担安全职责。</text>
+  <text x="40" y="372" font-size="12" fill="#0f172a">选型会两问：要「拦得住」还是「留得下」？绕过的成本是多少？改一行配置就能绕的边界，等价于没有。</text>
+  <text x="24" y="400" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 证据：Codex / DSH / Pi 为 A 级，Claude 为 A + 文档，WorkBuddy 为 B 级行为观察 · 快照 2026-11-11</text>
+</svg>

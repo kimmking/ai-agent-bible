@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 25-1 Decision tree for choosing among 18 tools</title>
+  <desc>Split into two layers first: on the left pick from the L3 control plane by four schools; on the right the L2 execution layer passes three gates — license, model, capability — then picks a ready-made CLI or a runtime kernel by organizational state.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 25-1  Decision tree for 18 tools: split into two layers first, then ask three questions</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">The left column answers “what next, when to stop”; the right answers “who does the work”. Keep only one per vertical line.</text>
+
+  <rect x="310" y="92" width="340" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="480" y="114" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Which one thing does it do for you?</text>
+  <text x="480" y="132" font-size="11" fill="#475569" text-anchor="middle">set the pace · or do the work</text>
+
+  <path d="M480,142 L480,160" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M260,160 L700,160" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M260,160 L260,184" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M700,160 L700,184" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="186" width="400" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="74" y="208" font-size="14" font-weight="bold" fill="#0f172a">L3 control plane / loop orchestration (9 tools)</text>
+  <text x="74" y="228" font-size="11.5" fill="#475569">decides what to do next and when to stop; defines “done”</text>
+
+  <rect x="500" y="186" width="400" height="56" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="514" y="208" font-size="14" font-weight="bold" fill="#0f172a">L2 agent-harness execution layer (9 tools)</text>
+  <text x="514" y="228" font-size="11.5" fill="#475569">who does the work; how editable; 6 ready-made + 3 kernels</text>
+
+  <rect x="60" y="258" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="74" y="283" font-size="12" fill="#0f172a">Q1: do you lack “can run”, or “dare run”?</text>
+  <rect x="500" y="258" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="514" y="283" font-size="12" fill="#0f172a">Gate 1: license · Gate 2: model · Gate 3: capability</text>
+
+  <path d="M260,298 L260,316" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M700,298 L700,316" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="318" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="74" y="340" font-size="13" font-weight="bold" fill="#0f172a">Minimal-loop school  run it first, polish later</text>
+  <text x="74" y="360" font-size="11.5" fill="#475569">ralph · ralphy · ralph-loop-agent</text>
+
+  <rect x="60" y="384" width="400" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="74" y="406" font-size="13" font-weight="bold" fill="#0f172a">Guardrail school  fear spend blowups and stuck loops</text>
+  <text x="74" y="426" font-size="11.5" fill="#475569">ralph-claude-code · continuous-claude</text>
+
+  <rect x="60" y="450" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="74" y="472" font-size="13" font-weight="bold" fill="#0f172a">Parallel school  throughput, no trampling</text>
+  <text x="74" y="492" font-size="11.5" fill="#475569">ruflo (splits tasks) · gastown (splits turf)</text>
+
+  <rect x="60" y="516" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="74" y="538" font-size="13" font-weight="bold" fill="#0f172a">Defaults school  want a starting point, not a kit</text>
+  <text x="74" y="558" font-size="11.5" fill="#475569">deepagents (defaults) · strands (parts)</text>
+
+  <rect x="500" y="318" width="400" height="70" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="514" y="340" font-size="13" font-weight="bold" fill="#0f172a">Want a ready-made CLI out of the box</text>
+  <text x="514" y="360" font-size="11.5" fill="#475569">opencode · claude-code · codex</text>
+  <text x="514" y="377" font-size="11.5" fill="#475569">goose · crush · OpenHarness</text>
+
+  <rect x="500" y="398" width="400" height="70" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="514" y="420" font-size="13" font-weight="bold" fill="#0f172a">Want a swappable, hackable runtime kernel</text>
+  <text x="514" y="440" font-size="11.5" fill="#475569">DeepSeek Harness (pluginized) · Pi (minimal)</text>
+  <text x="514" y="457" font-size="11.5" fill="#475569">Muse Code (trains model and harness together)</text>
+
+  <rect x="500" y="478" width="400" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="514" y="500" font-size="12.5" font-weight="bold" fill="#334155">Then check your org: who maintains plugins and extensions</text>
+  <text x="514" y="520" font-size="11.5" fill="#64748b">four org states map to four tool classes — see 25.3.4</text>
+
+  <text x="60" y="600" font-size="12.5" fill="#0f172a">Two iron rules: stack across layers (one L3 tool + one L2 tool); choose one within a layer (one per column).</text>
+  <text x="60" y="622" font-size="11.5" fill="#64748b">Stars and last-updated are in this chapter's two cheat sheets; for NOASSERTION or missing licenses, get legal sign-off before commercial use.</text>
+  <text x="24" y="646" font-size="11" fill="#94a3b8">Source: Part 4 of this book · snapshot 2026-09</text>
+</svg>

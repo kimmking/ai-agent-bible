@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 26-1 Durable execution state machine</title>
+  <desc>Workflow A→B→C writes an event log at every step; the process crashes during B, and on restart the log is replayed: A does not rerun, B resumes from the breakpoint; replay relies on idempotency, and external effects that already happened rely on compensation.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 26-1  Durable execution state machine: crash, replay, idempotency, compensation</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">Half the answer is state: the append-only event log keeps it. No repeated side effects: idempotency. Irreversible actions: compensation.</text>
+
+  <rect x="60" y="96" width="840" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="125" font-size="13" font-weight="bold" fill="#0f172a">Append-only event log (Event Sourcing): every step start/end writes a record; the process dies, the records survive</text>
+
+  <rect x="60" y="180" width="250" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="78" y="204" font-size="14" font-weight="bold" fill="#0f172a">Step A  fetch data</text>
+  <text x="78" y="226" font-size="11.5" fill="#475569">done · log has an “A finished” entry</text>
+
+  <rect x="360" y="180" width="250" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="378" y="204" font-size="14" font-weight="bold" fill="#0f172a">Step B  call external API</text>
+  <text x="378" y="226" font-size="11.5" fill="#92400e">running · “B started” yes, “B finished” no</text>
+
+  <rect x="660" y="180" width="240" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="678" y="204" font-size="14" font-weight="bold" fill="#0f172a">Step C  persist</text>
+  <text x="678" y="226" font-size="11.5" fill="#64748b">not started · no log entry at all</text>
+
+  <path d="M310,212 L356,212" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M610,212 L656,212" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M485,244 L485,286" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arb)"/>
+  <rect x="360" y="290" width="250" height="46" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="485" y="319" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">Process crashes mid-B</text>
+
+  <path d="M485,336 L485,366" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="60" y="370" width="390" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="78" y="394" font-size="14" font-weight="bold" fill="#0f172a">On restart: replay from the event log</text>
+  <text x="78" y="416" font-size="11.5" fill="#475569">A won't rerun (finish recorded); B resumes at breakpoint</text>
+
+  <path d="M330,370 L330,216" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 3" fill="none"/>
+  <path d="M330,216 L352,216" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#ar)"/>
+
+  <rect x="480" y="370" width="420" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="498" y="394" font-size="14" font-weight="bold" fill="#0f172a">Idempotency: replay never repeats side effects</text>
+  <text x="498" y="416" font-size="11.5" fill="#475569">one charge never happens twice — dedupe key checked before execution</text>
+
+  <rect x="480" y="442" width="420" height="60" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="498" y="466" font-size="14" font-weight="bold" fill="#0f172a">Compensation: external effects must be undoable</text>
+  <text x="498" y="488" font-size="11.5" fill="#475569">mis-deletes can be restored; the irreversible waits for human review</text>
+
+  <text x="60" y="530" font-size="12.5" fill="#0f172a">The test: durability and judgment are two things — the base answers “what if it crashes”, the control plane answers “should we continue”.</text>
+  <text x="24" y="556" font-size="11" fill="#94a3b8">Source: Part 4 of this book · snapshot 2026-11</text>
+</svg>

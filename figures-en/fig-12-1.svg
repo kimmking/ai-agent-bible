@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 12-1 Request-tiering cost decision tree</title>
+  <desc>A request passes in turn through semantic-cache matching, difficulty routing (small model / flagship / reasoning model) and the Prompt Cache discount layer, then flows into accounting and the regression gate.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">Figure 12-1  Request-tiering cost decision tree: cache hit → small model → flagship → reasoning model</text>
+  <text x="44" y="62" font-size="12" fill="#64748b">Three interceptors in order: the cache catches paraphrases first, routing splits by difficulty, Prompt Cache discounts all real model calls.</text>
+
+  <rect x="410" y="88" width="140" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="112" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">User request</text>
+  <path d="M480,126 L480,148" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <polygon points="480,150 596,192 480,234 364,192" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="480" y="189" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">Semantic cache</text>
+  <text x="480" y="207" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">hit?</text>
+
+  <path d="M596,192 L636,192" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="616" y="182" font-size="11.5" fill="#0d9488" text-anchor="middle">Hit</text>
+  <rect x="640" y="164" width="200" height="56" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="652" y="188" font-size="13" font-weight="bold" fill="#0f172a">Return the cached answer</text>
+  <text x="652" y="208" font-size="11.5" fill="#475569">Cost ≈ 0 · no model call · TTL</text>
+
+  <text x="492" y="252" font-size="11.5" fill="#b45309">Miss</text>
+  <path d="M480,234 L480,260" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <polygon points="480,262 600,306 480,350 360,306" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="480" y="303" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Small-model gate</text>
+  <text x="480" y="321" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">task difficulty</text>
+
+  <path d="M480,350 L480,374 M190,374 L770,374 M190,374 L190,394 M480,374 L480,394 M770,374 L770,394" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M190,374 L190,392" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M480,374 L480,392" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M770,374 L770,392" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="190" y="368" font-size="11.5" fill="#475569" text-anchor="middle">Simple</text>
+  <text x="480" y="368" font-size="11.5" fill="#475569" text-anchor="middle">Medium</text>
+  <text x="770" y="368" font-size="11.5" fill="#475569" text-anchor="middle">Complex</text>
+
+  <rect x="90" y="398" width="200" height="72" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="102" y="426" font-size="13.5" font-weight="bold" fill="#0f172a">Small model direct answer</text>
+  <text x="102" y="448" font-size="11.5" fill="#475569">Classify / rewrite / extract</text>
+  <text x="102" y="463" font-size="11.5" fill="#475569">Low confidence → escalate tier</text>
+
+  <rect x="380" y="398" width="200" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="392" y="426" font-size="13.5" font-weight="bold" fill="#0f172a">Flagship model</text>
+  <text x="392" y="448" font-size="11.5" fill="#475569">Multi-step reasoning / reports</text>
+  <text x="392" y="463" font-size="11.5" fill="#475569">Workhorse tier for most traffic</text>
+
+  <rect x="670" y="398" width="200" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="682" y="426" font-size="13.5" font-weight="bold" fill="#0f172a">Reasoning model</text>
+  <text x="682" y="448" font-size="11.5" fill="#475569">Set budget cap + verify</text>
+  <text x="682" y="463" font-size="11.5" fill="#475569">Over budget → flagship fallback</text>
+
+  <path d="M190,470 L190,498 M480,470 L480,498 M770,470 L770,498" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="90" y="502" width="780" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="522" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Prompt Cache discount layer: stable prefixes (system prompt / tool descriptions) billed at a discount</text>
+  <text x="480" y="539" font-size="11.5" fill="#475569" text-anchor="middle">All cache-miss requests benefit · put volatile content at the end · never tweak once the prefix is frozen</text>
+
+  <path d="M480,546 L480,564" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="330" y="568" width="300" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="480" y="591" font-size="12.5" font-weight="bold" fill="#78350f" text-anchor="middle">Accounting &amp; regression gate (Chapters 10-11)</text>
+
+  <text x="24" y="622" font-size="11" fill="#94a3b8">Source: Part 2 of this book · snapshot 2026-11</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 17-2 Hybrid retrieval pipeline</title>
+  <desc>Left column: the four offline indexing steps; right column: the four online retrieval steps; the index feeds online recall through one link.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">Figure 17-2  Hybrid retrieval pipeline: vector + keyword + rerank + tiered cache</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">Offline and online are decoupled: the index can be rebuilt without touching production; recall aims for coverage, rerank aims for precision.</text>
+
+  <text x="60" y="96" font-size="13" font-weight="bold" fill="#334155">Offline: build the index (quality caps recall)</text>
+  <text x="520" y="96" font-size="13" font-weight="bold" fill="#334155">Online: retrieve (latency defines experience)</text>
+
+  <rect x="60" y="110" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="136" font-size="13" font-weight="bold" fill="#0f172a">① Document intake</text>
+  <text x="76" y="158" font-size="11.5" fill="#475569">Regulations, product docs, SOPs + effective/retired dates</text>
+
+  <rect x="60" y="200" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="226" font-size="13" font-weight="bold" fill="#0f172a">② Semantic chunking</text>
+  <text x="76" y="248" font-size="11.5" fill="#475569">Clause/section chunks; parent-child: full parent, recall child</text>
+
+  <rect x="60" y="290" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="316" font-size="13" font-weight="bold" fill="#0f172a">③ Embedding</text>
+  <text x="76" y="338" font-size="11.5" fill="#475569">Multilingual embeddings; number normalization; synonym lexicon</text>
+
+  <rect x="60" y="380" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="406" font-size="13" font-weight="bold" fill="#0f172a">④ Dual-index storage</text>
+  <text x="76" y="428" font-size="11.5" fill="#475569">HNSW graph + BM25 inverted; daily incremental / weekly full</text>
+
+  <path d="M250,174 L250,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,264 L250,286" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,354 L250,376" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="520" y="110" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="136" font-size="13" font-weight="bold" fill="#0f172a">① Query rewrite</text>
+  <text x="536" y="158" font-size="11.5" fill="#475569">Synonym expansion, colloquialization; filter by current date</text>
+
+  <rect x="520" y="200" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="226" font-size="13" font-weight="bold" fill="#0f172a">② Semantic cache</text>
+  <text x="536" y="248" font-size="11.5" fill="#475569">Key = rule version + fingerprint; clause edits flush cache</text>
+
+  <rect x="520" y="290" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="316" font-size="13" font-weight="bold" fill="#0f172a">③ Two-way recall top-50</text>
+  <text x="536" y="338" font-size="11.5" fill="#475569">Vector for semantics + BM25 for exact terms (clause numbers)</text>
+
+  <rect x="520" y="380" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="406" font-size="13" font-weight="bold" fill="#0f172a">④ Fuse → rerank top-8</text>
+  <text x="536" y="428" font-size="11.5" fill="#475569">RRF / weighted fusion; reranker floats the right chunk, 76 ms</text>
+
+  <path d="M710,174 L710,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M710,264 L710,286" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M710,354 L710,376" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M440,412 L480,412 L480,322 L516,322" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arb)" fill="none"/>
+  <text x="480" y="438" font-size="11" fill="#2563eb" text-anchor="middle">Index feeds recall</text>
+
+  <text x="24" y="486" font-size="12" fill="#0f172a">Acceptance: recall 0.96 · precision@K 0.91 · latency 76 ms (snapshot 2026-11, pedagogical); chunking, embedding or top-k changes all need regression.</text>
+  <text x="24" y="516" font-size="12" fill="#0f172a">Hot/cold tiering: recent high-frequency clauses go to the in-memory index, archives to object storage — hot path is fast, cold path is cheap.</text>
+  <text x="24" y="544" font-size="11" fill="#94a3b8">Source: Part 2 of this book · snapshot 2026-11</text>
+</svg>

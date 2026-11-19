@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 3-1 Agent loop sequence diagram</title>
+  <desc>Within one turn the controller asks the model for a decision and calls tools; results come back, get validated, and are written back to state; the gate then decides whether to continue or stop — any of the three exits ends the run.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 3-1  Agent Loop Sequence: what happens in one turn</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">Dashed lines are returns. The gate lives on the harness side, not the model side — the only difference between a controlled loop and a wild one.</text>
+
+  <rect x="95" y="86" width="150" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="170" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Agent loop</text>
+  <rect x="425" y="86" width="150" height="38" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">LLM</text>
+  <rect x="745" y="86" width="150" height="38" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="820" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Tools / env</text>
+
+  <path d="M170,124 L170,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M500,124 L500,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M820,124 L820,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <path d="M170,165 L496,165" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="333" y="157" font-size="11.5" fill="#334155" text-anchor="middle">① reason: send ctx and tool list</text>
+
+  <path d="M500,200 L174,200" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="333" y="192" font-size="11.5" fill="#334155" text-anchor="middle">② decision: call tool / answer</text>
+
+  <path d="M170,242 L816,242" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="495" y="234" font-size="11.5" fill="#0f766e" text-anchor="middle">③ act: run tool calls (params schema-checked first)</text>
+
+  <path d="M820,284 L174,284" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="495" y="276" font-size="11.5" fill="#0f766e" text-anchor="middle">④ observation: raw result (unvalidated)</text>
+
+  <path d="M170,312 L204,312 L204,326 L174,326" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
+  <text x="216" y="324" font-size="11.5" fill="#1e40af">⑤ observe: validate / trim / write back state</text>
+
+  <path d="M170,352 L204,352 L204,366 L174,366" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
+  <text x="216" y="364" font-size="11.5" fill="#1e40af">⑥ gate: done / budget / human needed</text>
+
+  <path d="M170,388 L110,388 L110,152 L164,152" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
+  <text x="104" y="376" font-size="11" fill="#2563eb" text-anchor="end">not done → next</text>
+
+  <path d="M170,400 L170,414" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="30" y="420" width="900" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="46" y="442" font-size="12" font-weight="bold" fill="#92400e">Three exits, any one stops it: task done (acceptance predicate true) · budget exhausted (steps / tokens / time / cost) · needs a human</text>
+  <text x="46" y="462" font-size="11" fill="#b45309">Priority: task done > needs a human > budget exhausted. Completion reads the assertions in state, not the model's wording.</text>
+
+  <text x="24" y="516" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

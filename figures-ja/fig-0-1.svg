@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 0-1 全书知识地图</title>
+  <desc>六篇三十九章的依赖关系：从原理到生产、落地、工具、源码解剖，最后到多模态产线。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 0-1　全书知识地图</text>
+  <text x="60" y="62" font-size="12" fill="#64748b">六篇是一条依赖链，不是六个并列话题：后一篇的能力，建立在前一篇的结论上。</text>
+
+  <!-- 第一篇 -->
+  <rect x="60" y="86" width="360" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="112" font-size="15" font-weight="bold" fill="#1e3a8a">第一篇　原理篇：Agent 的解剖学</text>
+  <text x="80" y="133" font-size="12" fill="#2563eb">第 1–10 章 · 约 6.6 万字 · 14 图</text>
+
+  <text x="450" y="106" font-size="13" font-weight="bold" fill="#0f172a">回答：一个 Agent 由哪些件构成？</text>
+  <text x="450" y="126" font-size="12" fill="#64748b">底座（规格 / 文档）· 引擎（循环 / 提示词）· 支柱（上下文 / 工具 / 记忆 / 多体）</text>
+  <text x="450" y="143" font-size="12" fill="#64748b">· 编排（图）· 知识（RAG）· 护栏（评测）</text>
+
+  <path d="M240,148 L240,172" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 第二篇 -->
+  <rect x="60" y="176" width="360" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="80" y="202" font-size="15" font-weight="bold" fill="#134e4a">第二篇　生产篇：敢上生产</text>
+  <text x="80" y="223" font-size="12" fill="#0d9488">第 11–17 章 · 约 4.9 万字 · 8 图</text>
+
+  <text x="450" y="196" font-size="13" font-weight="bold" fill="#0f172a">回答：怎么让它跑得稳、看得见、说得清？</text>
+  <text x="450" y="216" font-size="12" fill="#64748b">可观测 · 成本 · 流式 · 线上评测 · 安全合规 HITL</text>
+  <text x="450" y="233" font-size="12" fill="#64748b">· 模型路由推理 · 协议与检索基建</text>
+
+  <path d="M240,238 L240,262" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 第三篇 -->
+  <rect x="60" y="266" width="360" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="80" y="292" font-size="15" font-weight="bold" fill="#134e4a">第三篇　业务落地篇：一套底座四个部门</text>
+  <text x="80" y="313" font-size="12" fill="#0d9488">第 18–21 章 · 约 2.1 万字 · 5 图</text>
+
+  <text x="450" y="286" font-size="13" font-weight="bold" fill="#0f172a">回答：同一套能力，换成我的业务怎么用？</text>
+  <text x="450" y="306" font-size="12" fill="#64748b">市场增长 · 运营 · 风控（价值最高）· 数据分析</text>
+  <text x="450" y="323" font-size="12" fill="#64748b">每章同一模板：场景 → 工作流 → 护栏 → 指标</text>
+
+  <path d="M240,328 L240,352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 第四篇 -->
+  <rect x="60" y="356" width="360" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="382" font-size="15" font-weight="bold" fill="#4c1d95">第四篇　生态与工具篇：五层坐标系</text>
+  <text x="80" y="403" font-size="12" fill="#7c3aed">第 22–28 章 · 约 5.8 万字 · 8 图</text>
+
+  <text x="450" y="376" font-size="13" font-weight="bold" fill="#0f172a">回答：那我装什么？装了谁说了算？</text>
+  <text x="450" y="396" font-size="12" fill="#64748b">方法论（Superpowers / Loop）· 控制平面（LoopX）</text>
+  <text x="450" y="413" font-size="12" fill="#64748b">· 25 个工具落进 L1–L5 · 跨层才叠加，同层二选一</text>
+
+  <path d="M240,418 L240,442" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 第五篇 -->
+  <rect x="60" y="446" width="360" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="472" font-size="15" font-weight="bold" fill="#4c1d95">第五篇　源码解剖篇：五台 harness</text>
+  <text x="80" y="493" font-size="12" fill="#7c3aed">第 29–34 章 · 约 4.9 万字 · 9 图</text>
+
+  <text x="450" y="466" font-size="13" font-weight="bold" fill="#0f172a">回答：它们为什么长这样，我该抄哪一段？</text>
+  <text x="450" y="486" font-size="12" fill="#64748b">八个决策点 · Codex / Claude Code / WorkBuddy / Pi / DSH</text>
+  <text x="450" y="503" font-size="12" fill="#64748b">· 横切三刀 · 五档可编程性 · 200 行最小内核</text>
+
+  <path d="M240,508 L240,532" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 第六篇 -->
+  <rect x="60" y="534" width="360" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="80" y="561" font-size="14" font-weight="bold" fill="#78350f">第六篇　多模态篇：从噪声到产线（第 35–39 章）</text>
+
+  <text x="450" y="548" font-size="12" fill="#64748b">回答：文本之外的另一半怎么工程化？</text>
+  <text x="450" y="566" font-size="12" fill="#64748b">扩散原理 · ComfyUI 图即程序 · 一致性资产 · 门禁与合规</text>
+
+  <text x="24" y="594" font-size="11" fill="#94a3b8">来源：本书结构设计 v1.0 · 快照 2026-11 · 篇末字数与图数为估算值</text>
+</svg>

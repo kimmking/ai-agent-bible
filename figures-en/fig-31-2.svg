@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 31-2 Spectrum of five boundary models: blocking vs. preserving</title>
+  <desc>The same refusal can land in five places: kernel-level, callback-level, plugin-level, product-policy-level, or no defense; the nearer the kernel the better it blocks, the nearer the app the better it preserves.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="470" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 31-2  Spectrum of five boundary models: blocking vs. preserving</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">One refusal, five different positions. Position decides whether it can be bypassed, audited, and reused.</text>
+
+  <text x="48" y="110" font-size="13" font-weight="bold" fill="#0f172a">Nearer the kernel: better “blocking” (security)</text>
+  <text x="912" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">Nearer the app: better “preserving” (compliance)</text>
+  <text x="480" y="110" font-size="11.5" fill="#64748b" text-anchor="middle">division of labor, not substitutes</text>
+
+  <path d="M48,140 L912,140" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <circle cx="128" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="304" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="480" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="656" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="832" cy="140" r="4" fill="#d97706"/>
+  <path d="M128,144 L128,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M304,144 L304,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M480,144 L480,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M656,144 L656,164" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M832,144 L832,164" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <rect x="48" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="64" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">Kernel-level</text>
+  <text x="64" y="212" font-size="10.5" fill="#475569">Codex OS sandbox</text>
+  <text x="64" y="240" font-size="11" fill="#475569">bypass: hard, no escape</text>
+  <text x="64" y="260" font-size="11" fill="#475569">audit: medium (results)</text>
+  <text x="64" y="286" font-size="10.5" fill="#94a3b8">CI · strong isolation</text>
+
+  <rect x="224" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">Callback-level</text>
+  <text x="240" y="212" font-size="10.5" fill="#475569">Claude hooks + canUseTool</text>
+  <text x="240" y="240" font-size="11" fill="#475569">bypass: own the host</text>
+  <text x="240" y="260" font-size="11" fill="#475569">audit: high (keeps intent)</text>
+  <text x="240" y="286" font-size="10.5" fill="#94a3b8">programmable · org control</text>
+
+  <rect x="400" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="416" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">Plugin-level</text>
+  <text x="416" y="212" font-size="10.5" fill="#475569">DSH sandbox backend plugin</text>
+  <text x="416" y="240" font-size="11" fill="#475569">bypass: swap the plugin</text>
+  <text x="416" y="260" font-size="11" fill="#475569">audit: medium</text>
+  <text x="416" y="286" font-size="10.5" fill="#94a3b8">platform · replaceable</text>
+
+  <rect x="576" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="592" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">Product-policy-level</text>
+  <text x="592" y="212" font-size="10.5" fill="#475569">WorkBuddy policy + approval</text>
+  <text x="592" y="240" font-size="11" fill="#475569">bypass: depends on impl</text>
+  <text x="592" y="260" font-size="11" fill="#475569">audit: high (audit log)</text>
+  <text x="592" y="286" font-size="10.5" fill="#94a3b8">org governance · Grade B</text>
+
+  <rect x="752" y="164" width="160" height="140" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="768" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">None</text>
+  <text x="768" y="212" font-size="10.5" fill="#475569">Pi: process = permission</text>
+  <text x="768" y="240" font-size="11" fill="#475569">no defense by design</text>
+  <text x="768" y="260" font-size="11" fill="#475569">audit: low</text>
+  <text x="768" y="286" font-size="10.5" fill="#94a3b8">one container per task</text>
+
+  <text x="40" y="348" font-size="12" fill="#0f172a">Stacking: capability level is the base (kernel), path level narrows scope, command level only polishes UX — no security duties at command level.</text>
+  <text x="40" y="372" font-size="12" fill="#0f172a">Two selection questions: do you need “blocking” or “preserving”? What does bypass cost? A boundary bypassed by one config line is no boundary.</text>
+  <text x="24" y="400" font-size="11" fill="#94a3b8">Source: Part 5 of this book · evidence: Codex / DSH / Pi Grade A, Claude Grade A + docs, WorkBuddy Grade B behavior observation · snapshot 2026-11-11</text>
+</svg>

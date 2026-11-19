@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 5-1 工具三级分类与 HITL 闸门决策图</title>
+  <desc>调用先过 schema 与白名单，再按副作用等级分流：只读自动放行，写入校验后执行，危险级必须经 HITL 闸门。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 5-1　工具三级分类与 HITL 闸门</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">分级的判据只有一条：后果可不可逆。声明式标记驱动护栏，而不是每个工具自己检查。</text>
+
+  <rect x="330" y="90" width="300" height="46" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="346" y="112" font-size="12.5" font-weight="bold" fill="#0f172a">模型请求 tool_call(name, args)</text>
+  <text x="346" y="129" font-size="10.5" fill="#64748b">参数应来自 scratch，不靠模型猜</text>
+
+  <path d="M480,136 L480,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="330" y="162" width="300" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="184" font-size="12.5" font-weight="bold" fill="#0f172a">① schema 校验 + 白名单</text>
+  <text x="346" y="201" font-size="10.5" fill="#2563eb">工具名不在白名单 → 直接拒绝</text>
+
+  <path d="M480,208 L480,230" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="330" y="234" width="300" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="346" y="256" font-size="12.5" font-weight="bold" fill="#0f172a">② 副作用分级判定</text>
+  <text x="346" y="273" font-size="10.5" fill="#7c3aed">读注册表里的 level 字段，同一处实现</text>
+
+  <path d="M480,280 L480,294 L180,294 L180,308" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M480,280 L480,308" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M480,280 L480,294 L780,294 L780,308" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+  <rect x="40" y="312" width="280" height="48" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">只读 Read</text>
+  <text x="56" y="351" font-size="10.5" fill="#0f766e">查询 / 检索，无副作用</text>
+  <rect x="40" y="372" width="280" height="44" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="392" font-size="12" font-weight="bold" fill="#0f172a">自动放行</text>
+  <text x="56" y="408" font-size="10.5" fill="#475569">计入调用次数与预算</text>
+  <rect x="40" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="448" font-size="12" font-weight="bold" fill="#0f172a">执行 → 记调用日志</text>
+  <text x="56" y="464" font-size="10.5" fill="#475569">结果进 Observation</text>
+
+  <rect x="340" y="312" width="280" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">写入 Write</text>
+  <text x="356" y="351" font-size="10.5" fill="#1e40af">改数据 / 发消息，可回滚</text>
+  <rect x="340" y="372" width="280" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="392" font-size="12" font-weight="bold" fill="#0f172a">参数校验 + 权限判定</text>
+  <text x="356" y="408" font-size="10.5" fill="#475569">值域 / 频次 / 数据归属</text>
+  <rect x="340" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="448" font-size="12" font-weight="bold" fill="#0f172a">执行 + 审计留痕</text>
+  <text x="356" y="464" font-size="10.5" fill="#475569">失败按补偿规则回滚</text>
+
+  <rect x="640" y="312" width="280" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="656" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">危险 Dangerous</text>
+  <text x="656" y="351" font-size="10.5" fill="#b91c1c">转账 / 删除 / 越权，不可逆</text>
+  <rect x="640" y="372" width="280" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="656" y="392" font-size="12" font-weight="bold" fill="#0f172a">HITL 闸门：暂停</text>
+  <text x="656" y="408" font-size="10.5" fill="#92400e">携带现场：动作 / 参数 / 证据</text>
+  <rect x="640" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="656" y="448" font-size="12" font-weight="bold" fill="#0f172a">确认 → 执行　拒绝 → 回错误</text>
+  <text x="656" y="464" font-size="10.5" fill="#475569">只有人能把它拉回「自动」</text>
+
+  <path d="M180,416 L180,424" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M480,416 L480,424" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M780,416 L780,424" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="40" y="490" width="880" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="56" y="512" font-size="12" font-weight="bold" fill="#92400e">任一环节失败（参数非法 · 越权 · 超预算 · 超时）→ 熔断：拒绝执行，返回 code / retryable / hint</text>
+  <text x="56" y="530" font-size="11" fill="#b45309">不静默失败：错误消息是工具与模型的第二次对话机会，hint 决定下一拍能否自愈。</text>
+
+  <text x="24" y="562" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+</svg>

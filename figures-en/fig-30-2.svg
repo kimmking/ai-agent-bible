@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 30-2 Claude Code hook lifecycle and permission-evaluation order</title>
+  <desc>The top half shows the six hook mounting points a session is sliced into; the bottom half shows the fixed, unchangeable five-layer permission-evaluation order; the footer shows three context devices.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 30-2  Claude Code: hook lifecycle and permission-evaluation order</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">Kernel closed, lifecycle open: six mounting points cover enter → pre → permission → post → exit; the evaluation order is hard-coded.</text>
+
+  <text x="40" y="94" font-size="13" font-weight="bold" fill="#334155">Six hook events (in lifecycle order)</text>
+
+  <rect x="40" y="106" width="133" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="52" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">SessionStart</text>
+  <text x="52" y="150" font-size="10.5" fill="#475569">session starts</text>
+  <text x="52" y="170" font-size="10.5" fill="#64748b">inject env and context</text>
+  <path d="M175,146 L186,146" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="190" y="106" width="133" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="202" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">UserPromptSubmit</text>
+  <text x="202" y="150" font-size="10.5" fill="#475569">user submits prompt</text>
+  <text x="202" y="170" font-size="10.5" fill="#64748b">rewrite / block prompt</text>
+  <path d="M325,146 L336,146" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="340" y="106" width="133" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="352" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">PreToolUse</text>
+  <text x="352" y="150" font-size="10.5" fill="#475569">before a tool call</text>
+  <text x="352" y="170" font-size="10.5" fill="#64748b">allow / deny / rewrite</text>
+  <path d="M475,146 L486,146" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="490" y="106" width="133" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="502" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">PermissionRequest</text>
+  <text x="502" y="150" font-size="10.5" fill="#475569">when approval needed</text>
+  <text x="502" y="170" font-size="10.5" fill="#64748b">custom approval logic</text>
+  <path d="M625,146 L636,146" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="640" y="106" width="133" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="652" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">PostToolUse</text>
+  <text x="652" y="150" font-size="10.5" fill="#475569">after tool returns</text>
+  <text x="652" y="170" font-size="10.5" fill="#64748b">verify / redact results</text>
+  <path d="M775,146 L786,146" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="790" y="106" width="130" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="802" y="130" font-size="11.5" font-weight="bold" fill="#0f172a">Stop</text>
+  <text x="802" y="150" font-size="10.5" fill="#475569">main loop about to end</text>
+  <text x="802" y="170" font-size="10.5" fill="#64748b">block exit, add tasks</text>
+
+  <text x="40" y="226" font-size="13" font-weight="bold" fill="#334155">Permission evaluation order (fixed, unchangeable; the order is the semantics)</text>
+
+  <rect x="40" y="238" width="160" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="56" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">1  hooks</text>
+  <text x="56" y="284" font-size="10.5" fill="#475569">deny / allow / edit args</text>
+  <path d="M200,269 L216,269" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="220" y="238" width="160" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="236" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">2  deny rules</text>
+  <text x="236" y="284" font-size="10.5" fill="#475569">explicit deny wins</text>
+  <path d="M380,269 L396,269" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="400" y="238" width="160" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="416" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">3  permission mode</text>
+  <text x="416" y="284" font-size="10.5" fill="#475569">a gear, not a boundary</text>
+  <path d="M560,269 L576,269" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="580" y="238" width="160" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="596" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">4  allow rules</text>
+  <text x="596" y="284" font-size="10.5" fill="#475569">allow ≠ skip the rest</text>
+  <path d="M740,269 L756,269" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="760" y="238" width="160" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="776" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">5  canUseTool</text>
+  <text x="776" y="284" font-size="10.5" fill="#475569">fallback: human or policy</text>
+
+  <text x="40" y="330" font-size="11.5" fill="#475569">Any layer's deny terminates; hooks first means org policy can override personal settings; canUseTool last means every call has a human decision.</text>
+
+  <text x="40" y="366" font-size="13" font-weight="bold" fill="#334155">Three context devices</text>
+
+  <rect x="40" y="378" width="286" height="78" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="402" font-size="12.5" font-weight="bold" fill="#0f172a">subagent</text>
+  <text x="56" y="422" font-size="10.5" fill="#475569">a fresh window, returns one final message</text>
+  <text x="56" y="440" font-size="10.5" fill="#64748b">context isolation, not parallelism</text>
+
+  <rect x="342" y="378" width="286" height="78" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="358" y="402" font-size="12.5" font-weight="bold" fill="#0f172a">skills: two-tier loading</text>
+  <text x="358" y="422" font-size="10.5" fill="#475569">description always loaded, body read on demand</text>
+  <text x="358" y="440" font-size="10.5" fill="#64748b">attention-budget management, not RAG</text>
+
+  <rect x="644" y="378" width="276" height="78" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="660" y="402" font-size="12.5" font-weight="bold" fill="#0f172a">sessions JSONL</text>
+  <text x="660" y="422" font-size="10.5" fill="#475569">resume / continue / fork</text>
+  <text x="660" y="440" font-size="10.5" fill="#64748b">switch branches instead of deleting history</text>
+
+  <text x="40" y="484" font-size="12" fill="#0f172a">Anti-pattern: hooks as a security boundary — they run inside the host process and are bypassed by owning the host; they keep evidence, they don't block.</text>
+  <text x="24" y="506" font-size="11" fill="#94a3b8">Source: anthropics/claude-agent-sdk · types.py · Part 5 · snapshot 2026-11-11</text>
+</svg>

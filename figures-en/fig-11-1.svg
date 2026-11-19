@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 11-1 Trace waterfall of an Agent investigation</title>
+  <desc>A trace expanded into four span layers — turn, llm.call, tool.call, retrieval — with time on the horizontal axis; durations and tokens on the right, where the 30-second tool timeout is the root cause.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">Figure 11-1  Trace waterfall of an Agent investigation: span hierarchy + duration + tokens</text>
+  <text x="44" y="62" font-size="12" fill="#64748b">Horizontal = time, vertical = hierarchy (indent = parent-child). Numbers from a sample trace; durations are illustrative, not a performance promise.</text>
+
+  <text x="44" y="112" font-size="11.5" font-weight="bold" fill="#475569">span (indent = level)</text>
+  <text x="340" y="112" font-size="11" fill="#94a3b8">0 s</text>
+  <text x="446" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">8</text>
+  <text x="552" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">16</text>
+  <text x="658" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">24</text>
+  <text x="764" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">32</text>
+
+  <line x1="340" y1="122" x2="800" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="340" y1="122" x2="340" y2="470" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="446" y1="122" x2="446" y2="470" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="552" y1="122" x2="552" y2="470" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="658" y1="122" x2="658" y2="470" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="764" y1="122" x2="764" y2="470" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <rect x="340" y="142" width="423.6" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="156" font-size="12.5" font-weight="bold" fill="#0f172a">trace 8f3a · an investigation</text>
+  <text x="776" y="156" font-size="11.5" fill="#2563eb">≈ 32 s</text>
+
+  <rect x="340" y="184" width="402.5" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="64" y="198" font-size="12.5" fill="#0f172a">turn 1 · tool selection</text>
+  <text x="776" y="198" font-size="11.5" fill="#2563eb">≈ 30.4 s</text>
+
+  <rect x="340" y="226" width="6" height="20" rx="3" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="84" y="240" font-size="12.5" fill="#0f172a">llm.call  gpt-4o</text>
+  <text x="776" y="240" font-size="11.5" fill="#0d9488">412 ms · ↑1,200 / ↓380</text>
+
+  <rect x="346" y="268" width="396.5" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="84" y="282" font-size="12.5" fill="#0f172a">tool.call  query_transactions</text>
+  <text x="776" y="282" font-size="11.5" fill="#dc2626">30 s · timeout</text>
+
+  <rect x="742.5" y="310" width="21" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="64" y="324" font-size="12.5" fill="#0f172a">turn 2 · retry and fallback</text>
+  <text x="776" y="324" font-size="11.5" fill="#2563eb">≈ 1.6 s</text>
+
+  <rect x="742.5" y="352" width="6" height="20" rx="3" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="84" y="366" font-size="12.5" fill="#0f172a">llm.call  fallback rewrite</text>
+  <text x="776" y="366" font-size="11.5" fill="#0d9488">≈ 0.5 s</text>
+
+  <rect x="749" y="394" width="13" height="20" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="84" y="408" font-size="12.5" fill="#0f172a">retrieval  chunk#R-042</text>
+  <text x="776" y="408" font-size="11.5" fill="#7c3aed">score 0.71</text>
+
+  <text x="64" y="448" font-size="12.5" fill="#0f172a">exit · need_human (escalates to a human)</text>
+  <text x="776" y="448" font-size="11.5" fill="#b45309">Incomplete</text>
+
+  <rect x="340" y="466" width="6" height="2" fill="#ffffff"/>
+  <text x="340" y="490" font-size="11" fill="#94a3b8">Legend</text>
+  <rect x="382" y="479" width="12" height="12" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="400" y="490" font-size="11.5" fill="#475569">turn (loop pass)</text>
+  <rect x="512" y="479" width="12" height="12" rx="2" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="530" y="490" font-size="11.5" fill="#475569">llm.call</text>
+  <rect x="608" y="479" width="12" height="12" rx="2" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="626" y="490" font-size="11.5" fill="#475569">tool.call (error)</text>
+  <rect x="746" y="479" width="12" height="12" rx="2" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="764" y="490" font-size="11.5" fill="#475569">retrieval</text>
+
+  <text x="44" y="524" font-size="12" fill="#0f172a">How to read: root cause = earliest anomalous span in time — here the 30 s tool timeout (red); low retrieval score (purple) is downstream, secondary.</text>
+  <text x="44" y="546" font-size="12" fill="#0f172a">Accounting: tokens are only recorded on llm.call; ↑ input / ↓ output counted separately; cache hits logged as cache_read (see Chapter 12).</text>
+
+  <text x="24" y="576" font-size="11" fill="#94a3b8">Source: Part 2 of this book · snapshot 2026-11</text>
+</svg>

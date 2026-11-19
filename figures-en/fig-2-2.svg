@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 2-2 Documentation engineering data flow</title>
+  <desc>Three tiers of docs are read in order, merged, and validated before being written into the fixed system segment of the context window; CI checks intercept stale docs before merge.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 2-2  Documentation Engineering data flow: three tiers → loader → fixed segment</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">Docs don't enter the loop — they enter the window's first block. More specific tiers win; CI blocks stale content before merge.</text>
+
+  <rect x="30" y="96" width="300" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="118" font-size="13" font-weight="bold" fill="#0f172a">① User tier  Personal preferences</text>
+  <text x="46" y="138" font-size="11.5" fill="#475569">~/.claude/CLAUDE.md  tone / habits</text>
+
+  <rect x="30" y="168" width="300" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="46" y="190" font-size="13" font-weight="bold" fill="#0f172a">② Project tier  Repo conventions</text>
+  <text x="46" y="210" font-size="11.5" fill="#475569">./CLAUDE.md  six sections: scope…references</text>
+
+  <rect x="30" y="240" width="300" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="46" y="262" font-size="13" font-weight="bold" fill="#0f172a">③ Team tier  Cross-repo red lines</text>
+  <text x="46" y="282" font-size="11.5" fill="#475569">AGENTS.md + docs/*.md (@import)</text>
+
+  <path d="M330,124 L372,124" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M330,196 L372,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M330,268 L372,268" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="376" y="106" width="224" height="196" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="392" y="132" font-size="14" font-weight="bold" fill="#0f172a">Loader</text>
+  <text x="392" y="156" font-size="11.5" fill="#475569">① order: user → project → team</text>
+  <text x="392" y="182" font-size="11.5" fill="#475569">② merge: specific overrides general</text>
+  <text x="392" y="208" font-size="11.5" fill="#475569">③ six-section structure check</text>
+  <text x="392" y="234" font-size="11.5" fill="#475569">④ budget trim: trim_to_budget</text>
+  <text x="392" y="260" font-size="11.5" fill="#475569">⑤ write to fixed system segment</text>
+  <text x="392" y="286" font-size="11" fill="#94a3b8">merge order = priority</text>
+
+  <path d="M600,144 L646,144" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arg)"/>
+
+  <rect x="650" y="96" width="280" height="244" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="666" y="116" font-size="12" font-weight="bold" fill="#334155">Context window (assembled this turn)</text>
+  <rect x="662" y="126" width="256" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="676" y="146" font-size="12.5" font-weight="bold" fill="#0f172a">system fixed segment</text>
+  <text x="676" y="165" font-size="11" fill="#475569">role · boundaries · project rules · task</text>
+  <rect x="662" y="180" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="205" font-size="11.5" fill="#475569">tools descriptions</text>
+  <rect x="662" y="226" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="251" font-size="11.5" fill="#475569">history conversation log</text>
+  <rect x="662" y="272" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="297" font-size="11.5" fill="#475569">scratch working memory</text>
+
+  <text x="650" y="360" font-size="11" fill="#64748b">Docs fill block 1 only: longer = costlier each turn.</text>
+
+  <rect x="30" y="384" width="900" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="46" y="404" font-size="12" font-weight="bold" fill="#92400e">CI runs four checks: LINKS dead links · SCHEMA six sections present · CMD command dry-run · ONBOARD onboarding timer</text>
+  <text x="46" y="421" font-size="11" fill="#b45309">Docs enter the repo, go through PRs and CI, and only then can roll back; docs are just conventions — real enforcement happens in the execution layer.</text>
+
+  <path d="M470,384 L470,308" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ara)"/>
+  <text x="484" y="344" font-size="11" fill="#b45309">check fails → blocked before merge</text>
+
+  <text x="24" y="476" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

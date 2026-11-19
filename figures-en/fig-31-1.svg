@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 31-1 Comparison of the three schools of edit primitives</title>
+  <desc>A comparison of three schools — structured patch, unique-string replacement, whole-file rewrite — on failure semantics, token cost, and rollback difficulty, plus a fourth path delegated to the shell.</desc>
+  <rect x="0" y="0" width="960" height="410" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 31-1  Comparison of the three schools of edit primitives</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">The difference is not the tool's name but whether failures can be located: failure decidability decides tokens, retries, and rollback.</text>
+
+  <rect x="40" y="88" width="280" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="60" y="116" font-size="15" font-weight="bold" fill="#0f172a">① Structured patch</text>
+  <text x="60" y="142" font-size="11.5" fill="#1d4ed8">exemplar: Codex apply_patch</text>
+  <text x="60" y="170" font-size="12" fill="#475569">failure: context mismatch fails</text>
+  <text x="60" y="192" font-size="12" fill="#475569">         decidable, auto-retryable</text>
+  <text x="60" y="220" font-size="12" fill="#475569">tokens: medium · longer tool description</text>
+  <text x="60" y="248" font-size="12" fill="#475569">rollback: low · precise diff reversal</text>
+
+  <rect x="350" y="88" width="280" height="190" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="370" y="116" font-size="15" font-weight="bold" fill="#0f172a">② Unique-string replacement</text>
+  <text x="370" y="142" font-size="11.5" fill="#0f766e">exemplar: Claude Code Edit / str_replace</text>
+  <text x="370" y="170" font-size="12" fill="#475569">failure: ambiguity errors out</text>
+  <text x="370" y="192" font-size="12" fill="#475569">         forces read-before-edit</text>
+  <text x="370" y="220" font-size="12" fill="#475569">tokens: medium · more file reads</text>
+  <text x="370" y="248" font-size="12" fill="#475569">rollback: medium · must log old value</text>
+
+  <rect x="660" y="88" width="260" height="190" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="680" y="116" font-size="15" font-weight="bold" fill="#0f172a">③ Whole-file rewrite</text>
+  <text x="680" y="142" font-size="11.5" fill="#b45309">exemplar: Pi write</text>
+  <text x="680" y="170" font-size="12" fill="#475569">failure: no failure signal</text>
+  <text x="680" y="192" font-size="12" fill="#475569">         the error hides in the content</text>
+  <text x="680" y="220" font-size="12" fill="#475569">tokens: high · whole file in context</text>
+  <text x="680" y="248" font-size="12" fill="#475569">rollback: high · restore whole file</text>
+
+  <rect x="40" y="294" width="880" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="318" font-size="13" font-weight="bold" fill="#0f172a">④ Delegated to shell (crosses the boundary)</text>
+  <text x="60" y="338" font-size="11.5" fill="#475569">relies on command exit codes, weak semantics; reliable for bulk mechanical transforms, rollback needs external snapshots</text>
+
+  <text x="40" y="378" font-size="12" fill="#0f172a">Red line: never fix the tool list before the edit primitive — choosing the default path equals signing the behavior contract.</text>
+  <text x="24" y="398" font-size="11" fill="#94a3b8">Source: Part 5 of this book · snapshot 2026-11-11</text>
+</svg>

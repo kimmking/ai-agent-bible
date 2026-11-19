@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 5-1 Three-tier tool classification and the HITL gate</title>
+  <desc>Calls first pass schema and whitelist checks, then route by side-effect tier: read-only is auto-approved, writes run after validation, and dangerous calls must go through the HITL gate.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 5-1  Three-Tier Tool Classification and the HITL Gate</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">One criterion only: are the consequences reversible? Declarative flags drive the guardrails — no per-tool self-checks.</text>
+
+  <rect x="330" y="90" width="300" height="46" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="346" y="112" font-size="12.5" font-weight="bold" fill="#0f172a">model issues tool_call(name, args)</text>
+  <text x="346" y="129" font-size="10.5" fill="#64748b">params should come from scratch, not model guesses</text>
+
+  <path d="M480,136 L480,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="330" y="162" width="300" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="184" font-size="12.5" font-weight="bold" fill="#0f172a">① schema validation + whitelist</text>
+  <text x="346" y="201" font-size="10.5" fill="#2563eb">tool not whitelisted → reject outright</text>
+
+  <path d="M480,208 L480,230" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="330" y="234" width="300" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="346" y="256" font-size="12.5" font-weight="bold" fill="#0f172a">② side-effect tier decision</text>
+  <text x="346" y="273" font-size="10.5" fill="#7c3aed">read the level field from the registry, one place</text>
+
+  <path d="M480,280 L480,294 L180,294 L180,308" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M480,280 L480,308" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M480,280 L480,294 L780,294 L780,308" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+  <rect x="40" y="312" width="280" height="48" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">Read</text>
+  <text x="56" y="351" font-size="10.5" fill="#0f766e">query / search, no side effects</text>
+  <rect x="40" y="372" width="280" height="44" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="392" font-size="12" font-weight="bold" fill="#0f172a">auto-approved</text>
+  <text x="56" y="408" font-size="10.5" fill="#475569">counts against calls and budget</text>
+  <rect x="40" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="56" y="448" font-size="12" font-weight="bold" fill="#0f172a">run → log the call</text>
+  <text x="56" y="464" font-size="10.5" fill="#475569">result goes into Observation</text>
+
+  <rect x="340" y="312" width="280" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">Write</text>
+  <text x="356" y="351" font-size="10.5" fill="#1e40af">mutate data / send messages, reversible</text>
+  <rect x="340" y="372" width="280" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="392" font-size="12" font-weight="bold" fill="#0f172a">param validation + permission check</text>
+  <text x="356" y="408" font-size="10.5" fill="#475569">value range / rate / data ownership</text>
+  <rect x="340" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="448" font-size="12" font-weight="bold" fill="#0f172a">run + audit trail</text>
+  <text x="356" y="464" font-size="10.5" fill="#475569">on failure, roll back per compensation rules</text>
+
+  <rect x="640" y="312" width="280" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="656" y="334" font-size="13.5" font-weight="bold" fill="#0f172a">Dangerous</text>
+  <text x="656" y="351" font-size="10.5" fill="#b91c1c">transfer / delete / over-privilege, irreversible</text>
+  <rect x="640" y="372" width="280" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="656" y="392" font-size="12" font-weight="bold" fill="#0f172a">HITL gate: pause</text>
+  <text x="656" y="408" font-size="10.5" fill="#92400e">bring the scene: action / params / evidence</text>
+  <rect x="640" y="428" width="280" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="656" y="448" font-size="12" font-weight="bold" fill="#0f172a">confirm → run  deny → return error</text>
+  <text x="656" y="464" font-size="10.5" fill="#475569">only a human can move it back to “auto”</text>
+
+  <path d="M180,416 L180,424" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M480,416 L480,424" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M780,416 L780,424" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="40" y="490" width="880" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="56" y="512" font-size="12" font-weight="bold" fill="#92400e">Any step fails (bad params · over-privilege · over budget · timeout) → break the circuit: refuse to run, return code / retryable / hint</text>
+  <text x="56" y="530" font-size="11" fill="#b45309">Never fail silently: the error message is the tool's second chance to talk to the model — the hint decides whether the next turn can self-heal.</text>
+
+  <text x="24" y="562" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

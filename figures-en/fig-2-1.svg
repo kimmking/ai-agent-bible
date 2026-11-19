@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 2-1 The four-step SDD workflow</title>
+  <desc>Four steps — Spec → Plan → Tasks → Contract — each followed by a gate; if the acceptance contract fails, go back to the Spec and recompile.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 2-1  The Four-Step SDD Workflow: a gate after every step</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">The spec is the source code; code is the output. Review moves up from thousands of diff lines to one page of intent.</text>
+
+  <rect x="30" y="86" width="900" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="111" font-size="12" fill="#334155">Input: intent — user stories, boundary conditions, and what NOT to do this time</text>
+  <text x="914" y="111" font-size="11.5" fill="#64748b" text-anchor="end">human-written</text>
+
+  <path d="M829,200 L829,142 L130,142 L130,196" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
+  <text x="480" y="166" font-size="11.5" fill="#2563eb" text-anchor="middle">requirement change → go back to the spec and recompile, not patch</text>
+
+  <rect x="30" y="200" width="190" height="130" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="46" y="228" font-size="15" font-weight="bold" fill="#0f172a">① Spec</text>
+  <text x="46" y="252" font-size="11.5" fill="#2563eb">spec.md</text>
+  <text x="46" y="272" font-size="11.5" fill="#475569">what / why</text>
+  <text x="46" y="292" font-size="11.5" fill="#475569">user stories P1–P3</text>
+  <text x="46" y="312" font-size="11.5" fill="#475569">FR-001 … FR-0NN</text>
+
+  <path d="M224,265 L261,265" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="267" y="200" width="190" height="130" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="283" y="228" font-size="15" font-weight="bold" fill="#0f172a">② Plan</text>
+  <text x="283" y="252" font-size="11.5" fill="#2563eb">plan.md</text>
+  <text x="283" y="272" font-size="11.5" fill="#475569">how / tech choices</text>
+  <text x="283" y="292" font-size="11.5" fill="#475569">[MODIFY] / [NEW] tags</text>
+  <text x="283" y="312" font-size="11.5" fill="#475569">perf &amp; dependency constraints</text>
+
+  <path d="M461,265 L498,265" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="504" y="200" width="190" height="130" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="520" y="228" font-size="15" font-weight="bold" fill="#0f172a">③ Tasks</text>
+  <text x="520" y="252" font-size="11.5" fill="#2563eb">tasks.md</text>
+  <text x="520" y="272" font-size="11.5" fill="#475569">split to verifiable units</text>
+  <text x="520" y="292" font-size="11.5" fill="#475569">[P] parallel · [US#] traced</text>
+  <text x="520" y="312" font-size="11.5" fill="#475569">Setup → MVP → Wrap-up</text>
+
+  <path d="M698,265 L735,265" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="741" y="200" width="190" height="130" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="757" y="228" font-size="15" font-weight="bold" fill="#0f172a">④ Contract</text>
+  <text x="757" y="252" font-size="11.5" fill="#0d9488">acceptance assertions</text>
+  <text x="757" y="272" font-size="11.5" fill="#475569">Given / When / Then</text>
+  <text x="757" y="292" font-size="11.5" fill="#475569">decidable predicates = exit</text>
+  <text x="757" y="312" font-size="11.5" fill="#475569">missing-field rate = 0</text>
+
+  <rect x="37" y="346" width="176" height="30" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="366" font-size="11" fill="#92400e" text-anchor="middle">Clarify gate: assumption → FR</text>
+  <rect x="274" y="346" width="176" height="30" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="362" y="366" font-size="11" fill="#92400e" text-anchor="middle">Constitution gate: rule check</text>
+  <rect x="511" y="346" width="176" height="30" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="599" y="366" font-size="11" fill="#92400e" text-anchor="middle">Consistency gate: FRs covered</text>
+  <rect x="748" y="346" width="176" height="30" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="836" y="366" font-size="11" fill="#92400e" text-anchor="middle">Acceptance gate: assertions run</text>
+
+  <rect x="30" y="404" width="900" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="426" font-size="12" fill="#334155">All four artifacts are Markdown: committed to Git · diffable · reviewable · rollback-safe.</text>
+  <text x="46" y="446" font-size="11.5" fill="#64748b">A failed gate blocks the next step; when the constitution doesn't apply, record it explicitly instead of pretending compliance.</text>
+
+  <text x="24" y="496" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

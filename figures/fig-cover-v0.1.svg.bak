@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">AI Agent 原理与实践 — 封面</title>
+  <desc id="cover-desc">A4 竖版封面：书名、副标题、作者 kimmking、日期 2026-11-16、版本 v0.1，中央为 Agent 循环抽象图。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#93C5FD"/>
+    </marker>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="70%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="1273" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="900" height="14" fill="url(#band)"/>
+  <rect x="0" y="1259" width="900" height="14" fill="#E2E8F0"/>
+
+  <!-- 顶部视觉：节点循环（淡） -->
+  <g opacity="0.55">
+    <circle cx="792" cy="132" r="7" fill="#3B82F6"/>
+    <circle cx="740" cy="98" r="5" fill="#93C5FD"/>
+    <circle cx="836" cy="94" r="4" fill="#93C5FD"/>
+    <path d="M740 98 L792 132 L836 94" fill="none" stroke="#BFDBFE" stroke-width="2"/>
+    <circle cx="792" cy="132" r="26" fill="none" stroke="#DBEAFE" stroke-width="2"/>
+  </g>
+
+  <!-- 书眉 -->
+  <text x="90" y="118" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="16" letter-spacing="5" fill="#1D4ED8">AI AGENT · 从原理到落地</text>
+  <line x1="90" y1="142" x2="810" y2="142" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 主标题 -->
+  <text x="86" y="304" font-family="Helvetica Neue, Arial, sans-serif" font-size="82" font-weight="700" fill="#0F172A">AI Agent</text>
+  <text x="86" y="410" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="86" font-weight="700" fill="#0F172A">原理与实践</text>
+  <rect x="90" y="446" width="72" height="6" fill="#1D4ED8"/>
+
+  <!-- 副标题 -->
+  <text x="90" y="510" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="22" fill="#475569">把 agent-series 五部曲（Part 1–5，共 92 讲）重组为一本体系化的书</text>
+  <text x="90" y="548" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="18" fill="#94A3B8">从原理 · 生产 · 落地 · 工具 · 内核 · 多模态，一条完整的工程链</text>
+
+  <!-- 中央：Agent 循环抽象图 -->
+  <g>
+    <ellipse cx="450" cy="772" rx="248" ry="116" fill="none" stroke="#DBEAFE" stroke-width="2" stroke-dasharray="5 8"/>
+    <path d="M 258 712 A 248 116 0 0 1 642 712" fill="none" stroke="#93C5FD" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 650 836 A 248 116 0 0 1 250 836" fill="none" stroke="#93C5FD" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <circle cx="450" cy="774" r="70" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="450" y="782" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="700" fill="#1E3A8A">AGENT</text>
+
+    <circle cx="202" cy="772" r="36" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+    <text x="202" y="779" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#334155">模型</text>
+
+    <circle cx="698" cy="772" r="36" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="698" y="779" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#1E3A8A">工具</text>
+
+    <circle cx="450" cy="874" r="36" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="2"/>
+    <text x="450" y="881" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#115E59">记忆</text>
+
+    <circle cx="450" cy="670" r="36" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+    <text x="450" y="677" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#92400E">循环</text>
+  </g>
+
+  <!-- 元信息 -->
+  <line x1="90" y1="1006" x2="810" y2="1006" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="90" y="1064" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="17" fill="#94A3B8">作　者</text>
+  <text x="190" y="1068" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A">kimmking</text>
+
+  <text x="90" y="1124" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="17" fill="#94A3B8">日　期</text>
+  <text x="190" y="1124" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#334155">2026-11-16</text>
+  <text x="430" y="1124" font-family="PingFang SC, Microsoft YaHei, Songti SC, sans-serif" font-size="17" fill="#94A3B8">版　本</text>
+  <text x="530" y="1124" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="600" fill="#1D4ED8">v0.1</text>
+
+  <line x1="90" y1="1164" x2="810" y2="1164" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="90" y="1206" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#64748B">39 章　·　六篇　·　273,564 汉字　·　59 张 SVG 图　·　750 个小节</text>
+  <text x="810" y="1206" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#94A3B8">快照基线 2026-11</text>
+</svg>

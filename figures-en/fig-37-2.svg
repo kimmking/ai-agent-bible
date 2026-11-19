@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 37-2 LoRA training-asset-version pairing</title>
+  <desc>The left column trains in four steps to produce the LoRA asset, which enters the registry to record pairings; the right column is the reference chain: base → LoRA → output — swap the base and the whole chain breaks.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 37-2  LoRA: from four training steps to asset pairing</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">Consistency must be measurable and versioned: training yields assets, the registry stores pairings, outputs carry upstream versions.</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">Four training steps (image LoRA, 4090-runnable)</text>
+  <text x="316" y="98" font-size="12" font-weight="bold" fill="#334155">Asset registry (YAML)</text>
+  <text x="668" y="98" font-size="12" font-weight="bold" fill="#334155">Reference chain</text>
+<rect x="24" y="118" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="143" font-size="13" font-weight="bold" fill="#0f172a">① Data prep</text>
+<text x="40" y="164" font-size="10.5" fill="#475569">20–30; varied angle / light / backdrop</text>
+<path d="M139 180 L139 196" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="196" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="221" font-size="13" font-weight="bold" fill="#0f172a">② Captioning</text>
+<text x="40" y="236" font-size="10.5" fill="#475569">unique trigger (e.g. FINBOT_CHAR),<tspan x="40" dy="13">not common words</tspan></text>
+<path d="M139 258 L139 274" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="274" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="299" font-size="13" font-weight="bold" fill="#0f172a">③ Training</text>
+<text x="40" y="320" font-size="10.5" fill="#475569">rank / steps / lr — less is more</text>
+<path d="M139 336 L139 352" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="352" width="230" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="377" font-size="13" font-weight="bold" fill="#0f172a">④ Acceptance</text>
+<text x="40" y="398" font-size="10.5" fill="#475569">same LoRA × 5 prompts; check stability</text>
+<rect x="300" y="118" width="320" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="316" y="142" font-size="12.5" font-weight="bold" fill="#0f172a">Registry: pairings, not just files</text>
+<text x="316" y="170" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">assets/registry.yaml</text>
+<text x="316" y="192" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">char_lora_v2:</text>
+<text x="316" y="214" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  base: sdxl_1.0      # base swap = invalid</text>
+<text x="316" y="236" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  trigger: FINBOT_CHAR</text>
+<text x="316" y="258" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  strength: 0.75</text>
+<text x="316" y="280" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  trained_on: 2026-11-11</text>
+<text x="316" y="302" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  license: internal assets (documented)</text>
+<text x="316" y="324" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">style_lora_v1:</text>
+<text x="316" y="346" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  base: sdxl_1.0      # stack: lower weight</text>
+<text x="316" y="368" font-size="11" fill="#334155" font-family="Menlo,Consolas,monospace">  strength: 0.55</text>
+<text x="316" y="396" font-size="10.5" fill="#d97706">miss one line — it stays out of production</text>
+<rect x="668" y="118" width="150" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="743" y="142" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">base sdxl_1.0</text>
+<text x="743" y="160" font-size="10" fill="#64748b" text-anchor="middle">model file + hash</text>
+<rect x="668" y="206" width="150" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="743" y="230" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">char_lora_v2</text>
+<text x="743" y="248" font-size="10" fill="#64748b" text-anchor="middle">trigger + strength 0.75</text>
+<rect x="668" y="294" width="150" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="743" y="318" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">style_lora_v1</text>
+<text x="743" y="336" font-size="10" fill="#64748b" text-anchor="middle">0.55 (lower when stacked)</text>
+<rect x="668" y="382" width="150" height="56" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="743" y="406" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Output PNG</text>
+<text x="743" y="424" font-size="10" fill="#64748b" text-anchor="middle">metadata: model hash + seed</text>
+<path d="M743 174 L743 202" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M743 262 L743 290" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M743 350 L743 378" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="24" y="440" width="912" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="44" y="456" font-size="12" font-weight="bold" fill="#dc2626">Two red lines</text>
+  <text x="128" y="456" font-size="11.5" fill="#475569">base swap = broken: patches train against one base; on a new base the delta is meaningless;</text>
+  <text x="128" y="474" font-size="11.5" fill="#475569">keep license receipts for training data — brand / people LoRAs risk most (Ch. 39).</text>
+  <text x="24" y="506" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11</text>
+</svg>

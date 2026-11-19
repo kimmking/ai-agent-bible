@@ -1,18 +1,20 @@
 # 附录 B　工具速查卡
 
 > 28 个工具 / 内核的一页总表。star 数均为 **2026-09 快照**，只反映当时热度，不反映质量与维护状态（autogen 约 6 万 star 已停更是最直接的反例）。层号对应第 24 章五层坐标系。
+>
+> **2026-11-20 复核**：三处仓库归属有变（opencode → anomalyco 组织；goose → aaif-goose 组织，Linux 基金会 AAIF 旗下；DSH 确为开源 MIT，此表此前误标闭源），已就地修正；star 数仍保留 2026-09 口径，新快照见附录 D。
 
 ## L2 执行层 harness —— 解决「谁来干活」
 
 | 工具 | 仓库 | star（2026-09） | 一句话记住 |
 |---|---|---|---|
-| opencode | sst/opencode | 203,642 | 它干活，它之上的那层才管住它 |
+| opencode | anomalyco/opencode（原 sst/opencode） | 203,642 | 它干活，它之上的那层才管住它 |
 | claude-code | anthropics/claude-code | 143,988 | 最强的执行层，仍需上面那层 |
 | codex | openai/codex | 121,363 | 轻量的代价，是能力边界 |
-| goose | block/goose | 53,895 | 扩展性强，治理需外挂 |
+| goose | aaif-goose/goose（原 block/goose，2026-04 捐入 Linux 基金会 AAIF） | 53,895 | 扩展性强，治理需外挂 |
 | crush | charmbracelet/crush | 27,890 | 体验好，不等于可治理 |
 | OpenHarness | 研究原型 | 15,635 | 研究原型与生产系统是两种东西 |
-| DeepSeek Harness | 闭源托管 | 237,497 | 模型是灵魂，harness 让它持续工作；DSH 把 harness 也拆成了插件 |
+| DeepSeek Harness | deepseek-ai/deepseek-harness · 开源 · MIT（v0.1 开发者预览，2026-08-13） | 237,497 | 模型是灵魂，harness 让它持续工作；DSH 把 harness 也拆成了插件 |
 | Pi | earendil-works/pi | 109,720 | 内核小到你读得完，缝隙多到你改得起；没有沙箱，边界要自己画 |
 | Muse Code | 闭源托管 | — | 模型与 harness 一起训，事件日志让它断得起，便宜的代价是数据 |
 
@@ -25,7 +27,7 @@
 | ralph | 21,702 | 循环的最小形态：PRD + while |
 | gastown | 17,923 | 先分地盘，再谈协作 |
 | ralph-claude-code | 9,619 | 退出检测，比循环本身更难 |
-| strands | 7,149 | 一个给你零件，一个给你发动机 |
+| strands harness-sdk | 7,149 | 一个给你零件，一个给你发动机 |
 | ralphy | 2,969 | 引擎可以换，循环才是本体 |
 | continuous-claude | 1,380 | 让 CI 当第一道门 |
 | ralph-loop-agent | 830 | 生态绑定，决定适用面 |
@@ -42,7 +44,7 @@
 
 | 工具 | star（2026-09） | 一句话记住 |
 |---|---|---|
-| temporal | temporalio/temporal · 22,816 | 要「不丢」用 temporal，要「可控」用 LoopX |
+| temporal | 22,816 | 要「不丢」用 temporal，要「可控」用 LoopX |
 | inngest | 5,805 | 持久执行不必自建 |
 | restate | 4,375 | 容错是底座能力，不是治理能力 |
 
@@ -51,7 +53,7 @@
 | 工具 | star（2026-09） | 一句话记住 |
 |---|---|---|
 | langgraph | 41,023 | 图解决结构，控制平面解决时间 |
-| crewai | 58,067 | 角色是组织隐喻，不是控制机制 |
+| crewAI | 58,067 | 角色是组织隐喻，不是控制机制 |
 | OpenHands | 86,132 | 平台解决「能做什么」，控制平面解决「敢不敢跑」 |
 | autogen | 60,795 | star 高不代表还活着——看最后更新时间 |
 

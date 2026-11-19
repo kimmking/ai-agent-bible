@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 2-2 文档工程数据流</title>
+  <desc>三级文档按序读取、合并、校验后写入上下文窗口的 system 固定段；CI 校验在合并前拦截过期文档。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 2-2　文档工程数据流：三级文档 → 加载器 → 上下文窗口的固定段</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">文档不进循环，它进窗口的第一块。层级越具体越优先，CI 在合并前拦下过期内容。</text>
+
+  <rect x="30" y="96" width="300" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="118" font-size="13" font-weight="bold" fill="#0f172a">① 用户级　个人偏好</text>
+  <text x="46" y="138" font-size="11.5" fill="#475569">~/.claude/CLAUDE.md　语气 / 习惯</text>
+
+  <rect x="30" y="168" width="300" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="46" y="190" font-size="13" font-weight="bold" fill="#0f172a">② 项目级　本仓库约定</text>
+  <text x="46" y="210" font-size="11.5" fill="#475569">./CLAUDE.md　六段式：范围…引用</text>
+
+  <rect x="30" y="240" width="300" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="46" y="262" font-size="13" font-weight="bold" fill="#0f172a">③ 团队级　跨仓库红线</text>
+  <text x="46" y="282" font-size="11.5" fill="#475569">AGENTS.md + docs/*.md（@import）</text>
+
+  <path d="M330,124 L372,124" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M330,196 L372,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M330,268 L372,268" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="376" y="106" width="224" height="196" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="392" y="132" font-size="14" font-weight="bold" fill="#0f172a">加载器</text>
+  <text x="392" y="156" font-size="11.5" fill="#475569">① 按序读取：用户 → 项目 → 团队</text>
+  <text x="392" y="182" font-size="11.5" fill="#475569">② 合并：具体覆盖通用</text>
+  <text x="392" y="208" font-size="11.5" fill="#475569">③ 六段结构校验</text>
+  <text x="392" y="234" font-size="11.5" fill="#475569">④ 预算裁剪 trim_to_budget</text>
+  <text x="392" y="260" font-size="11.5" fill="#475569">⑤ 写入 system 固定段</text>
+  <text x="392" y="286" font-size="11" fill="#94a3b8">合并顺序即优先级</text>
+
+  <path d="M600,144 L646,144" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arg)"/>
+
+  <rect x="650" y="96" width="280" height="244" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="666" y="116" font-size="12" font-weight="bold" fill="#334155">上下文窗口（本轮拼装结果）</text>
+  <rect x="662" y="126" width="256" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="676" y="146" font-size="12.5" font-weight="bold" fill="#0f172a">system 固定段</text>
+  <text x="676" y="165" font-size="11" fill="#475569">角色 · 边界 · 项目约定 · 当前任务</text>
+  <rect x="662" y="180" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="205" font-size="11.5" fill="#475569">tools 工具描述</text>
+  <rect x="662" y="226" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="251" font-size="11.5" fill="#475569">history 对话历史</text>
+  <rect x="662" y="272" width="256" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="676" y="297" font-size="11.5" fill="#475569">scratch 工作记忆</text>
+
+  <text x="650" y="360" font-size="11" fill="#64748b">文档只占第一块：写得越长，固定段越贵（每轮重复计费）。</text>
+
+  <rect x="30" y="384" width="900" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="46" y="404" font-size="12" font-weight="bold" fill="#92400e">CI 四类校验：LINKS 死链 · SCHEMA 六段齐全 · CMD 命令试跑 · ONBOARD 上手计时</text>
+  <text x="46" y="421" font-size="11" fill="#b45309">文档进仓库、走 PR、过 CI，才可回滚；文档只是约定，真正的拦截在执行层。</text>
+
+  <path d="M470,384 L470,308" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ara)"/>
+  <text x="484" y="344" font-size="11" fill="#b45309">校验不过 → 挡在合并前</text>
+
+  <text x="24" y="476" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+</svg>

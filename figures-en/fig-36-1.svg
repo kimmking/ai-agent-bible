@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 36-1 Node graph vs. dataflow program: an isomorphism</title>
+  <desc>A minimal ComfyUI node graph on the left, equivalent pseudocode on the right: nodes are function calls, edges are tensor variables, link types are type annotations.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 36-1  Node graph = dataflow program: two ways to write the same thing</text>
+  <text x="24" y="60" font-size="12" fill="#64748b">LATENT never touches pixels before VAE Decode — non-destructive editing and re-running only the changed subgraph both rest on this.</text>
+  <rect x="24" y="80" width="552" height="302" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="102" font-size="13" font-weight="bold" fill="#334155">Canvas: a minimal node graph</text>
+<rect x="50" y="110" width="190" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="145.0" y="138.0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Load Checkpoint</text>
+<rect x="50" y="220" width="190" height="46" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="145.0" y="248.0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">CLIP Text Encode</text>
+<rect x="320" y="150" width="180" height="60" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="410.0" y="185.0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">KSampler</text>
+<rect x="320" y="250" width="180" height="46" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="410.0" y="278.0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">VAE Decode</text>
+<rect x="320" y="330" width="180" height="46" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="410.0" y="358.0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Save Image</text>
+<path d="M240,126 L280,126 L280,172 L320,172" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="252" y="120" font-size="10" fill="#2563eb">MODEL</text>
+<path d="M240,138 L266,138 L266,190 L320,190" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="268" y="206" font-size="10" fill="#2563eb">CLIP</text>
+<path d="M240,240 L298,240 L298,222 L320,222" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="300" y="236" font-size="10" fill="#0d9488">CONDITIONING</text>
+<path d="M410,210 L410,246" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="418" y="232" font-size="10" fill="#7c3aed">LATENT</text>
+<path d="M410,296 L410,326" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="418" y="314" font-size="10" fill="#0d9488">IMAGE</text>
+<rect x="600" y="80" width="336" height="296" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="616" y="116" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">model, clip, vae = load_checkpoint(base)</text>
+<text x="616" y="140" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">pos = encode(clip, prompt_text)</text>
+<text x="616" y="164" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">neg = encode(clip, negative_text)</text>
+<text x="616" y="188" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">x   = empty_latent(width, height)</text>
+<text x="616" y="212" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">x   = ksampler(model, pos, neg, x,</text>
+<text x="616" y="236" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">               seed, steps, cfg)</text>
+<text x="616" y="260" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">img = vae_decode(vae, x)</text>
+<text x="616" y="284" font-size="11.5" fill="#334155" font-family="Menlo,Consolas,monospace">save_image(img, metadata)</text>
+<text x="616" y="356" font-size="11" fill="#94a3b8">saving a workflow = committing code; the workflow JSON is the source</text>
+<rect x="24" y="400" width="912" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="44" y="423" font-size="12.5" font-weight="bold" fill="#0f172a">Node on canvas</text>
+<text x="170" y="423" font-size="12.5" font-weight="bold" fill="#2563eb">= a function call in code</text>
+<text x="390" y="423" font-size="12" fill="#475569">one box = one deterministic call (seed is the explicit exemption)</text>
+<rect x="24" y="444" width="912" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="44" y="467" font-size="12.5" font-weight="bold" fill="#0f172a">Edge on canvas</text>
+<text x="170" y="467" font-size="12.5" font-weight="bold" fill="#2563eb">= a variable (tensor) in code</text>
+<text x="390" y="467" font-size="12" fill="#475569">one link = one intermediate result, e.g. KSampler's output latent</text>
+<rect x="24" y="488" width="912" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="44" y="511" font-size="12.5" font-weight="bold" fill="#0f172a">Link type</text>
+<text x="170" y="511" font-size="12.5" font-weight="bold" fill="#2563eb">= a type annotation in code</text>
+<text x="390" y="511" font-size="12" fill="#475569">wrong-socket connects of LATENT / IMAGE / CONDITIONING are blocked by the frontend</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11 · node names per the current ComfyUI release</text>
+</svg>

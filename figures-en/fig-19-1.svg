@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 19-1 Three-stage ticket workflow</title>
+  <desc>Tickets pass through classification and tiering, retrieval-based drafting, and confidence-based triage; the L0/L1/L2 exits are processed and uniformly fed back into the archive.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 19-1  Ticket three-stage flow: classify → draft → confirm, with confidence triage</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">Confidence draws the L0/L1 line; L2 is forced by rules regardless of confidence. All three exits feed back into the same archive.</text>
+
+  <rect x="60" y="110" width="150" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="76" y="140" font-size="14" font-weight="bold" fill="#0f172a">Ticket intake</text>
+  <text x="76" y="166" font-size="12" fill="#475569">Receive/accept/dedupe</text>
+
+  <rect x="250" y="110" width="170" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="266" y="140" font-size="14" font-weight="bold" fill="#0f172a">① Classify &amp; tier</text>
+  <text x="266" y="164" font-size="11.5" fill="#475569">Accounts/limits/complaints</text>
+  <text x="266" y="182" font-size="11.5" fill="#475569">L0 / L1 / L2 predicted</text>
+
+  <rect x="460" y="110" width="180" height="86" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="476" y="140" font-size="14" font-weight="bold" fill="#0f172a">② Retrieve &amp; draft</text>
+  <text x="476" y="164" font-size="11.5" fill="#475569">RAG hits policy #POL-xx</text>
+  <text x="476" y="182" font-size="11.5" fill="#475569">MCP checks account status</text>
+
+  <rect x="680" y="110" width="220" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="696" y="140" font-size="14" font-weight="bold" fill="#0f172a">③ Confidence triage</text>
+  <text x="696" y="164" font-size="11.5" fill="#92400e">Model confidence + rule checks</text>
+  <text x="696" y="182" font-size="11.5" fill="#92400e">Three exits, rules first</text>
+
+  <path d="M214,153 L246,153" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M424,153 L456,153" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M644,153 L676,153" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M790,196 L790,245" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M180,245 L790,245" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M180,245 L180,276" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M480,245 L480,276" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M780,245 L780,276" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="238" font-size="12" fill="#64748b" text-anchor="middle">Confidence × business type, double verdict</text>
+
+  <rect x="60" y="280" width="240" height="96" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="76" y="310" font-size="14" font-weight="bold" fill="#0f172a">L0  Auto reply</text>
+  <text x="76" y="334" font-size="11.5" fill="#475569">FAQ / policy queries, high confidence</text>
+  <text x="76" y="352" font-size="11.5" fill="#475569">Direct reply, cited, full audit trail</text>
+
+  <rect x="360" y="280" width="240" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="376" y="310" font-size="14" font-weight="bold" fill="#0f172a">L1  Draft + human confirm</text>
+  <text x="376" y="334" font-size="11.5" fill="#475569">Can query and act, medium confidence</text>
+  <text x="376" y="352" font-size="11.5" fill="#475569">Human edits then sends; edits logged</text>
+
+  <rect x="660" y="280" width="240" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="676" y="310" font-size="14" font-weight="bold" fill="#0f172a">L2  Escalate to human</text>
+  <text x="676" y="334" font-size="11.5" fill="#991b1b">Money / identity / complaints</text>
+  <text x="676" y="352" font-size="11.5" fill="#991b1b">No customer scripts; direct handoff</text>
+
+  <path d="M180,376 L180,416" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M480,376 L480,416" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M780,376 L780,416" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="420" width="840" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="446" font-size="13" font-weight="bold" fill="#0f172a">Feedback archive: verdicts written back to CRM · frequent questions into the KB · escalated cases annotated into the corpus</text>
+  <text x="80" y="466" font-size="11.5" fill="#64748b">Every escalation to a human is training material for automating the next ticket.</text>
+
+  <text x="60" y="506" font-size="11" fill="#94a3b8">Source: Part 3 of this book · snapshot 2026-11</text>
+</svg>

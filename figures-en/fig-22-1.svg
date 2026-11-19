@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 22-1 Four stages of the methodology: discipline → planning → execution → gating</title>
+  <desc>Superpowers provides the discipline and planning stages, Loop provides scheduling and gating; the four stages form a deliverable harness chain, threaded through by three cross-cutting lines: state, quota, and audit trail.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="570" fill="#ffffff"/>
+  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">Figure 22-1  Four stages of the methodology: Discipline → Planning → Execution → Gating</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">Superpowers provides stages 1–2, stage 3 keeps its discipline constraints, stage 4 is Loop's guardrail; together they form a complete harness chain.</text>
+
+  <!-- ① Discipline -->
+  <rect x="40" y="112" width="196" height="284" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="56" y="151" font-size="18" font-weight="bold" fill="#7c3aed">①</text>
+  <text x="82" y="149" font-size="15" font-weight="bold" fill="#0f172a">Discipline</text>
+  <text x="56" y="170" font-size="11" fill="#64748b">Superpowers Ⅰ</text>
+  <path d="M56,182 L220,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="59" cy="202" r="2" fill="#7c3aed"/>
+  <text x="68" y="206" font-size="11.5" fill="#334155">Rules enforced pre-action</text>
+  <circle cx="59" cy="224" r="2" fill="#7c3aed"/>
+  <text x="68" y="228" font-size="11.5" fill="#334155">hook injection + 1% iron rule</text>
+  <circle cx="59" cy="246" r="2" fill="#7c3aed"/>
+  <text x="68" y="250" font-size="11.5" fill="#334155">Anti-rationalization table</text>
+  <circle cx="59" cy="268" r="2" fill="#7c3aed"/>
+  <text x="68" y="272" font-size="11.5" fill="#334155">Process skills before coding</text>
+  <rect x="52" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="64" y="312" font-size="10.5" fill="#94a3b8">Outputs</text>
+  <text x="64" y="332" font-size="11.5" fill="#0f172a">Active hooks</text>
+  <text x="64" y="352" font-size="11.5" fill="#0f172a">One SKILL.md</text>
+
+  <!-- ② Planning -->
+  <rect x="272" y="112" width="196" height="284" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="288" y="151" font-size="18" font-weight="bold" fill="#2563eb">②</text>
+  <text x="314" y="149" font-size="15" font-weight="bold" fill="#0f172a">Planning</text>
+  <text x="288" y="170" font-size="11" fill="#64748b">Superpowers Ⅱ first half</text>
+  <path d="M288,182 L452,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="291" cy="202" r="2" fill="#2563eb"/>
+  <text x="300" y="206" font-size="11.5" fill="#334155">Clarify first, then plan</text>
+  <circle cx="291" cy="224" r="2" fill="#2563eb"/>
+  <text x="300" y="228" font-size="11.5" fill="#334155">brainstorming defines needs</text>
+  <circle cx="291" cy="246" r="2" fill="#2563eb"/>
+  <text x="300" y="250" font-size="11.5" fill="#334155">writing-plans → microtasks</text>
+  <circle cx="291" cy="268" r="2" fill="#2563eb"/>
+  <text x="300" y="272" font-size="11.5" fill="#334155">HARD-GATE: no unapproved code</text>
+  <rect x="284" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="296" y="312" font-size="10.5" fill="#94a3b8">Outputs</text>
+  <text x="296" y="332" font-size="11.5" fill="#0f172a">One spec</text>
+  <text x="296" y="352" font-size="11.5" fill="#0f172a">plan + microtask list</text>
+
+  <!-- ③ Execution -->
+  <rect x="504" y="112" width="196" height="284" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="520" y="151" font-size="18" font-weight="bold" fill="#0d9488">③</text>
+  <text x="546" y="149" font-size="15" font-weight="bold" fill="#0f172a">Execution</text>
+  <text x="520" y="170" font-size="11" fill="#64748b">Superpowers Ⅱ second half</text>
+  <path d="M520,182 L684,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="523" cy="202" r="2" fill="#0d9488"/>
+  <text x="532" y="206" font-size="11.5" fill="#334155">A fresh subagent per task</text>
+  <circle cx="523" cy="224" r="2" fill="#0d9488"/>
+  <text x="532" y="228" font-size="11.5" fill="#334155">Controller adjudicates only</text>
+  <circle cx="523" cy="246" r="2" fill="#0d9488"/>
+  <text x="532" y="250" font-size="11.5" fill="#334155">maker / checker separation</text>
+  <circle cx="523" cy="268" r="2" fill="#0d9488"/>
+  <text x="532" y="272" font-size="11.5" fill="#334155">worktree isolation, disposable</text>
+  <rect x="516" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="528" y="312" font-size="10.5" fill="#94a3b8">Outputs</text>
+  <text x="528" y="332" font-size="11.5" fill="#0f172a">Task reports × N</text>
+  <text x="528" y="352" font-size="11.5" fill="#0f172a">progress.md ledger</text>
+
+  <!-- ④ Gating -->
+  <rect x="736" y="112" width="196" height="284" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="752" y="151" font-size="18" font-weight="bold" fill="#d97706">④</text>
+  <text x="778" y="149" font-size="15" font-weight="bold" fill="#0f172a">Gating</text>
+  <text x="752" y="170" font-size="11" fill="#64748b">Loop Ⅰ + Ⅱ</text>
+  <path d="M752,182 L916,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="755" cy="202" r="2" fill="#d97706"/>
+  <text x="764" y="206" font-size="11.5" fill="#334155">Three verifier checks as gate</text>
+  <circle cx="755" cy="224" r="2" fill="#d97706"/>
+  <text x="764" y="228" font-size="11.5" fill="#334155">gate.yaml match means reject</text>
+  <circle cx="755" cy="246" r="2" fill="#d97706"/>
+  <text x="764" y="250" font-size="11.5" fill="#334155">Circuit breaker stops on spend</text>
+  <circle cx="755" cy="268" r="2" fill="#d97706"/>
+  <text x="764" y="272" font-size="11.5" fill="#334155">Human decides: merge or not</text>
+  <rect x="748" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="760" y="312" font-size="10.5" fill="#94a3b8">Outputs</text>
+  <text x="760" y="332" font-size="11.5" fill="#0f172a">STATE.md + run log</text>
+  <text x="760" y="352" font-size="11.5" fill="#0f172a">gate.yaml + budget</text>
+
+  <!-- Inter-stage arrows -->
+  <path d="M238,254 L264,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M470,254 L496,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M702,254 L728,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Closed-loop note -->
+  <rect x="40" y="414" width="892" height="54" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="436" font-size="12" font-weight="bold" fill="#0f172a">The four stages are not a one-shot pipeline: failing the gate returns to ② to re-split tasks, and the scheduler reruns everything from scratch each day.</text>
+  <text x="60" y="456" font-size="11.5" fill="#64748b">Discipline makes rules unskippable, the pipeline breaks big work apart, the loop starts work on its own, gating makes work mergeable.</text>
+
+  <!-- Three cross-cutting lines -->
+  <text x="40" y="492" font-size="11.5" fill="#64748b">Three cross-cutting lines: owned by no single stage, but running through all four —</text>
+  <rect x="40" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="180" y="525" font-size="11.5" fill="#334155" text-anchor="middle">State · .loopx / STATE.md</text>
+  <rect x="340" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="525" font-size="11.5" fill="#334155" text-anchor="middle">Quota · per-run + daily spend caps</text>
+  <rect x="640" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="780" y="525" font-size="11.5" fill="#334155" text-anchor="middle">Audit trail · replayable evidence log</text>
+
+  <text x="24" y="556" font-size="11" fill="#94a3b8">Source: Part 4 of this book · snapshot 2026-11</text>
+</svg>

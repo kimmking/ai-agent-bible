@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 21-1 NL2SQL generate-validate-execute loop</title>
+  <desc>The question goes through understanding and retrieval, SQL generation and static validation, then around the loop through sandbox trial execution, data fetch and charting, and a narrated conclusion; validation or execution failures return with error messages for regeneration.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 21-1  NL2SQL generate-validate-execute loop: generated ≠ released</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">Six steps form the loop; only after all three gates (static validation, sandbox trial run, quality gate) pass may the result be handed to a human.</text>
+
+  <rect x="80" y="120" width="230" height="100" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="96" y="148" font-size="14" font-weight="bold" fill="#0f172a">① Understand + schema lookup</text>
+  <text x="96" y="172" font-size="12" fill="#475569">Question → metrics / dims / window</text>
+  <text x="96" y="192" font-size="12" fill="#475569">Vector search: tables + metric defs</text>
+
+  <rect x="365" y="120" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="381" y="148" font-size="14" font-weight="bold" fill="#0f172a">② Generate SQL</text>
+  <text x="381" y="172" font-size="12" fill="#475569">Read-only query, explicit filters</text>
+  <text x="381" y="192" font-size="12" fill="#475569">Time window / dimensions / filters</text>
+
+  <rect x="650" y="120" width="230" height="100" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="666" y="148" font-size="14" font-weight="bold" fill="#0f172a">③ Static validation</text>
+  <text x="666" y="172" font-size="12" fill="#92400e">Table allowlist / column ban</text>
+  <text x="666" y="192" font-size="12" fill="#92400e">Rule-based checks: syntax + metrics</text>
+
+  <rect x="650" y="300" width="230" height="100" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="666" y="328" font-size="14" font-weight="bold" fill="#0f172a">④ Sandbox trial run</text>
+  <text x="666" y="352" font-size="12" fill="#92400e">EXPLAIN + LIMIT; read-only creds</text>
+  <text x="666" y="372" font-size="12" fill="#92400e">Timeout breaker protects the DW</text>
+
+  <rect x="365" y="300" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="381" y="328" font-size="14" font-weight="bold" fill="#0f172a">⑤ Fetch data &amp; chart</text>
+  <text x="381" y="352" font-size="12" fill="#475569">Data quality gate dq-check</text>
+  <text x="381" y="372" font-size="12" fill="#475569">Auto chart, same order/colors</text>
+
+  <rect x="80" y="300" width="230" height="100" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="96" y="328" font-size="14" font-weight="bold" fill="#0f172a">⑥ Narrative &amp; conclusion</text>
+  <text x="96" y="352" font-size="12" fill="#475569">Business phrasing, auto insights</text>
+  <text x="96" y="372" font-size="12" fill="#475569">Conclusions cite data sources</text>
+
+  <path d="M310,170 L361,170" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M595,170 L646,170" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M765,220 L765,296" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M646,350 L599,350" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M361,350 L314,350" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M680,220 L680,258 L480,258 L480,226" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="580" y="278" font-size="11.5" fill="#dc2626" text-anchor="middle">Validation / execution failure: regenerate with the error (≤ 3 tries), then escalate to a human to confirm the metric</text>
+
+  <path d="M195,400 L195,436" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="440" width="840" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="464" font-size="13" font-weight="bold" fill="#0f172a">Output: chart + conclusion + data source</text>
+  <text x="80" y="484" font-size="11.5" fill="#64748b">Business users can click a source tag and drill down to the raw table and metric definition — nobody signs off on black-box numbers.</text>
+
+  <text x="24" y="524" font-size="12" fill="#0f172a">The loop's entry is the question, its exit always carries sources; the failure path is part of the loop, not an exception branch.</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">Source: Part 3 of this book · snapshot 2026-11</text>
+</svg>

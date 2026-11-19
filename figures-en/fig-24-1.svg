@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 692" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 24-1 Panorama of the Five-Layer tool coordinate system (stars measured via GitHub API, 2026-09-04)</title>
+  <desc>The Five-Layer Coordinate System: L5 general orchestration frameworks / L4 state &amp; memory layer / L3 control plane / L2 execution-layer harness / L1 durable-execution base, with representative tool placements and star data.</desc>
+  <rect x="0" y="0" width="960" height="692" fill="#ffffff"/>
+  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">Figure 24-1  Panorama of the Five-Layer tool coordinate system (43 repos measured)</text>
+  <text x="40" y="62" font-size="12" fill="#64748b"><tspan x="40" y="62">The higher, the more it is about organization and governance; the lower, the more about execution and durability.</tspan><tspan x="40" y="78">One test only: do the two tools answer the same question? Stack across layers; within a layer, pick one.</tspan></text>
+  <text x="44" y="96" font-size="12" font-weight="bold" fill="#334155">Layer / question answered</text>
+  <text x="264" y="96" font-size="12" font-weight="bold" fill="#334155">Representative tools and stars (GitHub API snapshot 2026-09-04)</text>
+  <rect x="40" y="108" width="880" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="138" font-size="13.5" font-weight="bold" fill="#0f172a">L5  Orchestration frameworks</text>
+  <text x="44" y="156" font-size="11" fill="#64748b">answers “how to assemble an agent”</text>
+  <text x="44" y="172" font-size="11" fill="#94a3b8">blueprints and scaffolding</text>
+  <rect x="264" y="122" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">langchain</text>
+  <text x="274" y="148" font-size="10" fill="#64748b">145,612</text>
+  <rect x="428" y="122" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">OpenHands</text>
+  <text x="438" y="148" font-size="10" fill="#64748b">86,132</text>
+  <rect x="592" y="122" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">autogen</text>
+  <text x="602" y="148" font-size="10" fill="#64748b">60,795</text>
+  <rect x="756" y="122" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="766" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">crewAI</text>
+  <text x="766" y="148" font-size="10" fill="#64748b">58,067</text>
+  <rect x="264" y="160" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="173" font-size="11.5" font-weight="bold" fill="#0f172a">langgraph</text>
+  <text x="274" y="186" font-size="10" fill="#64748b">41,023</text>
+  <rect x="428" y="160" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="173" font-size="11.5" font-weight="bold" fill="#0f172a">adk-python</text>
+  <text x="438" y="186" font-size="10" fill="#64748b">21,400</text>
+  <rect x="40" y="214" width="880" height="58" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="44" y="239" font-size="13.5" font-weight="bold" fill="#0f172a">L4  State &amp; memory layer</text>
+  <text x="44" y="257" font-size="11" fill="#64748b">answers “what to remember across runs”</text>
+  <rect x="264" y="228" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="241" font-size="11.5" font-weight="bold" fill="#0f172a">mem0</text>
+  <text x="274" y="254" font-size="10" fill="#64748b">64,674</text>
+  <rect x="428" y="228" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="241" font-size="11.5" font-weight="bold" fill="#0f172a">beads</text>
+  <text x="438" y="254" font-size="10" fill="#64748b">26,865</text>
+  <rect x="592" y="228" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="241" font-size="11.5" font-weight="bold" fill="#0f172a">letta</text>
+  <text x="602" y="254" font-size="10" fill="#64748b">24,614</text>
+  <rect x="40" y="282" width="880" height="134" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="44" y="312" font-size="13.5" font-weight="bold" fill="#0f172a">L3  Control plane / loops</text>
+  <text x="44" y="330" font-size="11" fill="#64748b">answers “what next, when to stop”</text>
+  <text x="44" y="346" font-size="11" fill="#94a3b8">the shop foreman · LoopX lives here</text>
+  <rect x="264" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">ruflo</text>
+  <text x="274" y="322" font-size="10" fill="#64748b">70,395 · ex claude-flow</text>
+  <rect x="428" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">deepagents</text>
+  <text x="438" y="322" font-size="10" fill="#64748b">28,933</text>
+  <rect x="592" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">ralph</text>
+  <text x="602" y="322" font-size="10" fill="#64748b">21,702</text>
+  <rect x="756" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="766" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">gastown</text>
+  <text x="766" y="322" font-size="10" fill="#64748b">17,923</text>
+  <rect x="264" y="334" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">ralph-claude-code</text>
+  <text x="274" y="360" font-size="10" fill="#64748b">9,619</text>
+  <rect x="428" y="334" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">strands</text>
+  <text x="438" y="360" font-size="10" fill="#64748b">7,149</text>
+  <rect x="592" y="334" width="156" height="32" rx="6" stroke="#7c3aed" stroke-width="1.8" fill="#ffffff"/>
+  <text x="602" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">LoopX</text>
+  <text x="602" y="360" font-size="10" fill="#64748b">5,583 · baseline</text>
+  <rect x="756" y="334" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="766" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">ralphy</text>
+  <text x="766" y="360" font-size="10" fill="#64748b">2,969</text>
+  <rect x="264" y="372" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="385" font-size="11.5" font-weight="bold" fill="#0f172a">continuous-claude</text>
+  <text x="274" y="398" font-size="10" fill="#64748b">1,380</text>
+  <rect x="428" y="372" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="385" font-size="11.5" font-weight="bold" fill="#0f172a">awesome-ralph</text>
+  <text x="438" y="398" font-size="10" fill="#64748b">918 · index</text>
+  <rect x="592" y="372" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="385" font-size="11.5" font-weight="bold" fill="#0f172a">ralph-loop-agent</text>
+  <text x="602" y="398" font-size="10" fill="#64748b">830</text>
+  <rect x="40" y="426" width="880" height="112" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="44" y="456" font-size="13.5" font-weight="bold" fill="#0f172a">L2  Execution-layer harness</text>
+  <text x="44" y="474" font-size="11" fill="#64748b">answers “who does the work”</text>
+  <text x="44" y="490" font-size="11" fill="#94a3b8">the workers</text>
+  <rect x="264" y="440" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="453" font-size="11.5" font-weight="bold" fill="#0f172a">opencode</text>
+  <text x="274" y="466" font-size="10" fill="#64748b">203,642</text>
+  <rect x="428" y="440" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="453" font-size="11.5" font-weight="bold" fill="#0f172a">claude-code</text>
+  <text x="438" y="466" font-size="10" fill="#64748b">143,988</text>
+  <rect x="592" y="440" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="453" font-size="11.5" font-weight="bold" fill="#0f172a">codex</text>
+  <text x="602" y="466" font-size="10" fill="#64748b">121,363</text>
+  <rect x="756" y="440" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="766" y="453" font-size="11.5" font-weight="bold" fill="#0f172a">goose</text>
+  <text x="766" y="466" font-size="10" fill="#64748b">53,895</text>
+  <rect x="264" y="478" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="491" font-size="11.5" font-weight="bold" fill="#0f172a">crush</text>
+  <text x="274" y="504" font-size="10" fill="#64748b">27,890</text>
+  <rect x="428" y="478" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="491" font-size="11.5" font-weight="bold" fill="#0f172a">OpenHarness</text>
+  <text x="438" y="504" font-size="10" fill="#64748b">15,635</text>
+  <text x="264" y="528" font-size="10.5" fill="#92400e">Also in this layer: three runtime kernels — DSH / Pi / Muse Code (overview in Ch. 25, deep anatomy in Ch. 30)</text>
+  <rect x="40" y="548" width="880" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="573" font-size="13.5" font-weight="bold" fill="#0f172a">L1  Durable-execution base</text>
+  <text x="44" y="591" font-size="11" fill="#64748b">answers “what if it crashes”</text>
+  <rect x="264" y="562" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="274" y="575" font-size="11.5" font-weight="bold" fill="#0f172a">temporal</text>
+  <text x="274" y="588" font-size="10" fill="#64748b">22,816</text>
+  <rect x="428" y="562" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="438" y="575" font-size="11.5" font-weight="bold" fill="#0f172a">inngest</text>
+  <text x="438" y="588" font-size="10" fill="#64748b">5,805</text>
+  <rect x="592" y="562" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
+  <text x="602" y="575" font-size="11.5" font-weight="bold" fill="#0f172a">restate</text>
+  <text x="602" y="588" font-size="10" fill="#64748b">4,375</text>
+  <text x="40" y="634" font-size="12" font-weight="bold" fill="#0f172a">Stacking within a layer: fights over “what next” · state written twice, never reconciles · separate quotas void the cap · no owner when things break.</text>
+  <text x="40" y="656" font-size="11.5" fill="#64748b">Stars are a historical vote; last-updated is the current one. These 43 repos are a “LoopX-related” sample, not the ecosystem — recheck live data before citing.</text>
+  <text x="24" y="680" font-size="11" fill="#94a3b8">Source: Part 4 of this book · snapshot 2026-09</text>
+</svg>

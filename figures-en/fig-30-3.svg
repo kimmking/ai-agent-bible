@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 30-3 DSH mount/unmount reversibility</title>
+  <desc>The top row is the forward flow of mount: at registration, record how to undo every step; the bottom row is the reverse flow of unmount: execute in reverse registration order — unmount is rollback.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="460" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 30-3  DeepSeek Harness: mount/unmount reversibility</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">The kernel only does three things: mount, unmount, dependency order; registration is a side effect, and it records its own undo at registration time.</text>
+
+  <text x="40" y="94" font-size="13" font-weight="bold" fill="#0d9488">mount (left to right)</text>
+
+  <rect x="60" y="106" width="240" height="86" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="76" y="132" font-size="13" font-weight="bold" fill="#0f172a">Plugin mount</text>
+  <text x="76" y="154" font-size="11" fill="#475569">register tools · attach listeners</text>
+  <text x="76" y="172" font-size="11" fill="#475569">append a section to the prompt</text>
+  <path d="M300,149 L336,149" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="340" y="106" width="240" height="86" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="356" y="132" font-size="13" font-weight="bold" fill="#0f172a">Kernel logs the side effects</text>
+  <text x="356" y="154" font-size="11" fill="#475569">at mount, record every step</text>
+  <text x="356" y="172" font-size="11" fill="#475569">and how to undo it</text>
+  <path d="M580,149 L616,149" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="620" y="106" width="280" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="636" y="132" font-size="13" font-weight="bold" fill="#0f172a">ctx capability surface live</text>
+  <text x="636" y="154" font-size="11" fill="#475569">all nine capability surfaces are plugins</text>
+  <text x="636" y="172" font-size="11" fill="#475569">kernel handles lifecycle and dependency order</text>
+
+  <path d="M80,234 L880,234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="228" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">Symmetry: every mount must have an unmount</text>
+
+  <text x="40" y="266" font-size="13" font-weight="bold" fill="#d97706">unmount (right to left)</text>
+
+  <rect x="620" y="278" width="280" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="636" y="304" font-size="13" font-weight="bold" fill="#0f172a">unmount triggered</text>
+  <text x="636" y="326" font-size="11" fill="#475569">plugin offline, or failure rollback</text>
+  <text x="636" y="344" font-size="11" fill="#475569">hot-swap / A/B switch share one mechanism</text>
+  <path d="M620,321 L584,321" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="340" y="278" width="240" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="356" y="304" font-size="13" font-weight="bold" fill="#0f172a">Execute in reverse order</text>
+  <text x="356" y="326" font-size="11" fill="#475569">unregister tools · detach listeners</text>
+  <text x="356" y="344" font-size="11" fill="#475569">remove prompt section, reverse dep order</text>
+  <path d="M340,321 L304,321" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="278" width="240" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="304" font-size="13" font-weight="bold" fill="#0f172a">Kernel state rolled back</text>
+  <text x="76" y="326" font-size="11" fill="#475569">no leftover listeners, no leaks</text>
+  <text x="76" y="344" font-size="11" fill="#475569">no half-on half-off capabilities</text>
+
+  <text x="40" y="400" font-size="12" fill="#0f172a">Contrast: Claude hooks lack symmetric undo, removal is manual; Pi edits the kernel, undo = version rollback — reversibility splits the three contracts.</text>
+  <text x="24" y="424" font-size="11" fill="#94a3b8">Source: deepseek-ai/deepseek-harness · Cordis kernel · Part 5 · snapshot 2026-11-11</text>
+</svg>

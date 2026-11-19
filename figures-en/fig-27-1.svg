@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 27-1 Positioning of the four frameworks on the abstraction × governance quadrant</title>
+  <desc>X-axis: degree of abstraction (how to build); Y-axis: governance capability (how to manage). langgraph has the strongest governance, OpenHands the highest abstraction, crewAI sits middle-low on both, autogen is low-governance and unmaintained; LoopX, a control-plane reference point, sits in the high-governance, low-abstraction zone.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 27-1  Where the four frameworks sit: abstraction × governance</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">Frameworks solve “how to build” (x-axis); the control plane solves “how to manage” (y-axis). Top-right is the ideal zone: almost no tool lives there.</text>
+
+  <path d="M120,480 L880,480" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M120,480 L120,96" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="880" y="502" font-size="13" font-weight="bold" fill="#334155" text-anchor="end">Abstraction (how to build) →</text>
+  <text x="104" y="104" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">Governance (how to manage) ↑</text>
+
+  <text x="140" y="470" font-size="11" fill="#94a3b8">low</text>
+  <text x="850" y="470" font-size="11" fill="#94a3b8">high</text>
+  <text x="132" y="130" font-size="11" fill="#94a3b8">strong</text>
+  <text x="132" y="460" font-size="11" fill="#94a3b8">weak</text>
+
+  <rect x="470" y="140" width="220" height="64" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="486" y="164" font-size="13" font-weight="bold" fill="#0f172a">LoopX (reference point)</text>
+  <text x="486" y="184" font-size="11.5" fill="#475569">high governance, low abstraction</text>
+  <text x="486" y="198" font-size="11" fill="#7c3aed">stacks across layers, not a peer</text>
+
+  <rect x="500" y="270" width="240" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="516" y="294" font-size="13.5" font-weight="bold" fill="#0f172a">langgraph  41,023</text>
+  <text x="516" y="314" font-size="11.5" fill="#475569">graph-as-code: explicit and observable</text>
+  <text x="516" y="328" font-size="11" fill="#2563eb">strongest governance of the four</text>
+
+  <rect x="660" y="352" width="240" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="676" y="376" font-size="13.5" font-weight="bold" fill="#0f172a">OpenHands  86,132</text>
+  <text x="676" y="396" font-size="11.5" fill="#475569">platform: sandbox + multi-agent in one</text>
+  <text x="676" y="410" font-size="11" fill="#0d9488">top abstraction · governance via add-ons</text>
+
+  <rect x="220" y="330" width="220" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="236" y="354" font-size="13.5" font-weight="bold" fill="#0f172a">crewAI  58,067</text>
+  <text x="236" y="374" font-size="11.5" fill="#475569">role metaphor: fast and legible</text>
+  <text x="236" y="388" font-size="11" fill="#64748b">a metaphor is not a control mechanism</text>
+
+  <rect x="330" y="406" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="346" y="430" font-size="13.5" font-weight="bold" fill="#78350f">autogen  60,795</text>
+  <text x="346" y="450" font-size="11.5" fill="#92400e">in maintenance mode, last update 2026-04</text>
+  <text x="346" y="464" font-size="11" fill="#b45309">stars vote history, not the present</text>
+
+  <text x="620" y="120" font-size="11" fill="#94a3b8">top-right = strong governance, high abstraction: the ideal zone</text>
+  <text x="140" y="220" font-size="11" fill="#94a3b8">top-left = strong governance, low abstraction: control-plane zone</text>
+  <text x="660" y="460" font-size="11" fill="#94a3b8">bottom-right = capable, weakly governed: platform zone</text>
+
+  <text x="60" y="530" font-size="12.5" fill="#0f172a">How to read: frameworks raise “how fast you assemble”, not “how long it survives”; the latter always lives one layer up.</text>
+  <text x="24" y="556" font-size="11" fill="#94a3b8">Source: Part 4 of this book · stars as of the 2026-09 snapshot</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 37-1 Five-part prompt structure</title>
+  <desc>A one-line prompt split into five segment variables — subject, scene, lighting, camera, style — each with different side effects; three fine-tuning knobs on the right, three checks at the bottom — template = variables + checks + version.</desc>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 37-1  Five-part prompt: split one sentence into a parameter table</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">Splitting buys isolation: change one segment, keep the other four still — only then does A/B hold. Granularity follows edit frequency.</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">Five segment variables (teaching examples)</text>
+<rect x="24" y="118" width="80" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="64" y="149" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Subject</text>
+<rect x="116" y="118" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="139" font-size="11" fill="#64748b">variable &amp; example</text>
+<text x="132" y="159" font-size="12" fill="#334155">{product_name}  ·  an account manager / a data card</text>
+<rect x="598" y="118" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="149" font-size="11" fill="#475569">biggest impact; fix first</text>
+<rect x="24" y="182" width="80" height="52" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="64" y="213" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Scene</text>
+<rect x="116" y="182" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="203" font-size="11" fill="#64748b">variable &amp; example</text>
+<text x="132" y="223" font-size="12" fill="#334155">solid gradient backdrop  ·  a bright branch lobby</text>
+<rect x="598" y="182" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="213" font-size="11" fill="#475569">affects complexity &amp; compute</text>
+<rect x="24" y="246" width="80" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="64" y="277" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Light</text>
+<rect x="116" y="246" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="267" font-size="11" fill="#64748b">variable &amp; example</text>
+<text x="132" y="287" font-size="12" fill="#334155">soft side light  ·  cool-toned top light</text>
+<rect x="598" y="246" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="277" font-size="11" fill="#475569">sets mood; easiest to break</text>
+<rect x="24" y="310" width="80" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="64" y="341" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Camera</text>
+<rect x="116" y="310" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="331" font-size="11" fill="#64748b">variable &amp; example</text>
+<text x="132" y="351" font-size="12" fill="#334155">eye-level medium shot  ·  macro close-up</text>
+<rect x="598" y="310" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="341" font-size="11" fill="#475569">sets composition</text>
+<rect x="24" y="374" width="80" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="64" y="405" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Style</text>
+<rect x="116" y="374" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="395" font-size="11" fill="#64748b">variable &amp; example</text>
+<text x="132" y="415" font-size="12" fill="#334155">flat illustration  ·  photoreal / 3D render</text>
+<rect x="598" y="374" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="405" font-size="11" fill="#475569">sets model &amp; LoRA choice</text>
+  <text x="812" y="98" font-size="12" font-weight="bold" fill="#334155">Three knobs</text>
+<rect x="812" y="118" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="142" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Weight</text>
+<text x="874" y="162" font-size="10" fill="#64748b" text-anchor="middle">(word:1.2)</text>
+<text x="824" y="180" font-size="9.5" fill="#94a3b8">too high drowns others</text>
+<text x="824" y="194" font-size="9.5" fill="#94a3b8">one word at a time</text>
+<rect x="812" y="216" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="240" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Negative</text>
+<text x="874" y="260" font-size="10" fill="#64748b" text-anchor="middle">exclude unwanted items</text>
+<text x="824" y="278" font-size="9.5" fill="#94a3b8">too many lock the comp</text>
+<text x="824" y="292" font-size="9.5" fill="#94a3b8">may fail on new archs</text>
+<rect x="812" y="314" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="338" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">BREAK / sections</text>
+<text x="874" y="358" font-size="10" fill="#64748b" text-anchor="middle">splits encoding blocks</text>
+<text x="824" y="376" font-size="9.5" fill="#94a3b8">each subject its own</text>
+<text x="824" y="390" font-size="9.5" fill="#94a3b8">support varies by model</text>
+  <text x="24" y="436" font-size="12.5" font-weight="bold" fill="#0f172a">Template = variables + checks + version: three checks catch three problem classes before submit</text>
+<rect x="24" y="452" width="296" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">Check 1: required variables</text>
+<text x="40" y="496" font-size="11" fill="#475569">missing segment won't run; saves a junk render</text>
+<rect x="332" y="452" width="296" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="348" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">Check 1: banned words</text>
+<text x="348" y="496" font-size="11" fill="#475569">real-person terms never pass; prevents accidents</text>
+<rect x="640" y="452" width="296" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="656" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">Check 1: compliance lexicon</text>
+<text x="656" y="496" font-size="11" fill="#475569">banned finance phrasing maintained once (Ch. 39)</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11</text>
+</svg>

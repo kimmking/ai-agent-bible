@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 21-1 NL2SQL 生成-校验-执行环</title>
+  <desc>问句经理解检索、生成 SQL、静态校验，沿环经沙箱试执行、取数画图、叙述结论输出；校验或执行失败带错误信息回炉重生成。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 21-1　NL2SQL 生成-校验-执行环：生成不等于放行</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">六步成环，三道闸（静态校验、沙箱试执行、质量门禁）全部通过才允许把结果交给人。</text>
+
+  <rect x="80" y="120" width="230" height="100" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="96" y="148" font-size="14" font-weight="bold" fill="#0f172a">① 理解 + schema 检索</text>
+  <text x="96" y="172" font-size="12" fill="#475569">问句 → 指标 / 维度 / 时间窗</text>
+  <text x="96" y="192" font-size="12" fill="#475569">向量库检索表与口径定义</text>
+
+  <rect x="365" y="120" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="381" y="148" font-size="14" font-weight="bold" fill="#0f172a">② 生成 SQL</text>
+  <text x="381" y="172" font-size="12" fill="#475569">只读查询，条件显式列出</text>
+  <text x="381" y="192" font-size="12" fill="#475569">时间窗 / 维度 / 过滤条件</text>
+
+  <rect x="650" y="120" width="230" height="100" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="666" y="148" font-size="14" font-weight="bold" fill="#0f172a">③ 静态校验</text>
+  <text x="666" y="172" font-size="12" fill="#92400e">表白名单 / 禁列检查</text>
+  <text x="666" y="192" font-size="12" fill="#92400e">语法与口径断言，纯规则</text>
+
+  <rect x="650" y="300" width="230" height="100" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="666" y="328" font-size="14" font-weight="bold" fill="#0f172a">④ 沙箱试执行</text>
+  <text x="666" y="352" font-size="12" fill="#92400e">EXPLAIN + LIMIT，只读凭据</text>
+  <text x="666" y="372" font-size="12" fill="#92400e">超时熔断，保护数仓</text>
+
+  <rect x="365" y="300" width="230" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="381" y="328" font-size="14" font-weight="bold" fill="#0f172a">⑤ 取数与图表</text>
+  <text x="381" y="352" font-size="12" fill="#475569">数据质量门禁 dq-check</text>
+  <text x="381" y="372" font-size="12" fill="#475569">自动出图，同序同色</text>
+
+  <rect x="80" y="300" width="230" height="100" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="96" y="328" font-size="14" font-weight="bold" fill="#0f172a">⑥ 叙述与结论</text>
+  <text x="96" y="352" font-size="12" fill="#475569">业务话表述，自动洞察</text>
+  <text x="96" y="372" font-size="12" fill="#475569">每条结论挂数据来源</text>
+
+  <path d="M310,170 L361,170" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M595,170 L646,170" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M765,220 L765,296" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M646,350 L599,350" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M361,350 L314,350" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M680,220 L680,258 L480,258 L480,226" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="580" y="278" font-size="11.5" fill="#dc2626" text-anchor="middle">校验 / 执行失败，带错误信息回炉重生成（≤ 3 次），仍失败转人工确认口径</text>
+
+  <path d="M195,400 L195,436" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="440" width="840" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="464" font-size="13" font-weight="bold" fill="#0f172a">输出：图 + 结论 + 数据来源（source）</text>
+  <text x="80" y="484" font-size="11.5" fill="#64748b">业务可点开来源标记，回钻到原始表与口径定义——黑盒数字没人敢签字。</text>
+
+  <text x="24" y="524" font-size="12" fill="#0f172a">环的入口是问句，出口必带来源；失败回路是环的一部分，不是异常分支。</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">来源：本书第 3 篇 · 快照 2026-11</text>
+</svg>

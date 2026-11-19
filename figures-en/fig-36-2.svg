@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 36-2 ComfyUI five-layer production architecture</title>
+  <desc>A production workflow split into model, conditioning, sampling, post-processing, and output layers, joined by standard data types; the right column shows each layer's blast radius when swapped, with version conventions and the API exit at the bottom.</desc>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 36-2  Five layers: swapping any layer must not touch the other four</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">How to read: the rightmost blast-radius column — only the model layer is global; if one parameter forces edits in three layers, the cut is wrong.</text>
+  <text x="24" y="94" font-size="12" font-weight="bold" fill="#334155">Layer</text><text x="182" y="94" font-size="12" font-weight="bold" fill="#334155">Nodes / content</text><text x="612" y="94" font-size="12" font-weight="bold" fill="#334155">Input / output</text><text x="826" y="94" font-size="12" font-weight="bold" fill="#334155">Blast radius</text>
+<rect x="24" y="118" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="154.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">① Model layer</text>
+<rect x="166" y="118" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="145" font-size="12" fill="#475569">checkpoint / diffusion + CLIP / VAE</text>
+<text x="182" y="165" font-size="12" fill="#475569">three kinds loaded separately, each hash pinned</text>
+<rect x="598" y="118" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="145" font-size="10.5" fill="#475569">in: model files + hashes</text>
+<text x="612" y="165" font-size="10.5" fill="#475569">out: MODEL / CLIP / VAE</text>
+<rect x="810" y="118" width="126" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="873" y="148.0" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">re-verify<tspan x="873" dy="14">all downstream</tspan></text>
+<rect x="24" y="192" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="228.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">② Conditioning</text>
+<rect x="166" y="192" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="219" font-size="12" fill="#475569">prompt encoding, negative,</text>
+<text x="182" y="239" font-size="12" fill="#475569">ControlNet, IPAdapter, mask</text>
+<rect x="598" y="192" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="219" font-size="10.5" fill="#475569">in: text / ref image / mask</text>
+<text x="612" y="239" font-size="10.5" fill="#475569">out: CONDITIONING</text>
+<rect x="810" y="192" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="228.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">Local</text>
+<rect x="24" y="266" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="302.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">③ Sampling</text>
+<rect x="166" y="266" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="293" font-size="12" fill="#475569">sampler × scheduler,</text>
+<text x="182" y="313" font-size="12" fill="#475569">steps, cfg, seed, denoise</text>
+<rect x="598" y="266" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="293" font-size="10.5" fill="#475569">in: LATENT + conditioning</text>
+<text x="612" y="313" font-size="10.5" fill="#475569">out: LATENT</text>
+<rect x="810" y="266" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="302.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">Local</text>
+<rect x="24" y="340" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="376.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">④ Post-proc</text>
+<rect x="166" y="340" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="367" font-size="12" fill="#475569">upscale, inpainting,</text>
+<text x="182" y="387" font-size="12" fill="#475569">color fix, watermark</text>
+<rect x="598" y="340" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="367" font-size="10.5" fill="#475569">in: IMAGE</text>
+<text x="612" y="387" font-size="10.5" fill="#475569">out: IMAGE</text>
+<rect x="810" y="340" width="126" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="873" y="376.0" font-size="12" font-weight="bold" fill="#0d9488" text-anchor="middle">Local</text>
+<rect x="24" y="414" width="130" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="89" y="450.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">⑤ Output</text>
+<rect x="166" y="414" width="420" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="182" y="441" font-size="12" fill="#475569">save / naming convention / PNG metadata</text>
+<text x="182" y="461" font-size="12" fill="#475569">/ flow back to asset library</text>
+<rect x="598" y="414" width="200" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="441" font-size="10.5" fill="#475569">in: IMAGE + metadata</text>
+<text x="612" y="461" font-size="10.5" fill="#475569">out: files / assets</text>
+<rect x="810" y="414" width="126" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="873" y="450.0" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">needs a spec</text>
+  <rect x="24" y="492" width="450" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="44" y="514" font-size="12.5" font-weight="bold" fill="#0f172a">Version convention (written into PNG metadata)</text>
+  <text x="44" y="534" font-size="11.5" fill="#475569">the trio: workflow version + model hashes + seed;</text>
+  <text x="44" y="552" font-size="11.5" fill="#475569">plus operator / approver fields for compliance audit (Ch. 39).</text>
+  <rect x="486" y="492" width="450" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="506" y="514" font-size="12.5" font-weight="bold" fill="#0f172a">One API exit</text>
+  <text x="506" y="534" font-size="11.5" fill="#475569">Export(API) JSON template → POST /prompt → GET /history → GET /view;</text>
+  <text x="506" y="552" font-size="11.5" fill="#475569">retry factor, timeout, and queue priority live in the client.</text>
+  <text x="24" y="586" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11</text>
+</svg>

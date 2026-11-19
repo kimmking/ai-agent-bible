@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 20-1 Graph + rules + RAG combined architecture</title>
+  <desc>The online interception chain filters through three layers — gatekeeper, detective, judge — and decision fusion outputs three action tiers; offline index building is decoupled from online, and new cases flow back to all three stores.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 20-1  Graph + rules + RAG architecture: three defense lines and decision fusion</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">Rules set the floor, the graph finds links, RAG and reasoning give verdicts; output is an evidence chain, not a score; online and offline decoupled.</text>
+
+  <rect x="40" y="84" width="880" height="360" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="56" y="108" font-size="13" font-weight="bold" fill="#475569">Online interception chain (millisecond budget)</text>
+
+  <rect x="60" y="150" width="140" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="178" font-size="14" font-weight="bold" fill="#0f172a">Live transactions</text>
+  <text x="76" y="204" font-size="11.5" fill="#475569">monitor.next_</text>
+  <text x="76" y="222" font-size="11.5" fill="#475569">transaction()</text>
+  <text x="76" y="246" font-size="11.5" fill="#64748b">One by one</text>
+
+  <rect x="250" y="144" width="330" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="266" y="172" font-size="15" font-weight="bold" fill="#0f172a">Rule engine · gatekeeper</text>
+  <text x="266" y="194" font-size="12" fill="#92400e">Blacklists / whitelists; hard rules block instantly</text>
+  <text x="266" y="212" font-size="11.5" fill="#b45309">Hit → result immediately, no reasoning layer</text>
+
+  <rect x="250" y="252" width="330" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="266" y="280" font-size="15" font-weight="bold" fill="#0f172a">Knowledge graph · detective</text>
+  <text x="266" y="302" font-size="12" fill="#475569">Device-account-relation, gang mining</text>
+  <text x="266" y="320" font-size="11.5" fill="#475569">≥ 3 accounts on one device → link investigation</text>
+
+  <rect x="250" y="360" width="330" height="80" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="266" y="388" font-size="15" font-weight="bold" fill="#0f172a">RAG + reasoning · judge</text>
+  <text x="266" y="410" font-size="12" fill="#475569">Retrieve past cases, verdict + confidence</text>
+  <text x="266" y="428" font-size="11.5" fill="#475569">Every verdict cites evidence and case IDs</text>
+
+  <path d="M200,220 L222,220" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M222,184 L222,400" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M222,184 L246,184" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M222,292 L246,292" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M222,400 L246,400" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M580,184 L602,184" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M580,292 L602,292" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M580,400 L602,400" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M602,184 L602,400" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M602,200 L626,200" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M602,250 L626,250" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M602,300 L626,300" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="630" y="170" width="270" height="160" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="646" y="198" font-size="15" font-weight="bold" fill="#0f172a">Decision fusion + triage</text>
+  <text x="646" y="222" font-size="12" fill="#5b21b6">Low risk: pass, log it</text>
+  <text x="646" y="244" font-size="12" fill="#5b21b6">Medium risk: block, attach evidence chain</text>
+  <text x="646" y="266" font-size="12" fill="#5b21b6">High risk: escalate for human review</text>
+  <text x="646" y="288" font-size="11.5" fill="#7c3aed">Triage: P0–P3 set response tiers</text>
+
+  <rect x="630" y="360" width="270" height="70" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="646" y="386" font-size="14" font-weight="bold" fill="#0f172a">Appeal &amp; rollback</text>
+  <text x="646" y="410" font-size="12" fill="#92400e">Misjudgment rollback, funds returned</text>
+  <path d="M765,330 L765,356" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="40" y="472" width="880" height="88" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="500" font-size="14" font-weight="bold" fill="#0f172a">Offline index building (decoupled from online interception)</text>
+  <text x="56" y="526" font-size="12" fill="#475569">Each confirmed case: vector store + precedent · graph + edge · rule store updated (regression gate) — today's trick is tomorrow's block rule</text>
+
+  <path d="M300,472 L300,448" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <path d="M520,472 L520,448" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+
+  <text x="24" y="586" font-size="11" fill="#94a3b8">Source: Part 3 of this book · snapshot 2026-11</text>
+</svg>

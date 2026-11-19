@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 23-2 Five-step tick sequence (with lease and quota settlement)</title>
+  <desc>The five commands of one tick: quota should-run → todo claim (with lease) → todo update → refresh-state → quota spend-slot; the right side notes the incident each step prevents.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="760" fill="#ffffff"/>
+  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">Figure 23-2  Five-step tick sequence: judge → claim → report → refresh → settle</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">Dashed lines are deterministic returns; the only model involvement mid-loop is “execute a bounded slice” — everything else is deterministic code.</text>
+
+  <!-- Lifeline headers -->
+  <rect x="55" y="88" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="120" y="110" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Runner</text>
+  <text x="120" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">Agent / custom script</text>
+  <rect x="295" y="88" width="130" height="52" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="360" y="110" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">LoopX control plane</text>
+  <text x="360" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">loopx commands</text>
+  <rect x="535" y="88" width="130" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="600" y="110" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Kernel</text>
+  <text x="600" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">.loopx/ state</text>
+
+  <!-- Lifelines -->
+  <path d="M120,140 L120,662" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M360,140 L360,662" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M600,140 L600,662" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Separators -->
+  <path d="M40,178 L936,178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M40,284 L936,284" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M40,396 L936,396" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M40,488 L936,488" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M40,560 L936,560" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6 4"/>
+
+  <!-- Phase 1 -->
+  <text x="240" y="200" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">① quota should-run  Should it run?</text>
+  <path d="M120,208 L356,208" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="228" font-size="11" fill="#334155" text-anchor="middle">read goal + remaining quota</text>
+  <path d="M360,234 L596,234" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="254" font-size="11" fill="#64748b" text-anchor="middle">allow / deny (deterministic verdict)</text>
+  <path d="M600,260 L364,260" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="240" y="280" font-size="11" fill="#64748b" text-anchor="middle">may run, 3 slots left / quiet exit</text>
+  <path d="M360,266 L124,266" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <rect x="692" y="182" width="244" height="94" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="706" y="206" font-size="10.5" fill="#334155">Ask whether to run first.</text>
+  <text x="706" y="224" font-size="10.5" fill="#334155">If not, exit quietly:</text>
+  <text x="706" y="242" font-size="10.5" fill="#334155">no spend, no noise;</text>
+  <text x="706" y="260" font-size="10.5" fill="#334155">idle cost decides how often it runs.</text>
+
+  <!-- Phase 2 -->
+  <text x="240" y="306" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">② todo claim  Who owns this slice?</text>
+  <path d="M120,314 L356,314" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="334" font-size="11" fill="#334155" text-anchor="middle">take todo + write lease (owner, ttl)</text>
+  <path d="M360,340 L596,340" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="360" font-size="11" fill="#64748b" text-anchor="middle">todo #7, lease 15 min</text>
+  <path d="M600,366 L364,366" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="240" y="376" font-size="11" fill="#64748b" text-anchor="middle">this slice is yours (with lease)</text>
+  <rect x="692" y="288" width="244" height="84" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="706" y="312" font-size="10.5" fill="#334155">Claim with a lease: concurrent runners</text>
+  <text x="706" y="330" font-size="10.5" fill="#334155">cannot grab the same card;</text>
+  <text x="706" y="348" font-size="10.5" fill="#334155">on crash, the lease auto-releases at expiry.</text>
+
+  <!-- Phase 3 -->
+  <text x="240" y="418" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">③ todo update  What changed?</text>
+  <text x="240" y="436" font-size="10.5" fill="#64748b" text-anchor="middle">evidence + handoff + next-todo</text>
+  <path d="M120,444 L356,444" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="464" font-size="11" fill="#334155" text-anchor="middle">append evidence, release lease</text>
+  <path d="M360,470 L596,470" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="692" y="400" width="244" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="706" y="424" font-size="10.5" fill="#334155">All three write-backs are required;</text>
+  <text x="706" y="442" font-size="10.5" fill="#334155">missing any one, state does not advance;</text>
+  <text x="706" y="460" font-size="10.5" fill="#334155">evidence is SHA-256 verifiable.</text>
+
+  <!-- Phase 4 -->
+  <text x="240" y="510" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">④ refresh-state  What the next round sees</text>
+  <path d="M120,518 L356,518" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="538" font-size="11" fill="#334155" text-anchor="middle">recompute the next-round view</text>
+  <path d="M360,544 L596,544" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="692" y="492" width="244" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="706" y="516" font-size="10.5" fill="#334155">Refresh the view: next round sees only</text>
+  <text x="706" y="534" font-size="10.5" fill="#334155">goal + existing evidence + next step.</text>
+
+  <!-- Phase 5 -->
+  <text x="240" y="582" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">⑤ quota spend-slot  Count the output</text>
+  <path d="M120,590 L356,590" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="610" font-size="11" fill="#334155" text-anchor="middle">settle verified slices, write back quota</text>
+  <path d="M360,616 L596,616" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="480" y="636" font-size="11" fill="#64748b" text-anchor="middle">quota balance updated (quota is the gate)</text>
+  <path d="M600,642 L364,642" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <rect x="692" y="564" width="244" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="706" y="588" font-size="10.5" fill="#334155">Only verified slices get settled:</text>
+  <text x="706" y="606" font-size="10.5" fill="#334155">idle runs burn no quota, produce nothing,</text>
+  <text x="706" y="624" font-size="10.5" fill="#334155">“balance, no output” points at the problem.</text>
+
+  <!-- Bottom notes -->
+  <text x="40" y="694" font-size="12" font-weight="bold" fill="#0f172a">The five commands are a scriptable contract: any custom runner (shell scripts included) only calls these five to come under governance.</text>
+  <text x="40" y="718" font-size="11.5" fill="#64748b">tick must be re-entrant: should-run / claim are naturally safe, update / spend-slot must be idempotent, refresh-state can rerun anytime.</text>
+  <text x="24" y="748" font-size="11" fill="#94a3b8">Source: Part 4 of this book · snapshot 2026-11</text>
+</svg>

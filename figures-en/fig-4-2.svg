@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 4-2 Data flow of the write-time, read-time, compaction paradigms</title>
+  <desc>Fixed anchors go through write-time, external knowledge through read-time, run history through compaction; the three streams merge in one assembly, then enter the context window.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 4-2  Three paradigms: three streams merge into one assembly</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">Write-time anchors what doesn't change, read-time fetches what does, compaction slims down what grows; the order is fixed.</text>
+
+  <rect x="30" y="96" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">Fixed anchors</text>
+  <text x="46" y="140" font-size="11" fill="#475569">system + tools, human-written</text>
+
+  <rect x="30" y="186" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">External knowledge</text>
+  <text x="46" y="230" font-size="11" fill="#475569">knowledge / rules, fetched on demand</text>
+
+  <rect x="30" y="276" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">Runtime state</text>
+  <text x="46" y="320" font-size="11" fill="#475569">history + scratch, grows each turn</text>
+
+  <path d="M250,127 L296,127" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,217 L296,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,307 L296,307" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="300" y="96" width="270" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="316" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">Context Writing</text>
+  <text x="316" y="140" font-size="11" fill="#475569">structured writes; update only what changed</text>
+
+  <rect x="300" y="186" width="270" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="316" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">Context Retrieval</text>
+  <text x="316" y="230" font-size="11" fill="#475569">filter, rerank, take top-5, cite sources</text>
+
+  <rect x="300" y="276" width="270" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="316" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">Compaction</text>
+  <text x="316" y="320" font-size="11" fill="#475569">summaries + sliding window + priority queue</text>
+
+  <path d="M570,127 L596,127 L596,206 L612,206" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M570,217 L612,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M570,307 L596,307 L596,238 L612,238" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+  <rect x="616" y="186" width="314" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="632" y="208" font-size="13" font-weight="bold" fill="#0f172a">assemble + trim → send</text>
+  <text x="632" y="228" font-size="11" fill="#475569">boundary markers; over budget → error (never silent)</text>
+  <text x="632" y="244" font-size="11" fill="#2563eb">keep = {system, last_observation}</text>
+
+  <path d="M773,252 L773,282" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="616" y="286" width="314" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="632" y="308" font-size="12" font-weight="bold" fill="#334155">Context window (38k budget)</text>
+  <text x="632" y="326" font-size="11" fill="#475569">reassembled every turn, not one long maintained text</text>
+
+  <rect x="30" y="368" width="900" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="46" y="390" font-size="12" font-weight="bold" fill="#92400e">Fixed order: anchor first, then fetch new, then slim down, then trim.</text>
+  <text x="46" y="408" font-size="11" fill="#b45309">Reversed, two problems: compact before retrieve and compaction doesn't know what to keep; trim before compact and you delete the clues synthesis needs.</text>
+
+  <text x="24" y="456" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 1-1 The five-layer knowledge system</title>
+  <desc>Four layers — base, pillars, engine, orchestration — depend on each other bottom-up; evaluation, as the guardrail, runs vertically across all layers.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+<text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 1-1  Five-Layer Knowledge System: base → pillars → engine → orchestration; evals run vertically</text>
+<text x="60" y="64" font-size="12" fill="#64748b">Arrows point down: an upper layer stands only when the one below it stands. The right-side guardrail occupies no layer — it spans all four.</text>
+<rect x="160.0" y="410" width="640" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180.0" y="437" font-size="15" font-weight="bold" fill="#0f172a">① Base  Spec + Docs</text>
+<text x="180.0" y="458" font-size="11.5" fill="#475569">Spec-Driven Development · AGENTS.md / CLAUDE.md</text>
+<text x="784.0" y="437" font-size="11.5" fill="#2563eb" text-anchor="end">Ch. 2</text>
+<rect x="220.0" y="330" width="520" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="240.0" y="357" font-size="15" font-weight="bold" fill="#0f172a">② Pillars  Context / Tools / Memory / Multi-agent</text>
+<text x="240.0" y="378" font-size="11.5" fill="#475569">What it sees · What it does · What it remembers · Who it works with</text>
+<text x="724.0" y="357" font-size="11.5" fill="#0d9488" text-anchor="end">Ch. 4–7</text>
+<rect x="280.0" y="250" width="400" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="300.0" y="277" font-size="15" font-weight="bold" fill="#0f172a">③ Engine  Loop + Prompts</text>
+<text x="300.0" y="298" font-size="11.5" fill="#475569">Perceive → Reason → Act → Observe + prompt contract</text>
+<text x="664.0" y="277" font-size="11.5" fill="#0d9488" text-anchor="end">Ch. 3</text>
+<rect x="340.0" y="170" width="280" height="66" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="360.0" y="197" font-size="13" font-weight="bold" fill="#0f172a">④ Orchestration  Graph Engineering</text>
+<text x="360.0" y="218" font-size="11.5" fill="#475569">Nodes + edges + state: view, edit, replay</text>
+<text x="604.0" y="197" font-size="11.5" fill="#7c3aed" text-anchor="end">Ch. 8</text>
+<path d="M480,476 L480,488" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M480,396 L480,408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M480,316 L480,328" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="806" y="170" width="94" height="306" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="853" y="200" font-size="14" font-weight="bold" fill="#78350f" text-anchor="middle">⑤ Guardrail</text>
+<text x="853" y="222" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">Evals</text>
+<text x="853" y="248" font-size="11" fill="#92400e" text-anchor="middle">Evals occupy</text>
+<text x="853" y="266" font-size="11" fill="#92400e" text-anchor="middle">no layer —</text>
+<text x="853" y="284" font-size="11" fill="#92400e" text-anchor="middle">span all four</text>
+<text x="853" y="316" font-size="11" fill="#92400e" text-anchor="middle">defined upfront</text>
+<text x="853" y="334" font-size="11" fill="#92400e" text-anchor="middle">live regression</text>
+<text x="853" y="352" font-size="11" fill="#92400e" text-anchor="middle">verdicts return</text>
+<text x="853" y="440" font-size="11" fill="#b45309" text-anchor="middle">Ch. 10</text>
+<path d="M806,203 L790,203" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
+<path d="M806,283 L790,283" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
+<path d="M806,363 L790,363" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
+<path d="M806,443 L790,443" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
+<rect x="60" y="170" width="76" height="306" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="98" y="205" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">Knowledge</text>
+<text x="98" y="226" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">RAG</text>
+<text x="98" y="252" font-size="11" fill="#64748b" text-anchor="middle">Horizontal —</text>
+<text x="98" y="274" font-size="11" fill="#64748b" text-anchor="middle">both pillar</text>
+<text x="98" y="292" font-size="11" fill="#64748b" text-anchor="middle">and infra</text>
+<text x="98" y="440" font-size="11" fill="#64748b" text-anchor="middle">Ch. 9</text>
+<path d="M136,203 L152,203" stroke="#94a3b8" stroke-width="1.3"/>
+<path d="M136,283 L152,283" stroke="#94a3b8" stroke-width="1.3"/>
+<path d="M136,363 L152,363" stroke="#94a3b8" stroke-width="1.3"/>
+<path d="M136,443 L152,443" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="60" y="506" font-size="12" fill="#0f172a">Debug in layer order: vague spec → wrong context → loop logic → graph orchestration → suspect the model last.</text>
+<text x="24" y="530" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

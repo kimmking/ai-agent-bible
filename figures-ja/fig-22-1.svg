@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 22-1 方法论四段：纪律 → 计划 → 执行 → 门控</title>
+  <desc>Superpowers 提供纪律与计划两段，Loop 提供调度与门控；四段串成一条可交付的 harness 链，由状态、配额、留痕三根横切线贯穿。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="570" fill="#ffffff"/>
+  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">图 22-1　方法论四段：纪律 → 计划 → 执行 → 门控</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">前两段由 Superpowers 提供，第三段带它的纪律约束，第四段是 Loop 的护栏；四段合起来才是一条完整的 harness 链。</text>
+
+  <!-- ① 纪律 -->
+  <rect x="40" y="112" width="196" height="284" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="56" y="151" font-size="18" font-weight="bold" fill="#7c3aed">①</text>
+  <text x="82" y="149" font-size="15" font-weight="bold" fill="#0f172a">纪律</text>
+  <text x="56" y="170" font-size="11" fill="#64748b">Superpowers Ⅰ</text>
+  <path d="M56,182 L220,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="59" cy="202" r="2" fill="#7c3aed"/>
+  <text x="68" y="206" font-size="11.5" fill="#334155">规矩在动作前被拦截</text>
+  <circle cx="59" cy="224" r="2" fill="#7c3aed"/>
+  <text x="68" y="228" font-size="11.5" fill="#334155">hook 注入 + 1% 铁律</text>
+  <circle cx="59" cy="246" r="2" fill="#7c3aed"/>
+  <text x="68" y="250" font-size="11.5" fill="#334155">反合理化表堵借口</text>
+  <circle cx="59" cy="268" r="2" fill="#7c3aed"/>
+  <text x="68" y="272" font-size="11.5" fill="#334155">过程技能先于实现技能</text>
+  <rect x="52" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="64" y="312" font-size="10.5" fill="#94a3b8">产物</text>
+  <text x="64" y="332" font-size="11.5" fill="#0f172a">生效的 hook</text>
+  <text x="64" y="352" font-size="11.5" fill="#0f172a">一份 SKILL.md</text>
+
+  <!-- ② 计划 -->
+  <rect x="272" y="112" width="196" height="284" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="288" y="151" font-size="18" font-weight="bold" fill="#2563eb">②</text>
+  <text x="314" y="149" font-size="15" font-weight="bold" fill="#0f172a">计划</text>
+  <text x="288" y="170" font-size="11" fill="#64748b">Superpowers Ⅱ 前半</text>
+  <path d="M288,182 L452,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="291" cy="202" r="2" fill="#2563eb"/>
+  <text x="300" y="206" font-size="11.5" fill="#334155">先澄清，再计划</text>
+  <circle cx="291" cy="224" r="2" fill="#2563eb"/>
+  <text x="300" y="228" font-size="11.5" fill="#334155">brainstorming 定需求</text>
+  <circle cx="291" cy="246" r="2" fill="#2563eb"/>
+  <text x="300" y="250" font-size="11.5" fill="#334155">writing-plans 拆微任务</text>
+  <circle cx="291" cy="268" r="2" fill="#2563eb"/>
+  <text x="300" y="272" font-size="11.5" fill="#334155">HARD-GATE 未批不写码</text>
+  <rect x="284" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="296" y="312" font-size="10.5" fill="#94a3b8">产物</text>
+  <text x="296" y="332" font-size="11.5" fill="#0f172a">spec 一份</text>
+  <text x="296" y="352" font-size="11.5" fill="#0f172a">plan 与微任务清单</text>
+
+  <!-- ③ 执行 -->
+  <rect x="504" y="112" width="196" height="284" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="520" y="151" font-size="18" font-weight="bold" fill="#0d9488">③</text>
+  <text x="546" y="149" font-size="15" font-weight="bold" fill="#0f172a">执行</text>
+  <text x="520" y="170" font-size="11" fill="#64748b">Superpowers Ⅱ 后半</text>
+  <path d="M520,182 L684,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="523" cy="202" r="2" fill="#0d9488"/>
+  <text x="532" y="206" font-size="11.5" fill="#334155">每任务一个全新子代理</text>
+  <circle cx="523" cy="224" r="2" fill="#0d9488"/>
+  <text x="532" y="228" font-size="11.5" fill="#334155">控制器只裁决不写码</text>
+  <circle cx="523" cy="246" r="2" fill="#0d9488"/>
+  <text x="532" y="250" font-size="11.5" fill="#334155">maker / checker 分离</text>
+  <circle cx="523" cy="268" r="2" fill="#0d9488"/>
+  <text x="532" y="272" font-size="11.5" fill="#334155">worktree 隔离即丢弃</text>
+  <rect x="516" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="528" y="312" font-size="10.5" fill="#94a3b8">产物</text>
+  <text x="528" y="332" font-size="11.5" fill="#0f172a">任务报告 × N</text>
+  <text x="528" y="352" font-size="11.5" fill="#0f172a">progress.md 账本</text>
+
+  <!-- ④ 门控 -->
+  <rect x="736" y="112" width="196" height="284" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="752" y="151" font-size="18" font-weight="bold" fill="#d97706">④</text>
+  <text x="778" y="149" font-size="15" font-weight="bold" fill="#0f172a">门控</text>
+  <text x="752" y="170" font-size="11" fill="#64748b">Loop Ⅰ + Ⅱ</text>
+  <path d="M752,182 L916,182" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="755" cy="202" r="2" fill="#d97706"/>
+  <text x="764" y="206" font-size="11.5" fill="#334155">verifier 三道检查当闸</text>
+  <circle cx="755" cy="224" r="2" fill="#d97706"/>
+  <text x="764" y="228" font-size="11.5" fill="#334155">gate.yaml 命中即拒绝</text>
+  <circle cx="755" cy="246" r="2" fill="#d97706"/>
+  <text x="764" y="250" font-size="11.5" fill="#334155">断路器按金额停</text>
+  <circle cx="755" cy="268" r="2" fill="#d97706"/>
+  <text x="764" y="272" font-size="11.5" fill="#334155">人判定：敢不敢合</text>
+  <rect x="748" y="292" width="172" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="760" y="312" font-size="10.5" fill="#94a3b8">产物</text>
+  <text x="760" y="332" font-size="11.5" fill="#0f172a">STATE.md + 运行日志</text>
+  <text x="760" y="352" font-size="11.5" fill="#0f172a">gate.yaml + 预算</text>
+
+  <!-- 段间箭头 -->
+  <path d="M238,254 L264,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M470,254 L496,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M702,254 L728,254" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- 闭环说明 -->
+  <rect x="40" y="414" width="892" height="54" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="436" font-size="12" font-weight="bold" fill="#0f172a">四段不是一次性流水：门控不通过就回到 ② 重新切任务，调度器每天从头再跑一遍。</text>
+  <text x="60" y="456" font-size="11.5" fill="#64748b">纪律让规矩不可跳过，流水线让大活拆得开，循环让活自动开始，门控让活合得进去。</text>
+
+  <!-- 横切三根线 -->
+  <text x="40" y="492" font-size="11.5" fill="#64748b">横切三根线：不属于任何一段，但要贯穿四段——</text>
+  <rect x="40" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="180" y="525" font-size="11.5" fill="#334155" text-anchor="middle">状态 · .loopx / STATE.md</text>
+  <rect x="340" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="525" font-size="11.5" fill="#334155" text-anchor="middle">配额 · 单次 + 单日金额上限</text>
+  <rect x="640" y="500" width="280" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="780" y="525" font-size="11.5" fill="#334155" text-anchor="middle">留痕 · evidence 日志可回放</text>
+
+  <text x="24" y="556" font-size="11" fill="#94a3b8">来源：本书第 4 篇 · 快照 2026-11</text>
+</svg>

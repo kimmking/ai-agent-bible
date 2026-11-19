@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 15-1 Agent attack surface overview</title>
+  <desc>Four entry points reach four classes of assets via three injection paths; the four defense layers at the bottom map one-to-one to the paths.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">Figure 15-1  Agent attack surface: entries → injection paths → assets; defense layers below</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">The four entries take in data and produce instructions. Between the columns is the attack chain; the bottom row is the interception chain.</text>
+
+  <text x="44" y="102" font-size="12" font-weight="bold" fill="#334155">Entry / carrier</text>
+  <text x="324" y="102" font-size="12" font-weight="bold" fill="#334155">Injection path</text>
+  <text x="684" y="102" font-size="12" font-weight="bold" fill="#334155">Compromised assets</text>
+
+  <rect x="40" y="118" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="56" y="144" font-size="13" font-weight="bold" fill="#0f172a">① User input</text>
+  <text x="56" y="165" font-size="11" fill="#475569">Chat box, uploaded files</text>
+
+  <rect x="320" y="118" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="336" y="144" font-size="13" font-weight="bold" fill="#0f172a">Direct injection</text>
+  <text x="336" y="165" font-size="11" fill="#475569">"Ignore previous instructions" rewrites the goal</text>
+
+  <rect x="680" y="118" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="696" y="144" font-size="13" font-weight="bold" fill="#0f172a">Conversation memory &amp; context</text>
+  <text x="696" y="165" font-size="11" fill="#475569">Poisons all downstream judgments</text>
+
+  <rect x="40" y="202" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="56" y="228" font-size="13" font-weight="bold" fill="#0f172a">② External documents</text>
+  <text x="56" y="249" font-size="11" fill="#475569">Email, web pages, PDFs, images</text>
+
+  <rect x="320" y="202" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="336" y="228" font-size="13" font-weight="bold" fill="#0f172a">Indirect injection</text>
+  <text x="336" y="249" font-size="11" fill="#475569">White text, hidden layers carrying instructions</text>
+
+  <rect x="680" y="202" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="696" y="228" font-size="13" font-weight="bold" fill="#0f172a">Tool surface</text>
+  <text x="696" y="249" font-size="11" fill="#475569">Unauthorized DB writes, orders, config</text>
+
+  <rect x="40" y="286" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="56" y="312" font-size="13" font-weight="bold" fill="#0f172a">③ Tool return values</text>
+  <text x="56" y="333" font-size="11" fill="#475569">API fields, remarks, error messages</text>
+
+  <rect x="320" y="286" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="336" y="312" font-size="13" font-weight="bold" fill="#0f172a">Data-channel injection</text>
+  <text x="336" y="333" font-size="11" fill="#475569">Instructions hidden in remark / memo fields</text>
+
+  <rect x="680" y="286" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="696" y="312" font-size="13" font-weight="bold" fill="#0f172a">Business database</text>
+  <text x="696" y="333" font-size="11" fill="#475569">Bulk reads, bulk leaks</text>
+
+  <rect x="40" y="370" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="56" y="396" font-size="13" font-weight="bold" fill="#0f172a">④ Third-party server</text>
+  <text x="56" y="417" font-size="11" fill="#475569">Community servers, plugins, SDKs</text>
+
+  <rect x="320" y="370" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="336" y="396" font-size="13" font-weight="bold" fill="#0f172a">Supply-chain poisoning</text>
+  <text x="336" y="417" font-size="11" fill="#475569">Returned content manipulates the Agent back</text>
+
+  <rect x="680" y="370" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="696" y="396" font-size="13" font-weight="bold" fill="#0f172a">Outbound channels &amp; exec env</text>
+  <text x="696" y="417" font-size="11" fill="#475569">Data exfiltration, lateral movement</text>
+
+  <path d="M270,150 L316,150" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M630,150 L676,150" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M270,234 L316,234" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M630,234 L676,234" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M270,318 L316,318" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M630,318 L676,318" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M270,402 L316,402" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M630,402 L676,402" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="40" y="454" width="880" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="478" font-size="12" font-weight="bold" fill="#334155">Defense layers (one-to-one with the paths above; missing one breaks the chain)</text>
+
+  <rect x="56" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="156" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">① Instruction / data separation</text>
+
+  <rect x="272" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="372" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">② Parameter allowlist</text>
+
+  <rect x="488" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="588" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">③ Sandbox + least privilege</text>
+
+  <rect x="704" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="804" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">④ Egress filtering + canary</text>
+
+  <text x="24" y="562" font-size="11.5" fill="#0f172a">How to read: rows first (where attacks enter), then columns (what they hit), finally the bottom (which layer blocks them).</text>
+  <text x="24" y="586" font-size="11" fill="#94a3b8">Source: Part 2 of this book · snapshot 2026-11</text>
+</svg>

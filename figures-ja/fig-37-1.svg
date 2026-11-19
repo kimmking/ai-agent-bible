@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 37-1 五段式提示词结构</title>
+  <desc>一句话提示词拆成主体、场景、光线、镜头、风格五段变量，各段连带影响不同；右侧三个微调旋钮，底部三道校验——模板 = 变量 + 校验 + 版本。</desc>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 37-1　五段式提示词：把一句话拆成参数表</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">拆段的价值在隔离：改一段、另外四段不动，单变量对照才成立。段的粒度跟随修改频率。</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">五段变量（示例为教学口径）</text>
+<rect x="24" y="118" width="80" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="64" y="149" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">主体</text>
+<rect x="116" y="118" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="139" font-size="11" fill="#64748b">变量与示例</text>
+<text x="132" y="159" font-size="12" fill="#334155">{product_name}　·　一位客户经理 / 一张数据卡片</text>
+<rect x="598" y="118" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="149" font-size="11" fill="#475569">影响最大，先定死</text>
+<rect x="24" y="182" width="80" height="52" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="64" y="213" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">场景</text>
+<rect x="116" y="182" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="203" font-size="11" fill="#64748b">变量与示例</text>
+<text x="132" y="223" font-size="12" fill="#334155">纯色渐变背景　·　明亮的营业厅</text>
+<rect x="598" y="182" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="213" font-size="11" fill="#475569">影响背景复杂度与算力</text>
+<rect x="24" y="246" width="80" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="64" y="277" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">光线</text>
+<rect x="116" y="246" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="267" font-size="11" fill="#64748b">变量与示例</text>
+<text x="132" y="287" font-size="12" fill="#334155">柔和侧光　·　冷色调顶光</text>
+<rect x="598" y="246" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="277" font-size="11" fill="#475569">影响氛围，最容易误伤</text>
+<rect x="24" y="310" width="80" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="64" y="341" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">镜头</text>
+<rect x="116" y="310" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="331" font-size="11" fill="#64748b">变量与示例</text>
+<text x="132" y="351" font-size="12" fill="#334155">平视中景　·　微距特写</text>
+<rect x="598" y="310" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="341" font-size="11" fill="#475569">影响构图</text>
+<rect x="24" y="374" width="80" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="64" y="405" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">风格</text>
+<rect x="116" y="374" width="470" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="132" y="395" font-size="11" fill="#64748b">变量与示例</text>
+<text x="132" y="415" font-size="12" fill="#334155">扁平插画　·　摄影写实 / 3D 渲染</text>
+<rect x="598" y="374" width="200" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="612" y="405" font-size="11" fill="#475569">影响模型与 LoRA 选择</text>
+  <text x="812" y="98" font-size="12" font-weight="bold" fill="#334155">三个旋钮</text>
+<rect x="812" y="118" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="142" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">权重</text>
+<text x="874" y="162" font-size="10" fill="#64748b" text-anchor="middle">(word:1.2)</text>
+<text x="824" y="180" font-size="9.5" fill="#94a3b8">过高会压掉其他段</text>
+<text x="824" y="194" font-size="9.5" fill="#94a3b8"> 一次只动一个词</text>
+<rect x="812" y="216" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="240" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">负向</text>
+<text x="874" y="260" font-size="10" fill="#64748b" text-anchor="middle">排除不想要元素</text>
+<text x="824" y="278" font-size="9.5" fill="#94a3b8">写太多限死构图</text>
+<text x="824" y="292" font-size="9.5" fill="#94a3b8">新架构上未必有效</text>
+<rect x="812" y="314" width="124" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="874" y="338" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">BREAK / 分区</text>
+<text x="874" y="358" font-size="10" fill="#64748b" text-anchor="middle">切分条件编码块</text>
+<text x="824" y="376" font-size="9.5" fill="#94a3b8">多主体各自成段</text>
+<text x="824" y="390" font-size="9.5" fill="#94a3b8">模型支持度不一</text>
+  <text x="24" y="436" font-size="12.5" font-weight="bold" fill="#0f172a">模板 = 变量 + 校验 + 版本：三道校验在提交前拦住三类问题</text>
+<rect x="24" y="452" width="296" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">校验一：必填变量</text>
+<text x="40" y="496" font-size="11" fill="#475569">少一段不跑，省一次废图卡时</text>
+<rect x="332" y="452" width="296" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="348" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">校验一：禁用词</text>
+<text x="348" y="496" font-size="11" fill="#475569">真人肖像等词不过模板，防事故</text>
+<rect x="640" y="452" width="296" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="656" y="476" font-size="12.5" font-weight="bold" fill="#0f172a">校验一：合规词表</text>
+<text x="656" y="496" font-size="11" fill="#475569">金融禁用表述统一维护（第 39 章）</text>
+  <text x="24" y="546" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11</text>
+</svg>

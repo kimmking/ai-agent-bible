@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 0-1 Book-wide knowledge map</title>
+  <desc>Dependencies across six parts and 39 chapters: from principles to production, business deployment, tools, and source anatomy, ending with multimodal production lines.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 0-1  Book-Wide Knowledge Map</text>
+  <text x="60" y="62" font-size="12" fill="#64748b">The six parts form one dependency chain, not six parallel topics: each part builds on the conclusions of the one before.</text>
+
+  <!-- Part 1 -->
+  <rect x="60" y="86" width="360" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="112" font-size="15" font-weight="bold" fill="#1e3a8a">Part 1  Principles: Anatomy of an Agent</text>
+  <text x="80" y="133" font-size="12" fill="#2563eb">Chapters 1–10 · ~66k characters · 14 figures</text>
+
+  <text x="450" y="106" font-size="13" font-weight="bold" fill="#0f172a">Answers: what components make up an Agent?</text>
+  <text x="450" y="126" font-size="12" fill="#64748b">Base (spec / docs) · Engine (loop / prompts) · Pillars (context / tools / memory)</text>
+  <text x="450" y="143" font-size="12" fill="#64748b">· Multi-agent · Orchestration (graphs) · Knowledge (RAG) · Guardrails (evals)</text>
+
+  <path d="M240,148 L240,172" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Part 2 -->
+  <rect x="60" y="176" width="360" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="80" y="202" font-size="15" font-weight="bold" fill="#134e4a">Part 2  Production: Dare to Ship</text>
+  <text x="80" y="223" font-size="12" fill="#0d9488">Chapters 11–17 · ~49k characters · 8 figures</text>
+
+  <text x="450" y="196" font-size="13" font-weight="bold" fill="#0f172a">Answers: how to make it reliable, observable, and explainable?</text>
+  <text x="450" y="216" font-size="12" fill="#64748b">Observability · Cost · Streaming · Online evals · Security, compliance, HITL</text>
+  <text x="450" y="233" font-size="12" fill="#64748b">· Model routing &amp; inference · Protocol and retrieval infrastructure</text>
+
+  <path d="M240,238 L240,262" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Part 3 -->
+  <rect x="60" y="266" width="360" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="80" y="292" font-size="15" font-weight="bold" fill="#134e4a">Part 3  Business: One Base, Four Departments</text>
+  <text x="80" y="313" font-size="12" fill="#0d9488">Chapters 18–21 · ~21k characters · 5 figures</text>
+
+  <text x="450" y="286" font-size="13" font-weight="bold" fill="#0f172a">Answers: how do I apply the same capabilities to my business?</text>
+  <text x="450" y="306" font-size="12" fill="#64748b">Growth · Operations · Risk control (highest value) · Data analysis</text>
+  <text x="450" y="323" font-size="12" fill="#64748b">Same template in every chapter: scenario → workflow → guardrails → metrics</text>
+
+  <path d="M240,328 L240,352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Part 4 -->
+  <rect x="60" y="356" width="360" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="382" font-size="13" font-weight="bold" fill="#4c1d95">Part 4  Ecosystem &amp; Tools: Five-Layer Coordinate System</text>
+  <text x="80" y="403" font-size="12" fill="#7c3aed">Chapters 22–28 · ~58k characters · 8 figures</text>
+
+  <text x="450" y="376" font-size="13" font-weight="bold" fill="#0f172a">Answers: what do I install, and who decides once it's installed?</text>
+  <text x="450" y="396" font-size="12" fill="#64748b">Methodology (Superpowers / Loop) · Control plane (LoopX)</text>
+  <text x="450" y="413" font-size="12" fill="#64748b">· 25 tools map to L1–L5 · stack across layers, pick one per layer</text>
+
+  <path d="M240,418 L240,442" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Part 5 -->
+  <rect x="60" y="446" width="360" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="472" font-size="15" font-weight="bold" fill="#4c1d95">Part 5  Source Anatomy: Five Harnesses</text>
+  <text x="80" y="493" font-size="12" fill="#7c3aed">Chapters 29–34 · ~49k characters · 9 figures</text>
+
+  <text x="450" y="466" font-size="13" font-weight="bold" fill="#0f172a">Answers: why are they built this way, and what should you borrow?</text>
+  <text x="450" y="486" font-size="12" fill="#64748b">Eight decision points · Codex / Claude Code / WorkBuddy / Pi / DSH</text>
+  <text x="450" y="503" font-size="12" fill="#64748b">· Three cross-cuts · Five tiers of programmability · 200-line minimal kernel</text>
+
+  <path d="M240,508 L240,532" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Part 6 -->
+  <rect x="60" y="534" width="360" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="80" y="561" font-size="13" font-weight="bold" fill="#78350f">Part 6  Multimodal: From Noise to Production (Ch. 35–39)</text>
+
+  <text x="450" y="548" font-size="12" fill="#64748b">Answers: how to engineer the other half beyond text?</text>
+  <text x="450" y="566" font-size="12" fill="#64748b">Diffusion · ComfyUI graph-as-program · Consistency assets · Gates &amp; compliance</text>
+
+  <text x="24" y="594" font-size="11" fill="#94a3b8">Source: book structure design v1.0 · snapshot 2026-11 · per-part word and figure counts are estimates</text>
+</svg>

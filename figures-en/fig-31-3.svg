@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 31-3 How the four context strategies stack</title>
+  <desc>Compression, ledger, on-demand loading, and session tree each manage one scarce resource, act on different layers, and can be stacked.</desc>
+  <rect x="0" y="0" width="960" height="430" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">Figure 31-3  How the four context strategies stack</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">Compression manages the window, the ledger manages audit, skills manage attention, the tree manages backtracking — don't make one layer do four jobs.</text>
+
+  <rect x="40" y="90" width="600" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="60" y="116" font-size="13.5" font-weight="bold" fill="#0f172a">① Auto-compression</text>
+  <text x="60" y="140" font-size="11" fill="#475569">exemplars: Codex / Claude Code · summarize old turns to free window · cost: loses detail, irreversible</text>
+  <rect x="660" y="90" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="680" y="118" font-size="12.5" font-weight="bold" fill="#1d4ed8">Window layer</text>
+  <text x="680" y="140" font-size="11" fill="#475569">manages context length and cost</text>
+
+  <rect x="40" y="166" width="600" height="64" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="60" y="192" font-size="13.5" font-weight="bold" fill="#0f172a">② Append-only ledger</text>
+  <text x="60" y="216" font-size="11" fill="#475569">exemplars: DSH / Muse · full audit trail + replay by source · cost: needs a retrieval view</text>
+  <rect x="660" y="166" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="680" y="194" font-size="12.5" font-weight="bold" fill="#6d28d9">Audit-trail layer</text>
+  <text x="680" y="216" font-size="11" fill="#475569">manages audit and decision replay</text>
+
+  <rect x="40" y="242" width="600" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="60" y="268" font-size="13.5" font-weight="bold" fill="#0f172a">③ On-demand loading (skills)</text>
+  <text x="60" y="292" font-size="11" fill="#475569">exemplars: common to many · description stays, body read and gone · cost: trigger timing needs design</text>
+  <rect x="660" y="242" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="680" y="270" font-size="12.5" font-weight="bold" fill="#0f766e">Attention layer</text>
+  <text x="680" y="292" font-size="11" fill="#475569">manages behavior split in the prompt</text>
+
+  <rect x="40" y="318" width="600" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="60" y="344" font-size="13.5" font-weight="bold" fill="#0f172a">④ Session tree</text>
+  <text x="60" y="368" font-size="11" fill="#475569">exemplars: Pi / Claude Code · JSONL fork / resume · cost: branch management and retrieval cost</text>
+  <rect x="660" y="318" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="680" y="346" font-size="12.5" font-weight="bold" fill="#b45309">Backtracking layer</text>
+  <text x="680" y="368" font-size="11" fill="#475569">keeps and restores exploration paths</text>
+
+  <text x="40" y="410" font-size="12" fill="#0f172a">Four layers, different resources: stackable, not exclusive. The unrecoverable audit layer costs most yet is simplest: one append-only file.</text>
+  <text x="24" y="424" font-size="11" fill="#94a3b8">Source: Part 5 of this book · snapshot 2026-11-11</text>
+</svg>

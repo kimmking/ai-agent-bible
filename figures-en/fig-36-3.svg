@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 36-3 VRAM budget waterfall: five items counted separately</title>
+  <desc>Illustrative VRAM makeup of a 4090 24GB and a 5090 32GB: model, text encoder, VAE, post-processing, and headroom stacked bottom-up; official minimum VRAM usually counts the model only.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 36-3  The VRAM bill: five items, counted separately — "minimum VRAM" covers only the first</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">Add another 4–8GB for encoder / VAE / upscale. Order-of-magnitude illustration, not measured promises; FP4 only on the 5090 (Blackwell).</text>
+  <text x="24" y="90" font-size="12" font-weight="bold" fill="#334155">How to read, bottom-up: model → text encoder → VAE → post-proc &amp; headroom; headroom decides whether you can run without offload.</text>
+  <line x1="120" y1="400" x2="840" y2="400" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="120" y1="190" x2="330" y2="190" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="120" y="182" font-size="11" fill="#dc2626">4090 cap 24GB: at full load</text>
+  <line x1="560" y1="120" x2="770" y2="120" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="560" y="112" font-size="11" fill="#475569">5090 cap 32GB: thicker headroom</text>
+<rect x="140" y="304" width="150" height="96" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="215" y="356" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">model 11G</text>
+<rect x="140" y="269" width="150" height="35" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="215" y="290" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">text encoder 4G</text>
+<rect x="140" y="242" width="150" height="26" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="215" y="260" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">VAE 3G</text>
+<rect x="140" y="190" width="150" height="52" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
+<text x="215" y="220" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">post-proc / spare 6G</text>
+<rect x="580" y="278" width="150" height="122" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="655" y="343" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">model 14G</text>
+<rect x="580" y="242" width="150" height="35" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="655" y="264" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">text encoder 4G</text>
+<rect x="580" y="216" width="150" height="26" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="655" y="233" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">VAE 3G</text>
+<rect x="580" y="120" width="150" height="96" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
+<text x="655" y="172" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">post-proc / spare 11G</text>
+  <text x="120" y="424" font-size="13" font-weight="bold" fill="#0f172a">RTX 4090 · 24GB · FP8 (no FP4)</text>
+  <text x="560" y="424" font-size="13" font-weight="bold" fill="#0f172a">RTX 5090 · 32GB · FP8 + FP4</text>
+  <text x="120" y="446" font-size="11.5" fill="#64748b">Role: production workhorse. A14B needs GGUF + blocks_to_swap, several times slower</text>
+  <text x="560" y="446" font-size="11.5" fill="#64748b">Role: speed tier. A14B fits the whole card; FP4 distills run</text>
+  <rect x="24" y="466" width="912" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="44" y="486" font-size="12" font-weight="bold" fill="#78350f">Pitfall</text>
+  <text x="80" y="486" font-size="12" fill="#475569">Porting a 5090 FP4 workflow to a 4090: OOM, or silent precision loss and blur; tune per card. Cost/image = sec × card-hour price × retry factor.</text>
+  <text x="24" y="528" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11 · magnitudes illustrative, backfill after measuring</text>
+</svg>

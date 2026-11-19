@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 20-2 Investigation assistant evidence-chain flow</title>
+  <desc>An investigation request passes through evidence collection, linkage attribution and report generation; low confidence or high risk goes to human review, with a full audit trail written to the investigation file.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 20-2  Investigation evidence chain: collect → attribute → report, fully traced</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">Every step writes to the investigation file; every conclusion in the report carries an evidence ID; review verdicts flow back to the case store.</text>
+
+  <rect x="60" y="130" width="130" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="76" y="158" font-size="14" font-weight="bold" fill="#0f172a">Investigation</text>
+  <text x="76" y="182" font-size="11.5" fill="#475569">suspicious tx/alerts</text>
+  <text x="76" y="200" font-size="11.5" fill="#475569">Single or batch</text>
+
+  <rect x="230" y="130" width="190" height="110" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="246" y="158" font-size="14" font-weight="bold" fill="#0f172a">① Evidence collection</text>
+  <text x="246" y="182" font-size="11.5" fill="#475569">Account info · recent flows</text>
+  <text x="246" y="200" font-size="11.5" fill="#475569">Graph neighbors: same device</text>
+  <text x="246" y="218" font-size="11.5" fill="#475569">Past cases (RAG retrieval)</text>
+
+  <rect x="460" y="130" width="190" height="110" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="476" y="158" font-size="14" font-weight="bold" fill="#0f172a">② Linkage attribution</text>
+  <text x="476" y="182" font-size="11.5" fill="#475569">Rule match: R-xxx</text>
+  <text x="476" y="200" font-size="11.5" fill="#475569">Graph path: G-xx</text>
+  <text x="476" y="218" font-size="11.5" fill="#475569">Reasoned verdict + confidence</text>
+
+  <rect x="690" y="130" width="210" height="110" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="706" y="158" font-size="14" font-weight="bold" fill="#0f172a">③ Report generation</text>
+  <text x="706" y="182" font-size="11.5" fill="#92400e">Verdict + evidence + confidence</text>
+  <text x="706" y="200" font-size="11.5" fill="#92400e">Conclusions carry evidence IDs</text>
+  <text x="706" y="218" font-size="11.5" fill="#92400e">Only writes "matched rule R-xxx"</text>
+
+  <path d="M190,185 L226,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M420,185 L456,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M650,185 L686,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="690" y="280" width="210" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="706" y="306" font-size="14" font-weight="bold" fill="#0f172a">Human review exit</text>
+  <text x="706" y="330" font-size="11.5" fill="#991b1b">Low confidence / high-risk cases</text>
+  <text x="706" y="348" font-size="11.5" fill="#991b1b">Verdicts flow back to case store</text>
+  <path d="M795,240 L795,276" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="390" width="840" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="80" y="418" font-size="14" font-weight="bold" fill="#0f172a">Full audit trail: every step written to the investigation file</text>
+  <text x="80" y="440" font-size="12" fill="#5b21b6">Inputs · tool calls · intermediate verdicts · artifacts, all linked by the investigation ticket ID — replayable and auditable</text>
+
+  <path d="M325,240 L325,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <path d="M555,240 L555,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <path d="M795,360 L795,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+
+  <text x="24" y="486" font-size="11" fill="#94a3b8">Source: Part 3 of this book · snapshot 2026-11</text>
+</svg>

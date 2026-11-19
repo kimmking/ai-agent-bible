@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>图 17-2 混合检索管道</title>
+  <desc>左列是离线建索引四步，右列是在线检索四步，索引经一条链路供在线召回。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">图 17-2　混合检索管道：向量 + 关键词 + 重排 + 分层缓存</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">离线与在线解耦：索引可以重建而不影响线上，召回求全、重排求准。</text>
+
+  <text x="60" y="96" font-size="13" font-weight="bold" fill="#334155">离线：建索引（质量决定召回上限）</text>
+  <text x="520" y="96" font-size="13" font-weight="bold" fill="#334155">在线：检索（延迟决定体验）</text>
+
+  <rect x="60" y="110" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="136" font-size="13" font-weight="bold" fill="#0f172a">① 文档入库</text>
+  <text x="76" y="158" font-size="11.5" fill="#475569">监管条文、产品说明、SOP，带生效 / 废止日期</text>
+
+  <rect x="60" y="200" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="226" font-size="13" font-weight="bold" fill="#0f172a">② 语义切分</text>
+  <text x="76" y="248" font-size="11.5" fill="#475569">按条款 / 章节切块；父—子分块：父保完整、子保召回</text>
+
+  <rect x="60" y="290" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="316" font-size="13" font-weight="bold" fill="#0f172a">③ 向量化</text>
+  <text x="76" y="338" font-size="11.5" fill="#475569">多语种嵌入；数字规范化（「三」→ 3）与同义词典</text>
+
+  <rect x="60" y="380" width="380" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="406" font-size="13" font-weight="bold" fill="#0f172a">④ 双索引落库</text>
+  <text x="76" y="428" font-size="11.5" fill="#475569">HNSW 近邻图 + BM25 倒排；日级增量 / 周级全量</text>
+
+  <path d="M250,174 L250,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,264 L250,286" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M250,354 L250,376" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="520" y="110" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="136" font-size="13" font-weight="bold" fill="#0f172a">① 查询改写</text>
+  <text x="536" y="158" font-size="11.5" fill="#475569">同义扩展、口语化归一；按当前日期过滤</text>
+
+  <rect x="520" y="200" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="226" font-size="13" font-weight="bold" fill="#0f172a">② 语义缓存</text>
+  <text x="536" y="248" font-size="11.5" fill="#475569">键 = 规则版本 + 特征指纹；条款一改缓存全失效</text>
+
+  <rect x="520" y="290" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="316" font-size="13" font-weight="bold" fill="#0f172a">③ 两路召回 top-50</text>
+  <text x="536" y="338" font-size="11.5" fill="#475569">向量抓语义 + BM25 抓条款号等精确词</text>
+
+  <rect x="520" y="380" width="380" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="536" y="406" font-size="13" font-weight="bold" fill="#0f172a">④ 融合 → 重排 top-8</text>
+  <text x="536" y="428" font-size="11.5" fill="#475569">RRF / 加权融合；重排器把对的顶上来，76 ms</text>
+
+  <path d="M710,174 L710,196" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M710,264 L710,286" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M710,354 L710,376" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M440,412 L480,412 L480,322 L516,322" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arb)" fill="none"/>
+  <text x="480" y="438" font-size="11" fill="#2563eb" text-anchor="middle">索引供召回</text>
+
+  <text x="24" y="486" font-size="12" fill="#0f172a">验收口径：召回 0.96 · 准确率@K 0.91 · 时延 76 ms（2026-11 快照，教学口径）；改切分、换嵌入、调 top-k 都要回归。</text>
+  <text x="24" y="516" font-size="12" fill="#0f172a">冷热分层：近期高频条文进内存索引，历史归档进对象存储——热路径快，冷路径省。</text>
+  <text x="24" y="544" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+</svg>

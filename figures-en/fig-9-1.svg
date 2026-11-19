@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 9-1 RAG full pipeline: ingestion and query swimlanes</title>
+  <desc>The upper swimlane is offline indexing (doc sources, chunking, embedding, vector store); the lower is online answering (question, vectorize, retrieve, rerank, augmented generation); a dashed eval-feedback line runs on the right.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker></defs>
+  <rect x="0" y="0" width="960" height="510" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 9-1  RAG full pipeline: indexing + query swimlanes</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">Chunking and embedding build the index offline; retrieval and reranking answer online. The two sides are decoupled — quality is decided by both.</text>
+
+  <rect x="48" y="96" width="864" height="124" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="60" y="128" width="120" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="120" y="153" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Ingestion</text>
+  <text x="120" y="172" font-size="10.5" fill="#475569" text-anchor="middle">offline build</text>
+  <rect x="192" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="274" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Doc sources</text>
+  <text x="274" y="172" font-size="10.5" fill="#475569" text-anchor="middle">rules / policies / precedents</text>
+  <rect x="369" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="451" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Chunking</text>
+  <text x="451" y="172" font-size="10.5" fill="#475569" text-anchor="middle">512 tokens · overlap 64</text>
+  <rect x="546" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="628" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Embedding</text>
+  <text x="628" y="172" font-size="10.5" fill="#475569" text-anchor="middle">bge-m3 · vectorize</text>
+  <rect x="723" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="805" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Vector store + index</text>
+  <text x="805" y="172" font-size="10.5" fill="#475569" text-anchor="middle">metadata: version / ACL</text>
+  <path d="M357,158 L367,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <path d="M534,158 L544,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <path d="M711,158 L721,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+
+  <path d="M805,188 L805,250 L534,250 L534,306" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="672" y="244" font-size="10.5" fill="#1d4ed8" text-anchor="middle">vectors + metadata filter (version / ACL)</text>
+
+  <rect x="48" y="276" width="864" height="124" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="60" y="308" width="120" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="120" y="333" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Query side</text>
+  <text x="120" y="352" font-size="10.5" fill="#475569" text-anchor="middle">online serving</text>
+  <rect x="192" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="258" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">User question</text>
+  <text x="258" y="352" font-size="10.5" fill="#475569" text-anchor="middle">which rule fires?</text>
+  <rect x="336" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="402" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Vectorize</text>
+  <text x="402" y="352" font-size="10.5" fill="#475569" text-anchor="middle">question → vector</text>
+  <rect x="480" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="546" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Retrieve top-K</text>
+  <text x="546" y="352" font-size="10.5" fill="#475569" text-anchor="middle">coarse: favor recall</text>
+  <rect x="624" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="690" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Rerank top-3</text>
+  <text x="690" y="352" font-size="10.5" fill="#475569" text-anchor="middle">fine: favor precision</text>
+  <rect x="768" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="834" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Augment + generate</text>
+  <text x="834" y="352" font-size="10.5" fill="#475569" text-anchor="middle">answer with citations</text>
+  <path d="M324,338 L334,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <path d="M468,338 L478,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <path d="M612,338 L622,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <path d="M756,338 L766,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+  <text x="900" y="392" font-size="10.5" fill="#0d9488" text-anchor="end">output: answer + citations [#R-042]</text>
+
+  <path d="M834,368 L834,428 L925,428 L925,158 L892,158" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ara)" fill="none"/>
+  <text x="918" y="268" font-size="10.5" fill="#b45309" text-anchor="end">eval feedback: bad samples → fix index / chunking (Ch. 10)</text>
+
+  <text x="48" y="468" font-size="12" fill="#0f172a">Index changes don't touch the service; service changes don't rebuild the index. Gates on recall, faithfulness, and citation accuracy hold the release.</text>
+  <text x="24" y="494" font-size="11" fill="#94a3b8">Source: Part 1 of this book · snapshot 2026-11</text>
+</svg>

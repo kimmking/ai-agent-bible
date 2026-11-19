@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 38-1 Three-layer evaluation gate funnel</title>
+  <desc>After generation, images pass the automatic hard gate and then human review; only passing work enters the asset library. The three metric layers on the left attach to their stage; rejects on the right flow back along three routes.</desc>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Figure 38-1  Eval gate funnel: fails the bar, never enters the asset library</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">Hard gate rejects per image, soft metrics watch trends; automation screens first, humans see only survivors — review volume drops ~10×.</text>
+  <text x="24" y="98" font-size="12" font-weight="bold" fill="#334155">Three metric layers</text>
+  <text x="24" y="436" font-size="12" font-weight="bold" fill="#334155">Rejects flow back ×3 (cleared weekly, no backlog)</text>
+<rect x="238" y="118" width="464" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="470" y="144" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Generation (with seed / params)</text>
+<text x="470" y="165" font-size="11" fill="#475569" text-anchor="middle">N images enter eval; prompt-set version + seed group fixed</text>
+<path d="M470 180 L470 196" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="254" y="196" width="432" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="470" y="222" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Automatic hard gate</text>
+<text x="470" y="243" font-size="11" fill="#475569" text-anchor="middle">OCR text check / face &amp; hand detection / safety classifier</text>
+<path d="M470 258 L470 274" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="290" y="274" width="360" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="470" y="300" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Human review</text>
+<text x="470" y="321" font-size="11" fill="#475569" text-anchor="middle">pairwise + Elo (version A/B) / compliance sign-off</text>
+<path d="M470 336 L470 352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="320" y="352" width="300" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="470" y="378" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Asset library</text>
+<text x="470" y="399" font-size="11" fill="#475569" text-anchor="middle">passes only; metadata &amp; eval records archived</text>
+<rect x="24" y="118" width="200" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="143" font-size="12.5" font-weight="bold" fill="#0f172a">Output layer</text>
+<text x="40" y="163" font-size="10" fill="#475569">reroll / usable / rework rate</text>
+<text x="40" y="177" font-size="10" fill="#475569">written into SLOs</text>
+<rect x="24" y="274" width="200" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
+<text x="40" y="299" font-size="12.5" font-weight="bold" fill="#0f172a">Preference layer</text>
+<text x="40" y="319" font-size="10" fill="#475569">pairwise + Elo — version A/B</text>
+           <text x="40" y="333" font-size="10" fill="#475569">regression verdicts over time</text>
+<rect x="24" y="352" width="200" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="40" y="377" font-size="12.5" font-weight="bold" fill="#0f172a">Automatic layer</text>
+<text x="40" y="397" font-size="10" fill="#475569">OCR / detect / safety — per-image</text>
+<text x="40" y="411" font-size="10" fill="#475569"></text>
+<path d="M224 149 L234 149" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="250" y="112" font-size="10" fill="#2563eb">metrics attach to their stage</text>
+<rect x="736" y="118" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="141" font-size="12" font-weight="bold" fill="#dc2626">Caught: edit queue</text>
+<text x="752" y="160" font-size="10" fill="#92400e">local flaw → inpaint, re-run gate</text>
+<rect x="736" y="196" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="219" font-size="12" font-weight="bold" fill="#dc2626">Caught: parameter baseline</text>
+<text x="752" y="238" font-size="10" fill="#92400e">same-class rejects → tune defaults</text>
+<rect x="736" y="274" width="200" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="752" y="297" font-size="12" font-weight="bold" fill="#dc2626">Caught: prompt set</text>
+<text x="752" y="316" font-size="10" fill="#92400e">systemic flaw → standing test</text>
+<path d="M700 180 L736 150" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<path d="M660 258 L736 228" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <rect x="24" y="462" width="912" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="44" y="478" font-size="12" font-weight="bold" fill="#0f172a">Premise</text>
+  <text x="96" y="478" font-size="11.5" fill="#475569">versioned prompt sets + fixed seed groups + single-variable A/B — every gate verdict rests on clean controls.</text>
+  <text x="96" y="495" font-size="11.5" fill="#475569">eval records archived with the assets, part of the compliance audit trail (Chapter 39).</text>
+  <text x="24" y="526" font-size="11" fill="#94a3b8">Source: Part 6 of this book · snapshot 2026-11 · thresholds illustrative, calibrate to your business</text>
+</svg>

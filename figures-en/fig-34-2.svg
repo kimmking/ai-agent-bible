@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>Figure 34-2 Six harnesses × eight decision points comparison</title>
+  <desc>Defaults of OpenCode, Codex, Claude Code, WorkBuddy, Pi, and DSH across the eight decision points; records what each chose, not whether it is good.</desc>
+  <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
+  <text x="24" y="42" font-size="20" font-weight="bold" fill="#0f172a">Figure 34-2  Six harnesses × eight decision points: full comparison table</text>
+  <text x="24" y="64" font-size="12" fill="#64748b">Each cell only records the default it chose. Feature lists compare "whether it exists"; this table compares "what happens when things go wrong".</text>
+
+  <rect x="24" y="88" width="132" height="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="110" font-size="11.5" font-weight="bold" fill="#334155">Decision point</text>
+  <rect x="156" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="221" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">OpenCode</text>
+  <rect x="286" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="351" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Codex</text>
+  <rect x="416" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="481" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Claude Code</text>
+  <rect x="546" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="611" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">WorkBuddy</text>
+  <rect x="676" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="741" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Pi</text>
+  <rect x="806" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="871" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">DSH</text>
+
+  <rect x="24" y="122" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="155" font-size="11" font-weight="bold" fill="#0f172a">① Tool surface</text>
+  <rect x="156" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="142" font-size="10" fill="#334155">shell / edit / read</text>
+  <text x="164" y="160" font-size="10" fill="#334155">LSP feedback (v2 worse)</text>
+  <rect x="286" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="142" font-size="10" fill="#334155">apply_patch</text>
+  <text x="294" y="160" font-size="10" fill="#334155">+ exec</text>
+  <rect x="416" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="142" font-size="10" fill="#334155">Read / Edit / Bash</text>
+  <text x="424" y="160" font-size="10" fill="#334155">+ hook lifecycle</text>
+  <rect x="546" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="142" font-size="10" fill="#334155">skills + MCP surface</text>
+  <rect x="676" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="142" font-size="10" fill="#334155">4 tools</text>
+  <rect x="806" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="142" font-size="10" fill="#334155">ctx.* capabilities</text>
+
+  <rect x="24" y="178" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="211" font-size="11" font-weight="bold" fill="#0f172a">② Edit primitives</text>
+  <rect x="156" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="211" font-size="10" fill="#334155">edit (merged in v2)</text>
+  <rect x="286" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="211" font-size="10" fill="#334155">structured patch</text>
+  <rect x="416" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="211" font-size="10" fill="#334155">unique-string replace</text>
+  <rect x="546" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="211" font-size="10" fill="#334155">product-grade wrapper</text>
+  <rect x="676" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="211" font-size="10" fill="#334155">whole-file write</text>
+  <rect x="806" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="211" font-size="10" fill="#334155">provided by plugins</text>
+
+  <rect x="24" y="234" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="260" font-size="11" font-weight="bold" fill="#0f172a">③ Permission<tspan x="36" dy="14">boundary</tspan></text>
+  <rect x="156" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="164" y="254" font-size="10" fill="#334155">rules + hard policy</text>
+  <text x="164" y="272" font-size="10" fill="#334155">(org-level override)</text>
+  <rect x="286" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="294" y="254" font-size="10" fill="#334155">approval → rules →</text>
+  <text x="294" y="272" font-size="10" fill="#334155">OS sandbox</text>
+  <rect x="416" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="424" y="254" font-size="10" fill="#334155">hooks priority chain</text>
+  <text x="424" y="272" font-size="10" fill="#64748b">callback-level</text>
+  <rect x="546" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="554" y="254" font-size="10" fill="#334155">product policy/approval</text>
+  <rect x="676" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="684" y="254" font-size="10" fill="#334155">unguarded</text>
+  <rect x="806" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="814" y="254" font-size="10" fill="#334155">plugin sandbox</text>
+
+  <rect x="24" y="290" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="323" font-size="11" font-weight="bold" fill="#0f172a">④ Context</text>
+  <rect x="156" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="310" font-size="10" fill="#334155">separate subagent</text>
+  <text x="164" y="328" font-size="10" fill="#334155">context + Code Mode</text>
+  <rect x="286" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="323" font-size="10" fill="#334155">compaction</text>
+  <rect x="416" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="323" font-size="10" fill="#334155">memory + skills</text>
+  <rect x="546" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="310" font-size="10" fill="#334155">directory tree</text>
+  <text x="554" y="328" font-size="10" fill="#64748b">(inferred)</text>
+  <rect x="676" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="323" font-size="10" fill="#334155">session tree</text>
+  <rect x="806" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="323" font-size="10" fill="#334155">append-only ledger</text>
+
+  <rect x="24" y="346" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="379" font-size="11" font-weight="bold" fill="#0f172a">⑤ State recovery</text>
+  <rect x="156" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="379" font-size="10" fill="#334155">server + SQLite</text>
+  <rect x="286" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="379" font-size="10" fill="#334155">rollout / approvals</text>
+  <rect x="416" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="379" font-size="10" fill="#334155">JSONL sessions</text>
+  <rect x="546" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="379" font-size="10" fill="#334155">dir tree + traces</text>
+  <rect x="676" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="379" font-size="10" fill="#334155">JSONL session tree</text>
+  <rect x="806" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="379" font-size="10" fill="#334155">revocable mounts</text>
+
+  <rect x="24" y="402" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="435" font-size="11" font-weight="bold" fill="#0f172a">⑥ Extensions</text>
+  <rect x="156" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="422" font-size="10" fill="#334155">all five tiers on</text>
+  <text x="164" y="440" font-size="10" fill="#334155">(②–⑤)</text>
+  <rect x="286" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="435" font-size="10" fill="#334155">rules + MCP</text>
+  <rect x="416" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="422" font-size="10" fill="#334155">hooks / skills</text>
+  <text x="424" y="440" font-size="10" fill="#334155">subagent</text>
+  <rect x="546" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="422" font-size="10" fill="#334155">skills · plugins</text>
+  <text x="554" y="440" font-size="10" fill="#334155">MCP</text>
+  <rect x="676" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="435" font-size="10" fill="#334155">in-process TS</text>
+  <rect x="806" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="435" font-size="10" fill="#334155">ctx.* extension points</text>
+
+  <rect x="24" y="458" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="491" font-size="11" font-weight="bold" fill="#0f172a">⑦ Observability</text>
+  <rect x="156" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="164" y="478" font-size="10" fill="#334155">OpenAPI + SSE</text>
+  <text x="164" y="496" font-size="10" fill="#334155">+ debug paths</text>
+  <rect x="286" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="491" font-size="10" fill="#334155">static auditable rules</text>
+  <rect x="416" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="478" font-size="10" fill="#334155">hook events</text>
+  <text x="424" y="496" font-size="10" fill="#334155">+ transcript</text>
+  <rect x="546" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="478" font-size="10" fill="#334155">traces / audit-log</text>
+  <text x="554" y="496" font-size="10" fill="#64748b">append-only daily</text>
+  <rect x="676" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="491" font-size="10" fill="#334155">session tree readable</text>
+  <rect x="806" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="491" font-size="10" fill="#334155">Trajectory</text>
+
+  <rect x="24" y="514" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="540" font-size="11" font-weight="bold" fill="#0f172a">⑧ Distribution<tspan x="36" dy="14">&amp; trust</tspan></text>
+  <rect x="156" y="514" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="164" y="547" font-size="10" fill="#334155">MIT · no proc sandbox</text>
+  <rect x="286" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="294" y="547" font-size="10" fill="#334155">partial OSS · OS sandbox</text>
+  <rect x="416" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="424" y="547" font-size="10" fill="#334155">closed · open SDK</text>
+  <rect x="546" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="554" y="547" font-size="10" fill="#334155">closed · acct governance</text>
+  <rect x="676" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="684" y="547" font-size="10" fill="#334155">open minimal · unguarded</text>
+  <rect x="806" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="814" y="547" font-size="10" fill="#334155">open · uninstall-revert</text>
+
+  <text x="24" y="600" font-size="12" fill="#0f172a">The permission-boundary row spans widest: from kernel-level sandbox to "unguarded" — the six nearly cover each boundary model (see Chapter 31).</text>
+  <text x="24" y="620" font-size="12" fill="#64748b">Grade-B teaching summary (OpenCode data v2.2.7 · 2026-11-12); per-cell detail: the five Grade-A harnesses in Chapter 30 and Section 34.1.</text>
+  <text x="24" y="646" font-size="11" fill="#94a3b8">Source: Part 5 of this book · snapshot 2026-11</text>
+</svg>
