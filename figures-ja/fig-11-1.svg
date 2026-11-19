@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 11-1 一次 Agent 调查的 trace 瀑布图</title>
-  <desc>一条 trace 展开为 turn、llm.call、tool.call、retrieval 四层 span，横向表示时间，右侧标注耗时与 token，其中 30 秒的工具超时是根因。</desc>
+  <title>図 11-1 Agent による調査 1 回の trace ウォーターフォール図</title>
+  <desc>1 つの trace を turn、llm.call、tool.call、retrieval の 4 層の span に展開。横軸は時間、右側に所要時間と token を記載。30 秒のツールタイムアウトが根本原因。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
 
-  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">图 11-1　一次 Agent 调查的 trace 瀑布图：span 层级 + 耗时 + token</text>
-  <text x="44" y="62" font-size="12" fill="#64748b">横向是时间，纵向是层级（缩进表示父子）。数字取自示例 trace，耗时为示意比例，非性能承诺。</text>
+  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">図 11-1　Agent 調査 1 回の trace ウォーターフォール図：span 階層 + 所要時間 + token</text>
+  <text x="44" y="62" font-size="12" fill="#64748b">横軸は時間、縦軸は階層（インデントが親子関係）。数値はサンプル trace から取得。所要時間はイメージ比率であり、性能の保証ではありません。</text>
 
-  <text x="44" y="112" font-size="11.5" font-weight="bold" fill="#475569">span（缩进 = 层级）</text>
+  <text x="44" y="112" font-size="11.5" font-weight="bold" fill="#475569">span（インデント = 階層）</text>
   <text x="340" y="112" font-size="11" fill="#94a3b8">0 s</text>
   <text x="446" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">8</text>
   <text x="552" y="112" font-size="11" fill="#94a3b8" text-anchor="middle">16</text>
@@ -22,11 +22,11 @@
   <line x1="764" y1="122" x2="764" y2="470" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>
 
   <rect x="340" y="142" width="423.6" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="44" y="156" font-size="12.5" font-weight="bold" fill="#0f172a">trace 8f3a · 一次调查</text>
+  <text x="44" y="156" font-size="12.5" font-weight="bold" fill="#0f172a">trace 8f3a · 調査 1 回</text>
   <text x="776" y="156" font-size="11.5" fill="#2563eb">≈ 32 s</text>
 
   <rect x="340" y="184" width="402.5" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="64" y="198" font-size="12.5" fill="#0f172a">turn 1 · 选工具</text>
+  <text x="64" y="198" font-size="12.5" fill="#0f172a">turn 1 · ツール選択</text>
   <text x="776" y="198" font-size="11.5" fill="#2563eb">≈ 30.4 s</text>
 
   <rect x="340" y="226" width="6" height="20" rx="3" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
@@ -38,33 +38,33 @@
   <text x="776" y="282" font-size="11.5" fill="#dc2626">30 s · timeout</text>
 
   <rect x="742.5" y="310" width="21" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="64" y="324" font-size="12.5" fill="#0f172a">turn 2 · 重试与兜底</text>
+  <text x="64" y="324" font-size="12.5" fill="#0f172a">turn 2 · リトライとフォールバック</text>
   <text x="776" y="324" font-size="11.5" fill="#2563eb">≈ 1.6 s</text>
 
   <rect x="742.5" y="352" width="6" height="20" rx="3" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="84" y="366" font-size="12.5" fill="#0f172a">llm.call　兜底改写</text>
+  <text x="84" y="366" font-size="12.5" fill="#0f172a">llm.call　フォールバック書き換え</text>
   <text x="776" y="366" font-size="11.5" fill="#0d9488">≈ 0.5 s</text>
 
   <rect x="749" y="394" width="13" height="20" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
   <text x="84" y="408" font-size="12.5" fill="#0f172a">retrieval　chunk#R-042</text>
   <text x="776" y="408" font-size="11.5" fill="#7c3aed">score 0.71</text>
 
-  <text x="64" y="448" font-size="12.5" fill="#0f172a">exit · need_human（触发人工升级）</text>
-  <text x="776" y="448" font-size="11.5" fill="#b45309">未完成</text>
+  <text x="64" y="448" font-size="12.5" fill="#0f172a">exit · need_human（人間へのエスカレーション）</text>
+  <text x="776" y="448" font-size="11.5" fill="#b45309">未完了</text>
 
   <rect x="340" y="466" width="6" height="2" fill="#ffffff"/>
-  <text x="340" y="490" font-size="11" fill="#94a3b8">图例</text>
+  <text x="340" y="490" font-size="11" fill="#94a3b8">凡例</text>
   <rect x="382" y="479" width="12" height="12" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="400" y="490" font-size="11.5" fill="#475569">turn（循环拍）</text>
+  <text x="400" y="490" font-size="11.5" fill="#475569">turn（ループ 1 回）</text>
   <rect x="512" y="479" width="12" height="12" rx="2" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
   <text x="530" y="490" font-size="11.5" fill="#475569">llm.call</text>
   <rect x="608" y="479" width="12" height="12" rx="2" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
-  <text x="626" y="490" font-size="11.5" fill="#475569">tool.call（异常）</text>
+  <text x="626" y="490" font-size="11.5" fill="#475569">tool.call（異常）</text>
   <rect x="746" y="479" width="12" height="12" rx="2" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
   <text x="764" y="490" font-size="11.5" fill="#475569">retrieval</text>
 
-  <text x="44" y="524" font-size="12" fill="#0f172a">读法：根因是时间上最早的异常 span —— 本例为 30 s 工具超时（红）；检索低分（紫）发生在其下游，属于次生问题。</text>
-  <text x="44" y="546" font-size="12" fill="#0f172a">记账：token 只落在 llm.call 上，↑ 输入 / ↓ 输出分开记；缓存命中另记 cache_read（见第 12 章）。</text>
+  <text x="44" y="524" font-size="12" fill="#0f172a">読み方：根本原因は時間軸上で最も早い異常 span —— 本例では 30 秒のツールタイムアウト（赤）。検索の低スコア（紫）はその下流で発生する二次的問題。</text>
+  <text x="44" y="546" font-size="12" fill="#0f172a">記録：token は llm.call にのみ計上。↑ 入力 / ↓ 出力を分けて記録。キャッシュヒットは cache_read として別計上（第 12 章参照）。</text>
 
-  <text x="24" y="576" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+  <text x="24" y="576" font-size="11" fill="#94a3b8">出典：本書第 2 部 · スナップショット 2026-11</text>
 </svg>

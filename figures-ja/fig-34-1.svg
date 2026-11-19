@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 34-1 OpenCode client/server 架构</title>
-  <desc>TUI、桌面、Web、IDE、脚本都是客户端；状态由常驻 server 统一持有，经 HTTP + SSE 通信，可经 OpenAPI 被编排。</desc>
+  <title>図 34-1 OpenCode client/server アーキテクチャ</title>
+  <desc>TUI、デスクトップ、Web、IDE、スクリプトはすべてクライアント。状態は常駐 server が一元的に保持し、HTTP + SSE で通信、OpenAPI 経由でオーケストレーション可能。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="530" fill="#ffffff"/>
-  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 34-1　OpenCode client/server 架构：TUI 只是客户端，agent 是服务</text>
-  <text x="48" y="64" font-size="12" fill="#64748b">状态在 server 不在客户端 —— 多客户端同连一个 session、agent 可当 API 编排、脱离终端接 CI。</text>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 34-1　OpenCode client/server アーキテクチャ：TUI はただのクライアント、agent はサービス</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">状態は server にあり、クライアントにはない —— 複数クライアントが 1 つの session に接続、agent は API として編成、CI も端末なしで実行。</text>
 
-  <text x="48" y="90" font-size="12.5" font-weight="bold" fill="#334155">客户端（四种前端 + 脚本）</text>
+  <text x="48" y="90" font-size="12.5" font-weight="bold" fill="#334155">クライアント（4 種のフロントエンド + スクリプト）</text>
   <rect x="48" y="100" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="64" y="127" font-size="12" fill="#0f172a">TUI（终端主入口）</text>
+  <text x="64" y="127" font-size="12" fill="#0f172a">TUI（端末の主入口）</text>
   <rect x="48" y="152" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="64" y="179" font-size="12" fill="#0f172a">桌面应用</text>
+  <text x="64" y="179" font-size="12" fill="#0f172a">デスクトップアプリ</text>
   <rect x="48" y="204" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="64" y="231" font-size="12" fill="#0f172a">Web（pair 配对）</text>
+  <text x="64" y="231" font-size="12" fill="#0f172a">Web（pair ペアリング）</text>
   <rect x="48" y="256" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="64" y="283" font-size="12" fill="#0f172a">IDE 扩展</text>
+  <text x="64" y="283" font-size="12" fill="#0f172a">IDE 拡張</text>
   <rect x="48" y="308" width="180" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="64" y="328" font-size="12" fill="#0f172a">脚本 / CI</text>
+  <text x="64" y="328" font-size="12" fill="#0f172a">スクリプト / CI</text>
   <text x="64" y="345" font-size="10.5" fill="#64748b">opencode run</text>
 
   <rect x="300" y="96" width="300" height="280" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="318" y="122" font-size="13.5" font-weight="bold" fill="#0f172a">常驻 server（自动拉起 / 共享）</text>
-  <text x="318" y="150" font-size="12" fill="#334155">session　会话状态（多 session 并行）</text>
-  <text x="318" y="176" font-size="12" fill="#334155">config　六层配置收敛（policies 在内）</text>
-  <text x="318" y="202" font-size="12" fill="#334155">permission　权限状态与审批</text>
-  <text x="318" y="228" font-size="12" fill="#334155">tools　工具执行与结果回灌</text>
-  <text x="318" y="254" font-size="12" fill="#334155">SQLite　落盘可查询（debug paths db）</text>
-  <text x="318" y="288" font-size="11" fill="#2563eb">--standalone 私有实例 · --server 连指定实例</text>
-  <text x="318" y="312" font-size="11" fill="#2563eb">HTTP + SSE 对外通信</text>
-  <text x="318" y="344" font-size="11" fill="#64748b">内置治理插件不可被仓库关闭</text>
+  <text x="318" y="122" font-size="13.5" font-weight="bold" fill="#0f172a">常駐 server（自動起動 / 共有）</text>
+  <text x="318" y="150" font-size="12" fill="#334155">session　セッション状態（複数 session 並行）</text>
+  <text x="318" y="176" font-size="12" fill="#334155">config　6 層設定の収束（policies を含む）</text>
+  <text x="318" y="202" font-size="12" fill="#334155">permission　権限状態と承認</text>
+  <text x="318" y="228" font-size="12" fill="#334155">tools　ツール実行と結果のフィードバック</text>
+  <text x="318" y="254" font-size="12" fill="#334155">SQLite　永続化して照会可（debug paths db）</text>
+  <text x="318" y="288" font-size="11" fill="#2563eb">--standalone 専用インスタンス · --server 指定に接続</text>
+  <text x="318" y="312" font-size="11" fill="#2563eb">HTTP + SSE で外部と通信</text>
+  <text x="318" y="344" font-size="11" fill="#64748b">内蔵ガバナンスプラグインはリポジトリで無効化不可</text>
 
-  <text x="680" y="90" font-size="12.5" font-weight="bold" fill="#334155">server 内部组件</text>
+  <text x="680" y="90" font-size="12.5" font-weight="bold" fill="#334155">server 内部コンポーネント</text>
   <rect x="680" y="100" width="232" height="48" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
   <text x="696" y="122" font-size="12" fill="#0f172a">agent loop</text>
-  <text x="696" y="139" font-size="10.5" fill="#64748b">messages + tool_calls 循环</text>
+  <text x="696" y="139" font-size="10.5" fill="#64748b">messages + tool_calls のループ</text>
   <rect x="680" y="160" width="232" height="48" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="696" y="182" font-size="12" fill="#0f172a">工具执行：shell / edit / read</text>
-  <text x="696" y="199" font-size="10.5" fill="#64748b">结果截断 / 摘要后回灌</text>
+  <text x="696" y="182" font-size="12" fill="#0f172a">ツール実行：shell / edit / read</text>
+  <text x="696" y="199" font-size="10.5" fill="#64748b">切断/要約後にフィードバック</text>
   <rect x="680" y="220" width="232" height="48" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="242" font-size="12" fill="#0f172a">LSP 诊断回灌</text>
-  <text x="696" y="259" font-size="10.5" fill="#64748b">v1 原生 · v2 当前回退（待实测）</text>
+  <text x="696" y="242" font-size="12" fill="#0f172a">LSP 診断フィードバック</text>
+  <text x="696" y="259" font-size="10.5" fill="#64748b">v1 ネイティブ · v2 現状は後退（実測待ち）</text>
   <rect x="680" y="280" width="232" height="48" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
   <text x="696" y="302" font-size="12" fill="#0f172a">provider 75+（BYOK）</text>
-  <text x="696" y="319" font-size="10.5" fill="#64748b">可指向内网网关</text>
+  <text x="696" y="319" font-size="10.5" fill="#64748b">社内ゲートウェイを指定可</text>
 
   <path d="M228,122 L292,122" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
   <path d="M228,174 L292,174" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
@@ -56,8 +56,8 @@
   <text x="240" y="112" font-size="10.5" fill="#64748b">HTTP + SSE</text>
 
   <rect x="48" y="400" width="864" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="68" y="427" font-size="12" fill="#0f172a">自动化入口：opencode serve --port 4096 → OpenAPI 3.1（/doc）· 任意语言生成 client；opencode run · 无界面一次执行（CI）</text>
+  <text x="68" y="427" font-size="12" fill="#0f172a">自動化エントリ：opencode serve --port 4096 → OpenAPI 3.1（/doc）· 任意言語で client 生成；opencode run · ヘッドレス 1 回実行（CI）</text>
 
-  <text x="48" y="478" font-size="12" fill="#0f172a">与「套壳 CLI」的分界线：agent loop 是可 HTTP 调用的服务，而不是终端里的循环。</text>
-  <text x="24" y="516" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · OpenCode v2.2.7 · 快照 2026-11-12 · 路径与端口为示例</text>
+  <text x="48" y="478" font-size="12" fill="#0f172a">「CLI ラッパー」との分界線：agent loop は HTTP で呼び出せるサービスであり、端末内のループではない。</text>
+  <text x="24" y="516" font-size="11" fill="#94a3b8">出典：本書 第 5 部 · OpenCode v2.2.7 · スナップショット 2026-11-12 · パスとポートは例示</text>
 </svg>
