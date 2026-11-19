@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 26-1 durable execution 状态机</title>
-  <desc>工作流 A→B→C 每步写事件日志；进程在 B 崩溃后，重启从日志重放：A 不重跑，B 从断点继续；重放依赖幂等性，已发生的外部效应依赖补偿。</desc>
+  <title>図 26-1 durable execution ステートマシン</title>
+  <desc>ワークフロー A→B→C は各ステップでイベントログに書き込む。B の実行中にプロセスがクラッシュしたあと、再起動でログをリプレイする：A は再実行せず、B は中断箇所から続行。リプレイは冪等性に依存し、すでに起きた外部効果は補償に依存する。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
   <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
-  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 26-1　durable execution 状态机：崩溃、重放、幂等、补偿</text>
-  <text x="60" y="66" font-size="12" fill="#64748b">答案分两半：状态不丢靠「只追加的事件日志」，副作用不重复靠「幂等」，撤不回的动作靠「补偿」。</text>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 26-1　durable execution ステートマシン：クラッシュ、リプレイ、冪等、補償</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">答えは 2 つに分かれる：状態を失わないのは「追記専用のイベントログ」、副作用の重複を防ぐのは「冪等」、取り消せないアクションは「補償」。</text>
 
   <rect x="60" y="96" width="840" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="80" y="125" font-size="13" font-weight="bold" fill="#0f172a">只追加的事件日志（Event Sourcing）：每一步的开始与结束都写一条记录，进程死了记录还在</text>
+  <text x="80" y="125" font-size="13" font-weight="bold" fill="#0f172a">追記専用のイベントログ（Event Sourcing）：各ステップの開始と終了で 1 件ずつ記録を書き、プロセスが死んでも記録は残る</text>
 
   <rect x="60" y="180" width="250" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="78" y="204" font-size="14" font-weight="bold" fill="#0f172a">步骤 A　取数</text>
-  <text x="78" y="226" font-size="11.5" fill="#475569">已完成 · 日志里有一条「A 完成」</text>
+  <text x="78" y="204" font-size="14" font-weight="bold" fill="#0f172a">ステップ A　データ取得</text>
+  <text x="78" y="226" font-size="11.5" fill="#475569">完了済み · ログに「A 完了」が 1 件</text>
 
   <rect x="360" y="180" width="250" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="378" y="204" font-size="14" font-weight="bold" fill="#0f172a">步骤 B　调用外部接口</text>
-  <text x="378" y="226" font-size="11.5" fill="#92400e">执行中 · 只有「B 开始」，没有「B 完成」</text>
+  <text x="378" y="204" font-size="14" font-weight="bold" fill="#0f172a">ステップ B　外部 API 呼び出し</text>
+  <text x="378" y="226" font-size="11.5" fill="#92400e">実行中 · 「B 開始」あり「B 完了」なし</text>
 
   <rect x="660" y="180" width="240" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="678" y="204" font-size="14" font-weight="bold" fill="#0f172a">步骤 C　落库</text>
-  <text x="678" y="226" font-size="11.5" fill="#64748b">未开始 · 日志里没有任何记录</text>
+  <text x="678" y="204" font-size="14" font-weight="bold" fill="#0f172a">ステップ C　DB 書き込み</text>
+  <text x="678" y="226" font-size="11.5" fill="#64748b">未開始 · ログに記録なし</text>
 
   <path d="M310,212 L356,212" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M610,212 L656,212" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <path d="M485,244 L485,286" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arb)"/>
   <rect x="360" y="290" width="250" height="46" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="485" y="319" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">进程在 B 执行中崩溃</text>
+  <text x="485" y="319" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">B の実行中にプロセスがクラッシュ</text>
 
   <path d="M485,336 L485,366" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <rect x="60" y="370" width="390" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="78" y="394" font-size="14" font-weight="bold" fill="#0f172a">重启后：从事件日志重放</text>
-  <text x="78" y="416" font-size="11.5" fill="#475569">A 不重跑（已有完成记录）；B 从断点继续</text>
+  <text x="78" y="394" font-size="14" font-weight="bold" fill="#0f172a">再起動後：イベントログからリプレイ</text>
+  <text x="78" y="416" font-size="11.5" fill="#475569">A は再実行しない（完了記録あり）；B は中断箇所から続行</text>
 
   <path d="M330,370 L330,216" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 3" fill="none"/>
   <path d="M330,216 L352,216" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#ar)"/>
 
   <rect x="480" y="370" width="420" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="498" y="394" font-size="14" font-weight="bold" fill="#0f172a">幂等性：重放不重复副作用</text>
-  <text x="498" y="416" font-size="11.5" fill="#475569">同一次扣款不会扣两次——判断键在执行前先查重</text>
+  <text x="498" y="394" font-size="14" font-weight="bold" fill="#0f172a">冪等性：リプレイが副作用を重複させない</text>
+  <text x="498" y="416" font-size="11.5" fill="#475569">同一回の引き落としが 2 回起きない——判定キーは実行前に重複確認</text>
 
   <rect x="480" y="442" width="420" height="60" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="498" y="466" font-size="14" font-weight="bold" fill="#0f172a">补偿：已发生的外部效应要可撤销</text>
-  <text x="498" y="488" font-size="11.5" fill="#475569">删错的资源要能删回去；撤不回的动作，放在人审之后</text>
+  <text x="498" y="466" font-size="14" font-weight="bold" fill="#0f172a">補償：起きた外部効果は取り消せること</text>
+  <text x="498" y="488" font-size="11.5" fill="#475569">誤削除は元に戻せる；取り消せない動作は人間レビューの後に</text>
 
-  <text x="60" y="530" font-size="12.5" fill="#0f172a">判据：耐久与判断是两件事——底座回答「挂了怎么办」，控制平面回答「该不该继续」。</text>
-  <text x="24" y="556" font-size="11" fill="#94a3b8">来源：本书第 4 篇 · 快照 2026-11</text>
+  <text x="60" y="530" font-size="12.5" fill="#0f172a">判定基準：耐久と判断は別物——基盤は「落ちたらどうするか」に答え、制御プレーンは「続けるべきか」に答える。</text>
+  <text x="24" y="556" font-size="11" fill="#94a3b8">出典：本書 第 4 部 · スナップショット 2026-11</text>
 </svg>

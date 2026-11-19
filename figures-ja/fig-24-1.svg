@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 692" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 24-1 五层工具坐标系全景（star 为 2026-09-04 GitHub API 实测）</title>
-  <desc>五层坐标系：L5 通用编排框架 / L4 状态与记忆层 / L3 控制平面 / L2 执行层 harness / L1 持久执行底座，含代表性工具落位与 star 数据。</desc>
+  <title>図 24-1 五層ツール座標系の全体図（star は 2026-09-04 GitHub API 実測）</title>
+  <desc>五層座標系：L5 汎用オーケストレーションフレームワーク / L4 状態・メモリ層 / L3 制御プレーン / L2 実行層 harness / L1 永続実行基盤。代表ツールの配置と star データつき。</desc>
   <rect x="0" y="0" width="960" height="692" fill="#ffffff"/>
-  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">图 24-1　五层工具坐标系全景（43 仓库实测）</text>
-  <text x="40" y="62" font-size="12" fill="#64748b">越往上越偏「组织与治理」，越往下越偏「执行与耐久」。判据只有一句：两个工具回答的是同一个问题吗？跨层才叠加，同层请二选一。</text>
-  <text x="44" y="96" font-size="12" font-weight="bold" fill="#334155">层 / 回答的问题</text>
-  <text x="264" y="96" font-size="12" font-weight="bold" fill="#334155">代表性工具与 star（2026-09-04 GitHub API 快照）</text>
+  <text x="40" y="38" font-size="20" font-weight="bold" fill="#0f172a">図 24-1　五層ツール座標系の全体図（43 リポジトリ実測）</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">上は「組織とガバナンス」寄り、下は「実行と耐久」寄り。判定はひとこと：2 つのツールは同じ問いに答えているか？層をまたぐなら重ね、同じ層では二択。</text>
+  <text x="44" y="96" font-size="12" font-weight="bold" fill="#334155">層 / 答える問い</text>
+  <text x="264" y="96" font-size="12" font-weight="bold" fill="#334155">代表ツールと star（2026-09-04 GitHub API スナップショット）</text>
   <rect x="40" y="108" width="880" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="44" y="138" font-size="13.5" font-weight="bold" fill="#0f172a">L5　通用编排框架</text>
-  <text x="44" y="156" font-size="11" fill="#64748b">解决「怎么把 agent 搭起来」</text>
-  <text x="44" y="172" font-size="11" fill="#94a3b8">图纸与脚手架</text>
+  <text x="44" y="138" font-size="13.5" font-weight="bold" fill="#0f172a">L5　汎用オーケストレーション<tspan x="44" dy="17">フレームワーク</tspan></text>
+  <text x="44" y="172" font-size="11" fill="#64748b">「agent をどう組み上げるか」を解決</text>
+  <text x="44" y="188" font-size="11" fill="#94a3b8">設計図と足場</text>
   <rect x="264" y="122" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="274" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">langchain</text>
   <text x="274" y="148" font-size="10" fill="#64748b">145,612</text>
@@ -29,8 +29,8 @@
   <text x="438" y="173" font-size="11.5" font-weight="bold" fill="#0f172a">adk-python</text>
   <text x="438" y="186" font-size="10" fill="#64748b">21,400</text>
   <rect x="40" y="214" width="880" height="58" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="44" y="239" font-size="13.5" font-weight="bold" fill="#0f172a">L4　状态与记忆层</text>
-  <text x="44" y="257" font-size="11" fill="#64748b">解决「跨 run 记住什么」</text>
+  <text x="44" y="239" font-size="13.5" font-weight="bold" fill="#0f172a">L4　状態・メモリ層</text>
+  <text x="44" y="257" font-size="11" fill="#64748b">「run をまたいで何を覚えるか」を解決</text>
   <rect x="264" y="228" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="274" y="241" font-size="11.5" font-weight="bold" fill="#0f172a">mem0</text>
   <text x="274" y="254" font-size="10" fill="#64748b">64,674</text>
@@ -41,12 +41,12 @@
   <text x="602" y="241" font-size="11.5" font-weight="bold" fill="#0f172a">letta</text>
   <text x="602" y="254" font-size="10" fill="#64748b">24,614</text>
   <rect x="40" y="282" width="880" height="134" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="44" y="312" font-size="13.5" font-weight="bold" fill="#0f172a">L3　控制平面 / 循环编排</text>
-  <text x="44" y="330" font-size="11" fill="#64748b">解决「下一步做什么、何时停」</text>
-  <text x="44" y="346" font-size="11" fill="#94a3b8">车间主任 · LoopX 在这一层</text>
+  <text x="44" y="312" font-size="13.5" font-weight="bold" fill="#0f172a">L3　制御プレーン /<tspan x="44" dy="17">ループオーケストレーション</tspan></text>
+  <text x="44" y="346" font-size="11" fill="#64748b">「次に何をするか、いつ止まるか」を解決</text>
+  <text x="44" y="362" font-size="11" fill="#94a3b8">職長 · LoopX はこの層</text>
   <rect x="264" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="274" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">ruflo</text>
-  <text x="274" y="322" font-size="10" fill="#64748b">70,395 · 原 claude-flow</text>
+  <text x="274" y="322" font-size="10" fill="#64748b">70,395 · 旧 claude-flow</text>
   <rect x="428" y="296" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="438" y="309" font-size="11.5" font-weight="bold" fill="#0f172a">deepagents</text>
   <text x="438" y="322" font-size="10" fill="#64748b">28,933</text>
@@ -64,7 +64,7 @@
   <text x="438" y="360" font-size="10" fill="#64748b">7,149</text>
   <rect x="592" y="334" width="156" height="32" rx="6" stroke="#7c3aed" stroke-width="1.8" fill="#ffffff"/>
   <text x="602" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">LoopX</text>
-  <text x="602" y="360" font-size="10" fill="#64748b">5,583 · 基准</text>
+  <text x="602" y="360" font-size="10" fill="#64748b">5,583 · 基準</text>
   <rect x="756" y="334" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="766" y="347" font-size="11.5" font-weight="bold" fill="#0f172a">ralphy</text>
   <text x="766" y="360" font-size="10" fill="#64748b">2,969</text>
@@ -78,9 +78,9 @@
   <text x="602" y="385" font-size="11.5" font-weight="bold" fill="#0f172a">ralph-loop-agent</text>
   <text x="602" y="398" font-size="10" fill="#64748b">830</text>
   <rect x="40" y="426" width="880" height="112" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="44" y="456" font-size="13.5" font-weight="bold" fill="#0f172a">L2　执行层 harness</text>
-  <text x="44" y="474" font-size="11" fill="#64748b">解决「谁来干活」</text>
-  <text x="44" y="490" font-size="11" fill="#94a3b8">工人</text>
+  <text x="44" y="456" font-size="13.5" font-weight="bold" fill="#0f172a">L2　Agent harness 実行層</text>
+  <text x="44" y="474" font-size="11" fill="#64748b">「誰が作業するか」を解決</text>
+  <text x="44" y="490" font-size="11" fill="#94a3b8">作業員</text>
   <rect x="264" y="440" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="274" y="453" font-size="11.5" font-weight="bold" fill="#0f172a">opencode</text>
   <text x="274" y="466" font-size="10" fill="#64748b">203,642</text>
@@ -99,10 +99,10 @@
   <rect x="428" y="478" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="438" y="491" font-size="11.5" font-weight="bold" fill="#0f172a">OpenHarness</text>
   <text x="438" y="504" font-size="10" fill="#64748b">15,635</text>
-  <text x="264" y="528" font-size="10.5" fill="#92400e">另有 DSH / Pi / Muse Code 三台运行时内核，亦落此层（第 25 章概览，第 30 章深解剖）</text>
+  <text x="264" y="528" font-size="10.5" fill="#92400e">このほか DSH / Pi / Muse Code の 3 つのランタイムカーネルもこの層（第 25 章で概観、第 30 章でソース解剖）</text>
   <rect x="40" y="548" width="880" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="44" y="573" font-size="13.5" font-weight="bold" fill="#0f172a">L1　持久执行底座</text>
-  <text x="44" y="591" font-size="11" fill="#64748b">解决「挂了怎么办」</text>
+  <text x="44" y="573" font-size="13.5" font-weight="bold" fill="#0f172a">L1　永続実行基盤</text>
+  <text x="44" y="591" font-size="11" fill="#64748b">「落ちたらどうするか」を解決</text>
   <rect x="264" y="562" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="274" y="575" font-size="11.5" font-weight="bold" fill="#0f172a">temporal</text>
   <text x="274" y="588" font-size="10" fill="#64748b">22,816</text>
@@ -112,7 +112,7 @@
   <rect x="592" y="562" width="156" height="32" rx="6" stroke="#cbd5e1" stroke-width="1.2" fill="#ffffff"/>
   <text x="602" y="575" font-size="11.5" font-weight="bold" fill="#0f172a">restate</text>
   <text x="602" y="588" font-size="10" fill="#64748b">4,375</text>
-  <text x="40" y="634" font-size="12" font-weight="bold" fill="#0f172a">同层并列的代价：争夺「下一步」的决定权 · 状态写两处对不上账 · 配额各算各的上限失效 · 出问题不知道问谁。</text>
-  <text x="40" y="656" font-size="11.5" fill="#64748b">star 是历史投票，更新时间才是现状投票；43 个仓库为「与 LoopX 相关」的抽样而非生态全集，引用前请复核实时数据。</text>
-  <text x="24" y="680" font-size="11" fill="#94a3b8">来源：本书第 4 篇 · 快照 2026-09</text>
+  <text x="40" y="634" font-size="12" font-weight="bold" fill="#0f172a">同層並置の代償：「次の一手」の決定権争い · 状態の二重書きで記録が食い違う · クォータの別算で上限が効かなくなる · 問題の問い合わせ先が分からない。</text>
+  <text x="40" y="656" font-size="11.5" fill="#64748b">star は過去の投票、更新時刻こそ現在の投票。43 リポジトリは「LoopX 関連」のサンプルであって生態系の全容ではない。引用前に最新データを再確認のこと。</text>
+  <text x="24" y="680" font-size="11" fill="#94a3b8">出典：本書 第 4 部 · スナップショット 2026-09</text>
 </svg>

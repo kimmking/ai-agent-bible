@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 36-3 显存账瀑布图：五项分开算</title>
-  <desc>4090 24GB 与 5090 32GB 的显存构成示意：模型、文本编码器、VAE、后处理与余量自下而上堆叠；官方最低显存通常只算模型本体。</desc>
+  <title>図 36-3 VRAM 勘定のウォーターフォール図：5 項目を分けて計上</title>
+  <desc>4090 24GB と 5090 32GB の VRAM 構成の模式図：モデル、テキストエンコーダ、VAE、後処理、余裕分を下から上へ積み上げ。公式の最低 VRAM は通常モデル本体のみを計上。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
-  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 36-3　显存账：五项分开算，官方「最低显存」只算第一项</text>
-  <text x="24" y="58" font-size="12" fill="#64748b">实际要再加 4–8GB 给编码器 / VAE / 放大。示意量级，非实测承诺值；FP4 仅 5090（Blackwell）支持。</text>
-  <text x="24" y="90" font-size="12" font-weight="bold" fill="#334155">读法：自下而上为模型本体 → 文本编码器 → VAE → 后处理与余量；余量决定能不能不开 offload。</text>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">図 36-3　VRAM 勘定：5 項目を分けて計上、公式「最低 VRAM」は第 1 項のみ</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">実際にはエンコーダ / VAE / アップスケール用にさらに 4–8GB を足す。桁は模式値であり実測の保証値ではない；FP4 は 5090（Blackwell）のみ対応。</text>
+  <text x="24" y="90" font-size="12" font-weight="bold" fill="#334155">読み方：下から上へ モデル本体 → テキストエンコーダ → VAE → 後処理と余裕分；余裕分が offload なしで回るかを決める。</text>
   <line x1="120" y1="400" x2="840" y2="400" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
   <line x1="120" y1="190" x2="330" y2="190" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="120" y="182" font-size="11" fill="#dc2626">4090 上限 24GB：满载</text>
+  <text x="120" y="182" font-size="11" fill="#dc2626">4090 上限 24GB：満載</text>
   <line x1="560" y1="120" x2="770" y2="120" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="560" y="112" font-size="11" fill="#475569">5090 上限 32GB：余量更厚</text>
+  <text x="560" y="112" font-size="11" fill="#475569">5090 上限 32GB：余裕はさらに厚い</text>
 <rect x="140" y="304" width="150" height="96" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<text x="215" y="356" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">模型 11G</text>
+<text x="215" y="356" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">モデル 11G</text>
 <rect x="140" y="269" width="150" height="35" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
-<text x="215" y="290" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">文本编码器 4G</text>
+<text x="215" y="290" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">テキストエンコーダ 4G</text>
 <rect x="140" y="242" width="150" height="26" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
 <text x="215" y="260" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">VAE 3G</text>
 <rect x="140" y="190" width="150" height="52" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
-<text x="215" y="220" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">后处理 / 余量 6G</text>
+<text x="215" y="220" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">後処理 / 余裕 6G</text>
 <rect x="580" y="278" width="150" height="122" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<text x="655" y="343" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">模型 14G</text>
+<text x="655" y="343" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">モデル 14G</text>
 <rect x="580" y="242" width="150" height="35" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
-<text x="655" y="264" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">文本编码器 4G</text>
+<text x="655" y="264" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">テキストエンコーダ 4G</text>
 <rect x="580" y="216" width="150" height="26" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
 <text x="655" y="233" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">VAE 3G</text>
 <rect x="580" y="120" width="150" height="96" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
-<text x="655" y="172" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">后处理 / 余量 11G</text>
-  <text x="120" y="424" font-size="13" font-weight="bold" fill="#0f172a">RTX 4090 · 24GB · FP8（无 FP4）</text>
+<text x="655" y="172" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">後処理 / 余裕 11G</text>
+  <text x="120" y="424" font-size="13" font-weight="bold" fill="#0f172a">RTX 4090 · 24GB · FP8（FP4 なし）</text>
   <text x="560" y="424" font-size="13" font-weight="bold" fill="#0f172a">RTX 5090 · 32GB · FP8 + FP4</text>
-  <text x="120" y="446" font-size="11.5" fill="#64748b">角色：生产主力。A14B 需 GGUF + blocks_to_swap，慢几倍</text>
-  <text x="560" y="446" font-size="11.5" fill="#64748b">角色：提速档。A14B 整卡放得下，FP4 蒸馏可跑</text>
+  <text x="120" y="446" font-size="11.5" fill="#64748b">役割：生産の主力。A14B は GGUF + blocks_to_swap が必要で、数倍遅い</text>
+  <text x="560" y="446" font-size="11.5" fill="#64748b">役割：速度重視。A14B が 1 枚のカードに収まり、FP4 蒸留版も動く</text>
   <rect x="24" y="466" width="912" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="44" y="486" font-size="12" font-weight="bold" fill="#78350f">坑</text>
-  <text x="80" y="486" font-size="12" fill="#475569">把 5090 的 FP4 工作流搬到 4090：要么 OOM，要么静默降精度画面糊；跨卡必须分别调参，单条成本 = 秒/条 × 卡时单价 × 重试系数。</text>
-  <text x="24" y="528" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11 · 量级为示意，实测后回填</text>
+  <text x="44" y="486" font-size="12" font-weight="bold" fill="#78350f">落とし穴</text>
+  <text x="80" y="486" font-size="12" fill="#475569">5090 の FP4 ワークフローを 4090 へ：OOM するか黙って精度が落ち画面がぼやける。カード跨ぎは必ず別調整。1 枚コスト = 秒/枚 × GPU 時単価 × リトライ係数。</text>
+  <text x="24" y="528" font-size="11" fill="#94a3b8">出典：本書 第 6 部 · スナップショット 2026-11 · 桁は模式値、実測後に差し替え</text>
 </svg>

@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 1-2 FinBot 一次运转的六步</title>
-  <desc>六步对应第一篇六章：文档、规格、循环、工具与记忆、图编排、评测。</desc>
+  <title>図 1-2 FinBot の 1 回の実行における 6 ステップ</title>
+  <desc>6 ステップは第 1 部の 6 章に対応：ドキュメント、スペック、ループ、ツールとメモリ、グラフ編成、評価。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
-<text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 1-2　FinBot 一次运转的六步：每一步对应一章</text>
-<text x="60" y="64" font-size="12" fill="#64748b">输入「查一下账户 A8821 最近 7 天有没有异常」→ 输出一份带证据 ID 的报告。深色小字为对应章节。</text>
+<text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 1-2　FinBot の 1 回の実行における 6 ステップ：各ステップが 1 章に対応</text>
+<text x="60" y="64" font-size="12" fill="#64748b">入力「口座 A8821 の直近 7 日間に異常はないか確認して」→ 出力は証拠 ID 付きのレポート。濃色の小さな文字は対応する章。</text>
 <rect x="95" y="96" width="230" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="113" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">① 读文档</text>
-<text x="113" y="150" font-size="11" fill="#475569">AGENTS.md：格式、单位、禁语</text>
+<text x="113" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">① ドキュメント読み込み</text>
+<text x="113" y="150" font-size="11" fill="#475569">AGENTS.md：フォーマット、単位、禁じ語</text>
 <text x="311" y="174" font-size="11" fill="#2563eb" text-anchor="end">第 2 章</text>
 <rect x="365" y="96" width="230" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="383" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">② 读规格</text>
-<text x="383" y="150" font-size="11" fill="#475569">把「异常」译成可判定条件</text>
+<text x="383" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">② スペックを読む</text>
+<text x="383" y="150" font-size="11" fill="#475569">「異常」を判定可能な条件へ翻訳</text>
 <text x="581" y="174" font-size="11" fill="#2563eb" text-anchor="end">第 2 章</text>
 <rect x="635" y="96" width="230" height="92" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="653" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">③ 循环推理</text>
-<text x="653" y="150" font-size="11" fill="#475569">查账户 → 查流水 → 查规则</text>
+<text x="653" y="126" font-size="14.5" font-weight="bold" fill="#0f172a">③ 循環推論</text>
+<text x="653" y="150" font-size="11" fill="#475569">口座照会 → 明細照会 → ルール照会</text>
 <text x="851" y="174" font-size="11" fill="#0d9488" text-anchor="end">第 3 章</text>
 <rect x="635" y="300" width="230" height="92" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="653" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">④ 调工具 · 写草稿</text>
-<text x="653" y="354" font-size="11" fill="#475569">失败重试 + 标注；中间结论入 scratchpad</text>
+<text x="653" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">④ ツール実行 · 下書き作成</text>
+<text x="653" y="354" font-size="11" fill="#475569">再試行＋注記；中間結論は scratchpad へ</text>
 <text x="851" y="378" font-size="11" fill="#0d9488" text-anchor="end">第 5、6 章</text>
 <rect x="365" y="300" width="230" height="92" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<text x="383" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">⑤ 图编排分支</text>
-<text x="383" y="354" font-size="11" fill="#475569">流水超 200 条走分批；高危直接跳人工</text>
+<text x="383" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">⑤ グラフ編成の分岐</text>
+<text x="383" y="354" font-size="11" fill="#475569">200 件超は分割；高リスクは人間へ</text>
 <text x="581" y="378" font-size="11" fill="#7c3aed" text-anchor="end">第 8 章</text>
 <rect x="95" y="300" width="230" height="92" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-<text x="113" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">⑥ 评测守护</text>
-<text x="113" y="354" font-size="11" fill="#475569">schema 校验 + 无据不答，不过就重生成</text>
+<text x="113" y="330" font-size="14.5" font-weight="bold" fill="#0f172a">⑥ 評価で守る</text>
+<text x="113" y="354" font-size="11" fill="#475569">schema 検証＋根拠必須、不合格は再生成</text>
 <text x="311" y="378" font-size="11" fill="#d97706" text-anchor="end">第 10 章</text>
 <path d="M329,142.0 L357,142.0" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
 <path d="M599,142.0 L627,142.0" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
 <path d="M750.0,192 L750.0,292" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
 <path d="M631,346.0 L603,346.0" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
 <path d="M361,346.0 L333,346.0" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
-<text x="480" y="248" font-size="12" fill="#64748b" text-anchor="middle">循环一旦触发 ③，可能在 ③–④ 之间多拍往返，直到达成出口条件</text>
-<text x="60" y="452" font-size="12" fill="#0f172a">出口三条：任务达成（schema 通过）· 预算耗尽（12 拍）· 需人介入（高危或低置信）。</text>
-<text x="60" y="474" font-size="11.5" fill="#64748b">第 3 章讲 ③ 的循环，第 8 章讲 ⑤ 的分支，第 10 章讲 ⑥ 的门禁。</text>
-<text x="24" y="540" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11 · 时长为教学口径</text>
+<text x="480" y="248" font-size="12" fill="#64748b" text-anchor="middle">ループは ③ が起動すると、出口条件を満たすまで ③–④ 間を複数回往復することがある</text>
+<text x="60" y="452" font-size="12" fill="#0f172a">出口は 3 つ：タスク達成（schema 合格）· 予算枯渇（12 ターン）· 人間の介入が必要（高リスクまたは低信頼度）。</text>
+<text x="60" y="474" font-size="11.5" fill="#64748b">第 3 章は ③ のループ、第 8 章は ⑤ の分岐、第 10 章は ⑥ のゲートを扱う。</text>
+<text x="24" y="540" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11 · 所要時間は教学用の数値</text>
 </svg>

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 31-2 五种边界模型光谱：拦得住与留得下</title>
-  <desc>同一个「拒绝」可以落在内核级、回调级、插件级、产品策略级或不设防五个位置；越靠内核越拦得住，越靠应用越留得下。</desc>
+  <title>図 31-2 5 種の境界モデルのスペクトラム：遮れるか・残るか</title>
+  <desc>同じ「拒絶」はカーネル級・コールバック級・プラグイン級・製品ポリシー級・無防備の 5 つの場所に落ちる。カーネルに近いほど遮れ、アプリに近いほど残る。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="470" fill="#ffffff"/>
 
-  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 31-2　五种边界模型光谱：拦得住与留得下</text>
-  <text x="40" y="62" font-size="12" fill="#64748b">同一个「拒绝」，五个不同位置。位置决定了它能不能被绕过、能不能被审计、能不能被复用。</text>
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 31-2　5 種の境界モデルのスペクトラム：遮れるか・残るか</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">同じ「拒絶」、5 つの異なる位置。位置が、迂回できるか・監査できるか・再利用できるかを決める。</text>
 
-  <text x="48" y="110" font-size="13" font-weight="bold" fill="#0f172a">越靠内核：越「拦得住」（安全）</text>
-  <text x="912" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">越靠应用：越「留得下」（合规）</text>
-  <text x="480" y="110" font-size="11.5" fill="#64748b" text-anchor="middle">两者不是替代关系，是分工</text>
+  <text x="48" y="110" font-size="13" font-weight="bold" fill="#0f172a">カーネル寄りほど「遮れる」（安全）</text>
+  <text x="912" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">アプリ寄りほど「残る」（コンプライアンス）</text>
+  <text x="480" y="110" font-size="11.5" fill="#64748b" text-anchor="middle">両者は代替関係ではなく、分担</text>
 
   <path d="M48,140 L912,140" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 
@@ -25,41 +25,41 @@
   <path d="M832,144 L832,164" stroke="#94a3b8" stroke-width="1.2"/>
 
   <rect x="48" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="64" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">内核级</text>
+  <text x="64" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">カーネル級</text>
   <text x="64" y="212" font-size="10.5" fill="#475569">Codex OS sandbox</text>
-  <text x="64" y="240" font-size="11" fill="#475569">绕过：难，除非出沙箱</text>
-  <text x="64" y="260" font-size="11" fill="#475569">可审计：中（只留结果）</text>
-  <text x="64" y="286" font-size="10.5" fill="#94a3b8">CI · 强隔离</text>
+  <text x="64" y="240" font-size="11" fill="#475569">迂回：難しい、脱出時のみ</text>
+  <text x="64" y="260" font-size="11" fill="#475569">監査可：中（結果のみ）</text>
+  <text x="64" y="286" font-size="10.5" fill="#94a3b8">CI · 強隔離</text>
 
   <rect x="224" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="240" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">回调级</text>
+  <text x="240" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">コールバック級</text>
   <text x="240" y="212" font-size="10.5" fill="#475569">Claude hooks + canUseTool</text>
-  <text x="240" y="240" font-size="11" fill="#475569">绕过：改宿主即可</text>
-  <text x="240" y="260" font-size="11" fill="#475569">可审计：高（留意图）</text>
-  <text x="240" y="286" font-size="10.5" fill="#94a3b8">可编程 · 企业接管</text>
+  <text x="240" y="240" font-size="11" fill="#475569">迂回：ホスト改変で可</text>
+  <text x="240" y="260" font-size="11" fill="#475569">監査可：高（意図込み）</text>
+  <text x="240" y="286" font-size="10.5" fill="#94a3b8">プログラマブル · 企業主導</text>
 
   <rect x="400" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="416" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">插件级</text>
-  <text x="416" y="212" font-size="10.5" fill="#475569">DSH sandbox 后端插件</text>
-  <text x="416" y="240" font-size="11" fill="#475569">绕过：换插件即可</text>
-  <text x="416" y="260" font-size="11" fill="#475569">可审计：中</text>
-  <text x="416" y="286" font-size="10.5" fill="#94a3b8">平台化 · 可替换</text>
+  <text x="416" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">プラグイン級</text>
+  <text x="416" y="212" font-size="10.5" fill="#475569">DSH sandbox バックエンド</text>
+  <text x="416" y="240" font-size="11" fill="#475569">迂回：差し替えで可</text>
+  <text x="416" y="260" font-size="11" fill="#475569">監査可：中</text>
+  <text x="416" y="286" font-size="10.5" fill="#94a3b8">プラットフォーム · 交換可</text>
 
   <rect x="576" y="164" width="160" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="592" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">产品策略级</text>
-  <text x="592" y="212" font-size="10.5" fill="#475569">WorkBuddy 策略 + 批准</text>
-  <text x="592" y="240" font-size="11" fill="#475569">绕过：取决于实现</text>
-  <text x="592" y="260" font-size="11" fill="#475569">可审计：高（审计日志）</text>
-  <text x="592" y="286" font-size="10.5" fill="#94a3b8">组织级治理 · B 级证据</text>
+  <text x="592" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">製品ポリシー級</text>
+  <text x="592" y="212" font-size="10.5" fill="#475569">WorkBuddy ポリシー + 承認</text>
+  <text x="592" y="240" font-size="11" fill="#475569">迂回：実装次第</text>
+  <text x="592" y="260" font-size="11" fill="#475569">監査可：高（監査ログ）</text>
+  <text x="592" y="286" font-size="10.5" fill="#94a3b8">組織統制 · B 級エビデンス</text>
 
   <rect x="752" y="164" width="160" height="140" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="768" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">无</text>
-  <text x="768" y="212" font-size="10.5" fill="#475569">Pi：进程即权限</text>
-  <text x="768" y="240" font-size="11" fill="#475569">本就不设防</text>
-  <text x="768" y="260" font-size="11" fill="#475569">可审计：低</text>
-  <text x="768" y="286" font-size="10.5" fill="#94a3b8">一次一容器 · 自洽</text>
+  <text x="768" y="190" font-size="13.5" font-weight="bold" fill="#0f172a">無</text>
+  <text x="768" y="212" font-size="10.5" fill="#475569">Pi：プロセスが権限</text>
+  <text x="768" y="240" font-size="11" fill="#475569">もともと無防備</text>
+  <text x="768" y="260" font-size="11" fill="#475569">監査可：低</text>
+  <text x="768" y="286" font-size="10.5" fill="#94a3b8">1 回 1 コンテナ · 自己完結</text>
 
-  <text x="40" y="348" font-size="12" fill="#0f172a">组合建议：能力级做底座（内核），路径级收窄范围，命令级只做体验优化（快路径），不让命令级承担安全职责。</text>
-  <text x="40" y="372" font-size="12" fill="#0f172a">选型会两问：要「拦得住」还是「留得下」？绕过的成本是多少？改一行配置就能绕的边界，等价于没有。</text>
-  <text x="24" y="400" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 证据：Codex / DSH / Pi 为 A 级，Claude 为 A + 文档，WorkBuddy 为 B 级行为观察 · 快照 2026-11-11</text>
+  <text x="40" y="348" font-size="12" fill="#0f172a">組み合わせの提案：能力級を土台（カーネル）に、経路級で範囲を狭め、コマンド級は体験最適化のみ（高速経路）。安全の責務はコマンド級に持たせない。</text>
+  <text x="40" y="372" font-size="12" fill="#0f172a">選定会の 2 問：「遮れる」か「残る」か？迂回コストはいくらか？設定 1 行で迂回できる境界は、ないに等しい。</text>
+  <text x="24" y="400" font-size="11" fill="#94a3b8">出典：本書 第 5 部 · エビデンス：Codex / DSH / Pi は A 級、Claude は A+文書、WorkBuddy は B 級挙動観察 · スナップショット 2026-11-11</text>
 </svg>

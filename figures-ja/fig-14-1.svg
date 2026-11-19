@@ -1,70 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 14-1 影子模式架构图</title>
-  <desc>线上流量经分流器双跑：V1 生效、V2 影子旁路；两路判定进入逐笔对照，通过后灰度放量；伤害指标越线自动回滚，坏样本回流离线黄金集。</desc>
+  <title>図 14-1 シャドウモード構成図</title>
+  <desc>本番トラフィックが振り分け器で二重実行：V1 が効力を持ち、V2 はシャドウのバイパス経路。両者の判定は 1 件ずつ照合へ入り、通過後に段階的リリース（カナリア）で拡大。ダメージ指標が閾値を超えると自動ロールバック、不良サンプルはオフラインのゴールデンセットへ還流します。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
   <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
 
-  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">图 14-1　影子模式架构图：双跑、对比、回滚三条路径</text>
-  <text x="44" y="62" font-size="12" fill="#64748b">影子版本吃 100% 真实流量但零生效；对照与灰度共用一套伤害指标；回流把线上的伤变成离线的题。</text>
+  <text x="44" y="40" font-size="19" font-weight="bold" fill="#0f172a">図 14-1　シャドウモード構成図：二重実行・照合・ロールバックの 3 経路</text>
+  <text x="44" y="62" font-size="12" fill="#64748b">シャドウ版は 100% の実トラフィックを受け効力ゼロ。照合とカナリアは同じダメージ指標を共用。還流は本番の傷をオフラインの問題に変えます。</text>
 
   <rect x="50" y="280" width="120" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="110" y="305" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">线上流量</text>
-  <text x="110" y="324" font-size="11.5" fill="#64748b" text-anchor="middle">100% 真实请求</text>
+  <text x="110" y="305" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">本番トラフィック</text>
+  <text x="110" y="324" font-size="11.5" fill="#64748b" text-anchor="middle">100% 実リクエスト</text>
 
   <path d="M170,310 L208,310" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <rect x="212" y="280" width="120" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="272" y="316" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">分流器</text>
+  <text x="272" y="316" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">振り分け器</text>
 
   <path d="M332,295 L352,295 L352,230 L366,230" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
   <path d="M332,325 L352,325 L352,390 L366,390" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-  <text x="340" y="176" font-size="11.5" font-weight="bold" fill="#2563eb">路径① 双跑</text>
+  <text x="340" y="176" font-size="11.5" font-weight="bold" fill="#2563eb">経路① 二重実行</text>
 
   <rect x="370" y="190" width="190" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="382" y="218" font-size="13.5" font-weight="bold" fill="#0f172a">线上版本 V1</text>
-  <text x="382" y="240" font-size="11.5" fill="#475569">判定生效 · 写业务库</text>
-  <text x="382" y="258" font-size="11.5" fill="#475569">服务 100% 用户</text>
+  <text x="382" y="218" font-size="13.5" font-weight="bold" fill="#0f172a">本番バージョン V1</text>
+  <text x="382" y="240" font-size="11.5" fill="#475569">判定は有効 · 業務 DB に書き込み</text>
+  <text x="382" y="258" font-size="11.5" fill="#475569">100% のユーザーに提供</text>
 
   <rect x="370" y="350" width="190" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="382" y="378" font-size="13.5" font-weight="bold" fill="#0f172a">影子版本 V2</text>
-  <text x="382" y="400" font-size="11.5" fill="#475569">旁路运行 · 只读不写</text>
-  <text x="382" y="418" font-size="11.5" fill="#475569">结果不生效 · 不影响用户</text>
+  <text x="382" y="378" font-size="13.5" font-weight="bold" fill="#0f172a">シャドウ版 V2</text>
+  <text x="382" y="400" font-size="11.5" fill="#475569">バイパスで実行 · 読み取り専用</text>
+  <text x="382" y="418" font-size="11.5" fill="#475569">結果は無効 · ユーザーに影響なし</text>
 
   <path d="M560,230 L600,230 L600,282 L636,282" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
   <path d="M560,390 L600,390 L600,338 L636,338" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-  <text x="642" y="250" font-size="11.5" font-weight="bold" fill="#7c3aed">路径② 对照</text>
+  <text x="642" y="250" font-size="11.5" font-weight="bold" fill="#7c3aed">経路② 照合</text>
 
   <rect x="640" y="260" width="210" height="100" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="652" y="288" font-size="13.5" font-weight="bold" fill="#0f172a">逐笔对照 diff</text>
-  <text x="652" y="310" font-size="11.5" fill="#475569">命中率 12.3% vs 12.1%</text>
-  <text x="652" y="328" font-size="11.5" fill="#475569">误杀 0.02%，红线 0.5%</text>
-  <text x="652" y="346" font-size="11.5" fill="#475569">分歧样本 → 人工复核</text>
+  <text x="652" y="288" font-size="13.5" font-weight="bold" fill="#0f172a">1 件ずつ照合 diff</text>
+  <text x="652" y="310" font-size="11.5" fill="#475569">ヒット率 12.3% vs 12.1%</text>
+  <text x="652" y="328" font-size="11.5" fill="#475569">誤ブロック 0.02%、閾値 0.5%</text>
+  <text x="652" y="346" font-size="11.5" fill="#475569">相違サンプル → 人間がレビュー</text>
 
   <path d="M745,362 L745,436" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <rect x="640" y="440" width="210" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="652" y="466" font-size="13.5" font-weight="bold" fill="#0f172a">灰度放量 Canary</text>
+  <text x="652" y="466" font-size="13.5" font-weight="bold" fill="#0f172a">段階的リリース（カナリア）</text>
   <text x="652" y="486" font-size="11.5" fill="#475569">1% → 5% → 25% → 100%</text>
-  <text x="652" y="502" font-size="11.5" fill="#475569">伤害指标平稳才放大</text>
+  <text x="652" y="502" font-size="11.5" fill="#475569">ダメージ指標が安定してから拡大</text>
 
   <path d="M638,475 L564,475" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
   <rect x="370" y="440" width="190" height="70" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="382" y="466" font-size="13.5" font-weight="bold" fill="#0f172a">熔断判断</text>
-  <text x="382" y="486" font-size="11.5" fill="#7f1d1d">误杀&gt;0.5% · 幻觉&gt;1.0%</text>
-  <text x="382" y="502" font-size="11.5" fill="#7f1d1d">p99&gt;800ms → 自动断流</text>
+  <text x="382" y="466" font-size="13.5" font-weight="bold" fill="#0f172a">サーキットブレーカー判断</text>
+  <text x="382" y="486" font-size="11.5" fill="#7f1d1d">誤ブロック&gt;0.5% · 幻覚&gt;1.0%</text>
+  <text x="382" y="502" font-size="11.5" fill="#7f1d1d">p99&gt;800ms → 自動遮断</text>
 
   <path d="M368,475 L344,475" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
   <rect x="190" y="440" width="150" height="70" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="202" y="470" font-size="13" font-weight="bold" fill="#0f172a">回滚开关</text>
-  <text x="202" y="490" font-size="11.5" fill="#7f1d1d">一键切回 V1</text>
-  <text x="202" y="502" font-size="11.5" fill="#7f1d1d">不等发版</text>
+  <text x="202" y="470" font-size="13" font-weight="bold" fill="#0f172a">ロールバック切替</text>
+  <text x="202" y="490" font-size="11.5" fill="#7f1d1d">1 クリックで V1 に復帰</text>
+  <text x="202" y="502" font-size="11.5" fill="#7f1d1d">リリースを待たない</text>
   <path d="M265,438 L265,344" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="150" y="424" font-size="11.5" font-weight="bold" fill="#dc2626">路径③ 回滚</text>
+  <text x="150" y="424" font-size="11.5" font-weight="bold" fill="#dc2626">経路③ 切り戻し</text>
 
   <path d="M852,310 L880,310 L880,572 L853,572" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-  <text x="886" y="440" font-size="11.5" font-weight="bold" fill="#0d9488">路径④</text>
+  <text x="886" y="440" font-size="11.5" font-weight="bold" fill="#0d9488">経路④</text>
   <rect x="640" y="544" width="210" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="652" y="568" font-size="13" font-weight="bold" fill="#0f172a">坏样本回流</text>
-  <text x="652" y="586" font-size="11" fill="#475569">误杀 / 差评 / 异常 trace</text>
-  <text x="652" y="600" font-size="11" fill="#475569">按根因标注 → 离线黄金集</text>
+  <text x="652" y="568" font-size="13" font-weight="bold" fill="#0f172a">不良サンプル還流</text>
+  <text x="652" y="586" font-size="11" fill="#475569">誤ブロック / 低評価 / 異常 trace</text>
+  <text x="652" y="600" font-size="11" fill="#475569">根因ラベル → ゴールデンセットへ</text>
 
-  <text x="44" y="622" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+  <text x="44" y="622" font-size="11" fill="#94a3b8">出典：本書第 2 部 · スナップショット 2026-11</text>
 </svg>

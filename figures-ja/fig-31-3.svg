@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 31-3 上下文四策略叠加示意</title>
-  <desc>压缩、账本、按需加载、会话树四策略各管一种稀缺资源，作用于不同层，可以叠加。</desc>
+  <title>図 31-3 コンテキスト 4 戦略の重ね合わせ</title>
+  <desc>圧縮・台帳・必要時ロード・セッションツリーの 4 戦略はそれぞれ別の希少資源を管轄し、異なる層に作用するため重ね合わせ可能。</desc>
   <rect x="0" y="0" width="960" height="430" fill="#ffffff"/>
 
-  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 31-3　上下文四策略叠加示意</text>
-  <text x="40" y="62" font-size="12" fill="#64748b">压缩管窗口，账本管审计，skill 管注意力，树管回溯——别让一层干四件事。</text>
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 31-3　コンテキスト 4 戦略の重ね合わせ</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">圧縮はウィンドウ、台帳は監査、skill はアテンション、ツリーは来た道——1 つの層に 4 つの仕事をさせない。</text>
 
   <rect x="40" y="90" width="600" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="60" y="116" font-size="13.5" font-weight="bold" fill="#0f172a">① 自动压缩</text>
-  <text x="60" y="140" font-size="11" fill="#475569">代表：Codex / Claude Code · 摘要旧轮次腾出窗口 · 代价：丢细节且不可逆</text>
+  <text x="60" y="116" font-size="13.5" font-weight="bold" fill="#0f172a">① 自動圧縮</text>
+  <text x="60" y="140" font-size="11" fill="#475569">代表：Codex / Claude Code · 旧ラウンドを要約してウィンドウを空ける · 代償：細部が失われ不可逆</text>
   <rect x="660" y="90" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="680" y="118" font-size="12.5" font-weight="bold" fill="#1d4ed8">窗口层</text>
-  <text x="680" y="140" font-size="11" fill="#475569">管上下文长度与成本</text>
+  <text x="680" y="118" font-size="12.5" font-weight="bold" fill="#1d4ed8">ウィンドウ層</text>
+  <text x="680" y="140" font-size="11" fill="#475569">コンテキスト長とコストを管轄</text>
 
   <rect x="40" y="166" width="600" height="64" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="60" y="192" font-size="13.5" font-weight="bold" fill="#0f172a">② 仅追加账本</text>
-  <text x="60" y="216" font-size="11" fill="#475569">代表：DSH / Muse · 全量留痕 + 按来源回看 · 代价：需检索视图配套</text>
+  <text x="60" y="192" font-size="13.5" font-weight="bold" fill="#0f172a">② 追記専用台帳</text>
+  <text x="60" y="216" font-size="11" fill="#475569">代表：DSH / Muse · 全量監査証跡 + 出典ごとの振り返り · 代償：検索ビューが別途必要</text>
   <rect x="660" y="166" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="680" y="194" font-size="12.5" font-weight="bold" fill="#6d28d9">留痕层</text>
-  <text x="680" y="216" font-size="11" fill="#475569">管审计与决策依据回放</text>
+  <text x="680" y="194" font-size="12.5" font-weight="bold" fill="#6d28d9">監査証跡層</text>
+  <text x="680" y="216" font-size="11" fill="#475569">監査と判断根拠のリプレイを管轄</text>
 
   <rect x="40" y="242" width="600" height="64" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="60" y="268" font-size="13.5" font-weight="bold" fill="#0f172a">③ 按需加载（skill）</text>
-  <text x="60" y="292" font-size="11" fill="#475569">代表：多家通用 · 描述常驻、正文用完即走 · 代价：触发时机要设计好</text>
+  <text x="60" y="268" font-size="13.5" font-weight="bold" fill="#0f172a">③ 必要時ロード（skill）</text>
+  <text x="60" y="292" font-size="11" fill="#475569">代表：複数社で共通 · 説明は常駐、本文は使い捨て · 代償：発火タイミングの設計が必要</text>
   <rect x="660" y="242" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="680" y="270" font-size="12.5" font-weight="bold" fill="#0f766e">注意力层</text>
-  <text x="680" y="292" font-size="11" fill="#475569">管提示内容的行为分配</text>
+  <text x="680" y="270" font-size="12.5" font-weight="bold" fill="#0f766e">アテンション層</text>
+  <text x="680" y="292" font-size="11" fill="#475569">プロンプト内容への注意の配分を管轄</text>
 
   <rect x="40" y="318" width="600" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="60" y="344" font-size="13.5" font-weight="bold" fill="#0f172a">④ 会话树</text>
-  <text x="60" y="368" font-size="11" fill="#475569">代表：Pi / Claude Code · JSONL fork / resume · 代价：分支管理与检索成本</text>
+  <text x="60" y="344" font-size="13.5" font-weight="bold" fill="#0f172a">④ セッションツリー</text>
+  <text x="60" y="368" font-size="11" fill="#475569">代表：Pi / Claude Code · JSONL fork / resume · 代償：分岐管理と検索コスト</text>
   <rect x="660" y="318" width="260" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="680" y="346" font-size="12.5" font-weight="bold" fill="#b45309">回溯层</text>
-  <text x="680" y="368" font-size="11" fill="#475569">管探索路线的保留与恢复</text>
+  <text x="680" y="346" font-size="12.5" font-weight="bold" fill="#b45309">バックトラック層</text>
+  <text x="680" y="368" font-size="11" fill="#475569">探索経路の保持と復元を管轄</text>
 
-  <text x="40" y="410" font-size="12" fill="#0f172a">四层作用于不同资源，可叠加不互斥。最贵的是回不去的留痕层，而它配置最简单：一个仅追加文件。</text>
-  <text x="24" y="424" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 快照 2026-11-11</text>
+  <text x="40" y="410" font-size="12" fill="#0f172a">4 層は別々の資源に作用し、重ね可で排他ではない。代償が最も高いのは戻れない監査証跡層で、設定は最も簡単：追記専用ファイル 1 つ。</text>
+  <text x="24" y="424" font-size="11" fill="#94a3b8">出典：本書 第 5 部 · スナップショット 2026-11-11</text>
 </svg>

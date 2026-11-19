@@ -1,54 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 1-1 五层知识体系</title>
-  <desc>底座、支柱、引擎、编排四层自下而上构成依赖，评测作为护栏纵向贯穿所有层。</desc>
+  <title>図 1-1 五層ナレッジ体系</title>
+  <desc>基盤・支柱・エンジン・オーケストレーションの 4 層が下から上へ依存を構成し、評価はガードレールとして全層を縦に貫く。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
   <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
-<text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 1-1　五层知识体系：底座 → 支柱 → 引擎 → 编排，评测纵向贯穿</text>
-<text x="60" y="64" font-size="12" fill="#64748b">箭头向下表示依赖：上层要成立，下层必须先成立。右侧护栏不占层，它横跨全部四层。</text>
+<text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 1-1　五層ナレッジ体系：基盤 → 支柱 → エンジン → オーケストレーション、評価は縦に貫く</text>
+<text x="60" y="64" font-size="12" fill="#64748b">矢印の下向きは依存を示す：上の層が成立するには、下の層が先に成立していなければなりません。右側のガードレールは層を占有せず、4 層すべてにまたがります。</text>
 <rect x="160.0" y="410" width="640" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="180.0" y="437" font-size="15" font-weight="bold" fill="#0f172a">① 底座　规格 + 文档</text>
+<text x="180.0" y="437" font-size="15" font-weight="bold" fill="#0f172a">① 基盤　スペック + ドキュメント</text>
 <text x="180.0" y="458" font-size="11.5" fill="#475569">Spec-Driven Development · AGENTS.md / CLAUDE.md</text>
 <text x="784.0" y="437" font-size="11.5" fill="#2563eb" text-anchor="end">第 2 章</text>
 <rect x="220.0" y="330" width="520" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="240.0" y="357" font-size="15" font-weight="bold" fill="#0f172a">② 支柱　上下文 / 工具 / 记忆 / 多体</text>
-<text x="240.0" y="378" font-size="11.5" fill="#475569">看什么 · 做什么 · 记住什么 · 和谁协作</text>
+<text x="240.0" y="357" font-size="15" font-weight="bold" fill="#0f172a">② 支柱　コンテキスト / ツール / メモリ / マルチエージェント</text>
+<text x="240.0" y="378" font-size="11.5" fill="#475569">何を見る · 何をする · 何を覚える · 誰と協働する</text>
 <text x="724.0" y="357" font-size="11.5" fill="#0d9488" text-anchor="end">第 4–7 章</text>
 <rect x="280.0" y="250" width="400" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="300.0" y="277" font-size="15" font-weight="bold" fill="#0f172a">③ 引擎　循环 + 提示词</text>
-<text x="300.0" y="298" font-size="11.5" fill="#475569">感知 → 推理 → 动作 → 观察，加一份提示词契约</text>
+<text x="300.0" y="277" font-size="15" font-weight="bold" fill="#0f172a">③ エンジン　ループ + プロンプト</text>
+<text x="300.0" y="298" font-size="11.5" fill="#475569">感知 → 推理 → 動作 → 観察、＋ 1 つのプロンプト契約</text>
 <text x="664.0" y="277" font-size="11.5" fill="#0d9488" text-anchor="end">第 3 章</text>
 <rect x="340.0" y="170" width="280" height="66" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<text x="360.0" y="197" font-size="15" font-weight="bold" fill="#0f172a">④ 编排　图工程</text>
-<text x="360.0" y="218" font-size="11.5" fill="#475569">节点 + 边 + 状态，让流程可见可改可回放</text>
+<text x="360.0" y="197" font-size="15" font-weight="bold" fill="#0f172a">④ オーケストレーション＝グラフ</text>
+<text x="360.0" y="218" font-size="11.5" fill="#475569">ノード＋エッジ＋状態、フローの可視化・変更・再生</text>
 <text x="604.0" y="197" font-size="11.5" fill="#7c3aed" text-anchor="end">第 8 章</text>
 <path d="M480,476 L480,488" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <path d="M480,396 L480,408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <path d="M480,316 L480,328" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <rect x="806" y="170" width="94" height="306" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="853" y="200" font-size="14" font-weight="bold" fill="#78350f" text-anchor="middle">⑤ 护栏</text>
+<text x="853" y="200" font-size="14" font-weight="bold" fill="#78350f" text-anchor="middle">⑤ ガードレール</text>
 <text x="853" y="222" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">Evals</text>
-<text x="853" y="248" font-size="11" fill="#92400e" text-anchor="middle">评测不占层</text>
-<text x="853" y="266" font-size="11" fill="#92400e" text-anchor="middle">它横跨</text>
-<text x="853" y="284" font-size="11" fill="#92400e" text-anchor="middle">全部四层</text>
-<text x="853" y="316" font-size="11" fill="#92400e" text-anchor="middle">构建前定义</text>
-<text x="853" y="334" font-size="11" fill="#92400e" text-anchor="middle">运行中回归</text>
-<text x="853" y="352" font-size="11" fill="#92400e" text-anchor="middle">结论回流</text>
+<text x="853" y="248" font-size="11" fill="#92400e" text-anchor="middle">評価は層を占めず</text>
+<text x="853" y="266" font-size="11" fill="#92400e" text-anchor="middle">層をまたぎ</text>
+<text x="853" y="284" font-size="11" fill="#92400e" text-anchor="middle">4 層全体に及ぶ</text>
+<text x="853" y="316" font-size="11" fill="#92400e" text-anchor="middle">構築前に定義</text>
+<text x="853" y="334" font-size="11" fill="#92400e" text-anchor="middle">実行中に回帰</text>
+<text x="853" y="352" font-size="11" fill="#92400e" text-anchor="middle">結論の還流</text>
 <text x="853" y="440" font-size="11" fill="#b45309" text-anchor="middle">第 10 章</text>
 <path d="M806,203 L790,203" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
 <path d="M806,283 L790,283" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
 <path d="M806,363 L790,363" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
 <path d="M806,443 L790,443" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arv)" opacity="0.75"/>
 <rect x="60" y="170" width="76" height="306" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="98" y="205" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">知识</text>
+<text x="98" y="205" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">知識</text>
 <text x="98" y="226" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">RAG</text>
-<text x="98" y="252" font-size="11" fill="#64748b" text-anchor="middle">横向能力</text>
-<text x="98" y="274" font-size="11" fill="#64748b" text-anchor="middle">既是支柱</text>
-<text x="98" y="292" font-size="11" fill="#64748b" text-anchor="middle">也是基建</text>
+<text x="98" y="252" font-size="11" fill="#64748b" text-anchor="middle">横断能力</text>
+<text x="98" y="274" font-size="11" fill="#64748b" text-anchor="middle">支柱にも</text>
+<text x="98" y="292" font-size="11" fill="#64748b" text-anchor="middle">インフラにも</text>
 <text x="98" y="440" font-size="11" fill="#64748b" text-anchor="middle">第 9 章</text>
 <path d="M136,203 L152,203" stroke="#94a3b8" stroke-width="1.3"/>
 <path d="M136,283 L152,283" stroke="#94a3b8" stroke-width="1.3"/>
 <path d="M136,363 L152,363" stroke="#94a3b8" stroke-width="1.3"/>
 <path d="M136,443 L152,443" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="60" y="506" font-size="12" fill="#0f172a">排错顺序＝层的顺序：规格含糊 → 上下文喂错 → 循环逻辑 → 图编排 → 最后才怀疑模型。</text>
-<text x="24" y="530" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+<text x="60" y="506" font-size="12" fill="#0f172a">デバッグの順序＝層の順序：スペックが曖昧 → コンテキストの誤り → ループのロジック → グラフ編成 → 最後にモデルを疑う。</text>
+<text x="24" y="530" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

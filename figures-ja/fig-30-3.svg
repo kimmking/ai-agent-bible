@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 30-3 DSH 挂载与卸载的可逆性</title>
-  <desc>上排是 mount 的正向流：注册时登记每一步如何撤销；下排是 unmount 的反向流：按登记逆向执行，卸载即回滚。</desc>
+  <title>図 30-3 DSH のマウントとアンマウントの可逆性</title>
+  <desc>上段は mount の順方向フロー：登録時に各ステップの undo 方法を記録。下段は unmount の逆方向フロー：記録に従って逆順に実行し、アンマウントがそのままロールバック。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="460" fill="#ffffff"/>
 
-  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 30-3　DeepSeek Harness：挂载与卸载的可逆性</text>
-  <text x="40" y="62" font-size="12" fill="#64748b">内核只剩挂载、卸载、依赖三件事；注册是副作用，登记时写下撤销它的方法。</text>
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 30-3　DeepSeek Harness：マウントとアンマウントの可逆性</text>
+  <text x="40" y="62" font-size="12" fill="#64748b">カーネルに残るのはマウント、アンマウント、依存の 3 つだけ；登録は副作用であり、登録時にその解除方法を書き留める。</text>
 
-  <text x="40" y="94" font-size="13" font-weight="bold" fill="#0d9488">mount（自左向右）</text>
+  <text x="40" y="94" font-size="13" font-weight="bold" fill="#0d9488">mount（左から右へ）</text>
 
   <rect x="60" y="106" width="240" height="86" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="76" y="132" font-size="13" font-weight="bold" fill="#0f172a">插件 mount</text>
-  <text x="76" y="154" font-size="11" fill="#475569">注册工具 · 挂事件监听</text>
-  <text x="76" y="172" font-size="11" fill="#475569">往提示加一段说明</text>
+  <text x="76" y="132" font-size="13" font-weight="bold" fill="#0f172a">プラグインの mount</text>
+  <text x="76" y="154" font-size="11" fill="#475569">ツール登録 · イベントリスナー装着</text>
+  <text x="76" y="172" font-size="11" fill="#475569">プロンプトに説明 1 段を追加</text>
   <path d="M300,149 L336,149" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="340" y="106" width="240" height="86" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="356" y="132" font-size="13" font-weight="bold" fill="#0f172a">内核登记副作用</text>
-  <text x="356" y="154" font-size="11" fill="#475569">mount 时记下每一步</text>
-  <text x="356" y="172" font-size="11" fill="#475569">「如何撤销」</text>
+  <text x="356" y="132" font-size="13" font-weight="bold" fill="#0f172a">カーネルが副作用を記録</text>
+  <text x="356" y="154" font-size="11" fill="#475569">mount 時に各ステップを記録</text>
+  <text x="356" y="172" font-size="11" fill="#475569">「どう解除するか」</text>
   <path d="M580,149 L616,149" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="620" y="106" width="280" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="636" y="132" font-size="13" font-weight="bold" fill="#0f172a">ctx 能力面生效</text>
-  <text x="636" y="154" font-size="11" fill="#475569">九个能力面全是插件</text>
-  <text x="636" y="172" font-size="11" fill="#475569">内核只管生命周期与依赖序</text>
+  <text x="636" y="132" font-size="13" font-weight="bold" fill="#0f172a">ctx 能力面が有効化</text>
+  <text x="636" y="154" font-size="11" fill="#475569">9 つの能力面はすべてプラグイン</text>
+  <text x="636" y="172" font-size="11" fill="#475569">カーネルはライフサイクルと依存順だけ管轄</text>
 
   <path d="M80,234 L880,234" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="480" y="228" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">对称性：有 mount 就要有 unmount</text>
+  <text x="480" y="228" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">対称性：mount があるなら unmount もあるべき</text>
 
-  <text x="40" y="266" font-size="13" font-weight="bold" fill="#d97706">unmount（自右向左）</text>
+  <text x="40" y="266" font-size="13" font-weight="bold" fill="#d97706">unmount（右から左へ）</text>
 
   <rect x="620" y="278" width="280" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="636" y="304" font-size="13" font-weight="bold" fill="#0f172a">unmount 触发</text>
-  <text x="636" y="326" font-size="11" fill="#475569">插件下线，或失败回滚</text>
-  <text x="636" y="344" font-size="11" fill="#475569">热插拔 / A/B 切换共用一套机制</text>
+  <text x="636" y="304" font-size="13" font-weight="bold" fill="#0f172a">unmount 発火</text>
+  <text x="636" y="326" font-size="11" fill="#475569">プラグイン切断、または失敗時ロールバック</text>
+  <text x="636" y="344" font-size="11" fill="#475569">ホットスワップ / A/B 切替が同一機構を共用</text>
   <path d="M620,321 L584,321" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="340" y="278" width="240" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="356" y="304" font-size="13" font-weight="bold" fill="#0f172a">按登记反向执行</text>
-  <text x="356" y="326" font-size="11" fill="#475569">反注册工具 · 摘监听</text>
-  <text x="356" y="344" font-size="11" fill="#475569">撤提示段，逆依赖序执行</text>
+  <text x="356" y="304" font-size="13" font-weight="bold" fill="#0f172a">記録に従って逆向きに実行</text>
+  <text x="356" y="326" font-size="11" fill="#475569">ツール登録解除 · リスナー取り外し</text>
+  <text x="356" y="344" font-size="11" fill="#475569">プロンプト段撤去、逆依存順で実行</text>
   <path d="M340,321 L304,321" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="60" y="278" width="240" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="76" y="304" font-size="13" font-weight="bold" fill="#0f172a">内核状态回滚</text>
-  <text x="76" y="326" font-size="11" fill="#475569">无残留监听，无泄漏</text>
-  <text x="76" y="344" font-size="11" fill="#475569">能力半开半关不存在</text>
+  <text x="76" y="304" font-size="13" font-weight="bold" fill="#0f172a">カーネル状態をロールバック</text>
+  <text x="76" y="326" font-size="11" fill="#475569">残留リスナーなし、漏れなし</text>
+  <text x="76" y="344" font-size="11" fill="#475569">能力の半開き半閉じは許さない</text>
 
-  <text x="40" y="400" font-size="12" fill="#0f172a">对照：Claude hook 注册后无对称撤销，卸载靠人工摘除；Pi 直接改内核，撤销等于回退版本——可逆性是三者契约的分水岭。</text>
-  <text x="24" y="424" font-size="11" fill="#94a3b8">来源：deepseek-ai/deepseek-harness · Cordis 内核 · 第 5 篇 · 快照 2026-11-11</text>
+  <text x="40" y="400" font-size="12" fill="#0f172a">比較：Claude は hook 登録後に対称解除なし、手作業で外す；Pi はカーネルを直接改変、解除＝版を戻す——可逆性が 3 者の契約の分かれ目。</text>
+  <text x="24" y="424" font-size="11" fill="#94a3b8">出典：deepseek-ai/deepseek-harness · Cordis カーネル · 第 5 部 · スナップショット 2026-11-11</text>
 </svg>

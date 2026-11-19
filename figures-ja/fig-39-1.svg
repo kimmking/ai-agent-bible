@@ -1,47 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 39-1 选型决策漏斗：许可证 → 数据 → 成本 → 质量</title>
-  <desc>四道闸按序判定，任一道不过即淘汰出选型池；质量排在最后——前三步任一不过，第四步不用看。</desc>
+  <title>図 39-1 選定判断のファネル：ライセンス → データ → コスト → 品質</title>
+  <desc>4 つのゲートが順に判定し、1 つでも通らなければ選定プールから脱落。品質は最後 —— 最初の 3 段階のどれかで落ちたら、第 4 段階は見る必要がない。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
     <marker id="arx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
-  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 39-1　选型漏斗：先看许可，再看数据，再看成本，最后才看画质</text>
-  <text x="24" y="58" font-size="12" fill="#64748b">约束、权衡、目标的处理顺序不能颠倒：许可与数据一票否决，成本是权衡，质量是优化目标。</text>
-  <text x="160" y="94" font-size="12" font-weight="bold" fill="#334155">候选模型池 → 四道闸 → 白名单</text>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">図 39-1　選定ファネル：まずライセンス、次にデータ、次にコスト、最後に画質</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">制約・トレードオフ・目標の処理順序を逆にしてはならない：ライセンスとデータは一票否決、コストはトレードオフ、品質は最適化目標。</text>
+  <text x="160" y="94" font-size="12" font-weight="bold" fill="#334155">候補モデルプール → 4 つのゲート → ホワイトリスト</text>
   <rect x="860" y="112" width="76" height="430" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="898" y="322" font-size="12" fill="#64748b" text-anchor="middle" transform="rotate(90 898 322)">淘汰区（记录原因，可复议）</text>
+  <text x="898" y="322" font-size="12" fill="#64748b" text-anchor="middle" transform="rotate(90 898 322)">脱落ゾーン（理由を記録、再審可）</text>
 <rect x="160.0" y="112" width="560" height="78" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-<text x="296" y="142" font-size="14.5" font-weight="bold" fill="#0f172a">① 许可证</text>
-<text x="296" y="164" font-size="11" fill="#475569">能不能商用？收入 / MAU 门槛？能否再分发？</text>
-<text x="296" y="182" font-size="11" font-weight="bold" fill="#dc2626">不过：一票否决，无 workaround</text>
+<text x="296" y="142" font-size="14.5" font-weight="bold" fill="#0f172a">① ライセンス</text>
+<text x="296" y="164" font-size="11" fill="#475569">商用できるか？収入 / MAU のしきい値？再配布できるか？</text>
+<text x="296" y="182" font-size="11" font-weight="bold" fill="#dc2626">不合格：一票否決、回避策なし</text>
 <path d="M440 190 L440 206" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="450" y="202" font-size="10" fill="#64748b">通过</text>
+<text x="450" y="202" font-size="10" fill="#64748b">合格</text>
 <path d="M720.0 151 L856 151" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arx)"/>
-<text x="730.0" y="145" font-size="10" fill="#dc2626">不过</text>
+<text x="730.0" y="145" font-size="10" fill="#dc2626">不合格</text>
 <rect x="160.0" y="222" width="560" height="78" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-<text x="296" y="252" font-size="14.5" font-weight="bold" fill="#0f172a">② 数据</text>
-<text x="296" y="274" font-size="11" fill="#475569">提示词与素材能不能出内网？出境判定口径？</text>
-<text x="296" y="292" font-size="11" font-weight="bold" fill="#d97706">不过：客户素材外泄风险</text>
+<text x="296" y="252" font-size="14.5" font-weight="bold" fill="#0f172a">② データ</text>
+<text x="296" y="274" font-size="11" fill="#475569">プロンプトと素材は社外に出せるか？越境判定の基準？</text>
+<text x="296" y="292" font-size="11" font-weight="bold" fill="#d97706">不合格：顧客素材の漏洩リスク</text>
 <path d="M440 300 L440 316" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="450" y="312" font-size="10" fill="#64748b">通过</text>
+<text x="450" y="312" font-size="10" fill="#64748b">合格</text>
 <path d="M720.0 261 L856 261" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arx)"/>
-<text x="730.0" y="255" font-size="10" fill="#d97706">不过</text>
+<text x="730.0" y="255" font-size="10" fill="#d97706">不合格</text>
 <rect x="160.0" y="332" width="560" height="78" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="296" y="362" font-size="14.5" font-weight="bold" fill="#0f172a">③ 成本</text>
-<text x="296" y="384" font-size="11" fill="#475569">单位成本能不能扛？自担算力还是按量付费？</text>
-<text x="296" y="402" font-size="11" font-weight="bold" fill="#2563eb">不过：产能不可持续</text>
+<text x="296" y="362" font-size="14.5" font-weight="bold" fill="#0f172a">③ コスト</text>
+<text x="296" y="384" font-size="11" fill="#475569">単位コストに耐えられるか？自己保有の計算資源か従量課金か？</text>
+<text x="296" y="402" font-size="11" font-weight="bold" fill="#2563eb">不合格：生産能力が持続不可</text>
 <path d="M440 410 L440 426" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="450" y="422" font-size="10" fill="#64748b">通过</text>
+<text x="450" y="422" font-size="10" fill="#64748b">合格</text>
 <path d="M720.0 371 L856 371" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arx)"/>
-<text x="730.0" y="365" font-size="10" fill="#2563eb">不过</text>
+<text x="730.0" y="365" font-size="10" fill="#2563eb">不合格</text>
 <rect x="160.0" y="442" width="560" height="78" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="296" y="472" font-size="14.5" font-weight="bold" fill="#0f172a">④ 质量</text>
-<text x="296" y="494" font-size="11" fill="#475569">提示词遵循 / 文字渲染 / 手部 / 长镜头一致性</text>
-<text x="296" y="512" font-size="11" font-weight="bold" fill="#0d9488">不过：增加人工精修</text>
+<text x="296" y="472" font-size="14.5" font-weight="bold" fill="#0f172a">④ 品質</text>
+<text x="296" y="494" font-size="11" fill="#475569">プロンプト追従性 / 文字レンダリング / 手 / 長尺ショットの一貫性</text>
+<text x="296" y="512" font-size="11" font-weight="bold" fill="#0d9488">不合格：手動の仕上げ工数が増える</text>
 <path d="M720.0 481 L856 481" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arx)"/>
-<text x="730.0" y="475" font-size="10" fill="#0d9488">不过</text>
-  <text x="160" y="556" font-size="12" font-weight="bold" fill="#0f172a">通过全部四闸 → 进白名单：</text>
-  <text x="160" y="578" font-size="11.5" fill="#475569">许可档案会签归档（一行一条）+ baseline 表登记版本与哈希 + 每季度复核许可证条款；白名单准入即第 38 章资产库的模型闸门。</text>
-  <text x="24" y="628" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11</text>
+<text x="730.0" y="475" font-size="10" fill="#0d9488">不合格</text>
+  <text x="160" y="556" font-size="12" font-weight="bold" fill="#0f172a">4 ゲートすべて合格 → ホワイトリストへ：</text>
+  <text x="160" y="578" font-size="11.5" fill="#475569">ライセンス記録を連署してアーカイブ（1 モデル 1 行）+ baseline 表にバージョンとハッシュを登録 + 四半期ごとにライセンス条項を再確認；ホワイトリストへの准入が第 38 章資産ライブラリのモデルゲート。</text>
+  <text x="24" y="628" font-size="11" fill="#94a3b8">出典：本書 第 6 部 · スナップショット 2026-11</text>
 </svg>

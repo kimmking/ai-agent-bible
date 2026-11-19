@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 25-1 18 台工具选型决策树</title>
-  <desc>先分两层：左侧 L3 控制平面按四种流派选，右侧 L2 执行层先过许可、模型、能力三关，再按组织状态选成品 CLI 或运行时内核。</desc>
+  <title>図 25-1 18 ツールの選定決定ツリー</title>
+  <desc>まず 2 層に分ける：左は L3 制御プレーンを 4 つの流派で選び、右は L2 実行層がライセンス・モデル・能力の 3 関を通ったうえで、組織の状態に応じて完成品 CLI かランタイムカーネルを選ぶ。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
-  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 25-1　18 台工具选型决策树：先分两层，再问三个问题</text>
-  <text x="60" y="66" font-size="12" fill="#64748b">左列回答「下一步做什么、何时停」，右列回答「谁来干活」。同一条垂直线上只留一个。</text>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 25-1　18 ツールの選定決定ツリー：まず 2 層に分け、3 つの問いへ</text>
+  <text x="60" y="66" font-size="12" fill="#64748b">左列は「次に何をするか、いつ止まるか」に答え、右列は「誰が作業するか」に答える。同じ垂直ライン上には 1 つだけ残す。</text>
 
   <rect x="310" y="92" width="340" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="480" y="114" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">它替你做的，是哪一件事？</text>
-  <text x="480" y="132" font-size="11" fill="#475569" text-anchor="middle">决定节奏 · 还是出手干活</text>
+  <text x="480" y="114" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">あなたの代わりにやるのは、どの 1 つ？</text>
+  <text x="480" y="132" font-size="11" fill="#475569" text-anchor="middle">テンポを決める · それとも手を動かす</text>
 
   <path d="M480,142 L480,160" stroke="#64748b" stroke-width="1.5"/>
   <path d="M260,160 L700,160" stroke="#64748b" stroke-width="1.5"/>
@@ -16,52 +16,52 @@
   <path d="M700,160 L700,184" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="60" y="186" width="400" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="74" y="208" font-size="14" font-weight="bold" fill="#0f172a">L3 控制平面 / 循环编排层（9 台）</text>
-  <text x="74" y="228" font-size="11.5" fill="#475569">决定下一步做什么、什么时候停；决定「完成」的定义</text>
+  <text x="74" y="208" font-size="13" font-weight="bold" fill="#0f172a">L3 制御プレーン / ループオーケストレーション層（9 個）</text>
+  <text x="74" y="228" font-size="11.5" fill="#475569">次に何をするか、いつ止まるかを決め、「完成」の定義を決める</text>
 
   <rect x="500" y="186" width="400" height="56" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="514" y="208" font-size="14" font-weight="bold" fill="#0f172a">L2 Agent harness 执行层（9 台）</text>
-  <text x="514" y="228" font-size="11.5" fill="#475569">决定谁来干活、改得准不准；六台成品加三台内核</text>
+  <text x="514" y="208" font-size="14" font-weight="bold" fill="#0f172a">L2 Agent harness 実行層（9 個）</text>
+  <text x="514" y="228" font-size="11.5" fill="#475569">誰が作業するか、改修が正確かを決める。完成品 6 個＋カーネル 3 個</text>
 
   <rect x="60" y="258" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="74" y="283" font-size="12" fill="#0f172a">第 1 问：你缺的是「能跑」，还是「敢跑」？</text>
+  <text x="74" y="283" font-size="12" fill="#0f172a">第 1 問：足りないのは「動ける」か、「動かす覚悟」か？</text>
   <rect x="500" y="258" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="514" y="283" font-size="12" fill="#0f172a">第 1 关：许可 · 第 2 关：模型 · 第 3 关：能力</text>
+  <text x="514" y="283" font-size="12" fill="#0f172a">第 1 関：ライセンス · 第 2 関：モデル · 第 3 関：能力</text>
 
   <path d="M260,298 L260,316" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M700,298 L700,316" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="60" y="318" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="74" y="340" font-size="13" font-weight="bold" fill="#0f172a">最小循环派　想先跑通，别的以后再说</text>
+  <text x="74" y="340" font-size="13" font-weight="bold" fill="#0f172a">最小ループ派　まず走らせたい、他は後でいい</text>
   <text x="74" y="360" font-size="11.5" fill="#475569">ralph · ralphy · ralph-loop-agent</text>
 
   <rect x="60" y="384" width="400" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="74" y="406" font-size="13" font-weight="bold" fill="#0f172a">护栏派　怕烧钱、怕卡住不退出</text>
+  <text x="74" y="406" font-size="13" font-weight="bold" fill="#0f172a">ガードレール派　金を溶かすのが怖い、止まらないのも怖い</text>
   <text x="74" y="426" font-size="11.5" fill="#475569">ralph-claude-code · continuous-claude</text>
 
   <rect x="60" y="450" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="74" y="472" font-size="13" font-weight="bold" fill="#0f172a">并行派　要吞吐，也要互不踩踏</text>
-  <text x="74" y="492" font-size="11.5" fill="#475569">ruflo（分任务）· gastown（分地盘）</text>
+  <text x="74" y="472" font-size="13" font-weight="bold" fill="#0f172a">並行派　スループットも欲しい、互いに踏まないことも</text>
+  <text x="74" y="492" font-size="11.5" fill="#475569">ruflo（タスク分割）· gastown（縄張り分割）</text>
 
   <rect x="60" y="516" width="400" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="74" y="538" font-size="13" font-weight="bold" fill="#0f172a">默认值派　不想自己拼，先要个起点</text>
-  <text x="74" y="558" font-size="11.5" fill="#475569">deepagents（给默认值）· strands（给零件）</text>
+  <text x="74" y="538" font-size="13" font-weight="bold" fill="#0f172a">デフォルト派　自分で組みたくない、まず出発点を</text>
+  <text x="74" y="558" font-size="11.5" fill="#475569">deepagents（デフォルト一式）· strands（部品一式）</text>
 
   <rect x="500" y="318" width="400" height="70" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="514" y="340" font-size="13" font-weight="bold" fill="#0f172a">要开箱即用的成品 CLI</text>
+  <text x="514" y="340" font-size="13" font-weight="bold" fill="#0f172a">開けてすぐ使える完成品 CLI が要る</text>
   <text x="514" y="360" font-size="11.5" fill="#475569">opencode · claude-code · codex</text>
   <text x="514" y="377" font-size="11.5" fill="#475569">goose · crush · OpenHarness</text>
 
   <rect x="500" y="398" width="400" height="70" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="514" y="420" font-size="13" font-weight="bold" fill="#0f172a">要可替换、可改的运行时内核</text>
-  <text x="514" y="440" font-size="11.5" fill="#475569">DeepSeek Harness（插件化）· Pi（极简）</text>
-  <text x="514" y="457" font-size="11.5" fill="#475569">Muse Code（模型与 harness 一起训）</text>
+  <text x="514" y="420" font-size="13" font-weight="bold" fill="#0f172a">交換できて改造できるランタイムカーネルが要る</text>
+  <text x="514" y="440" font-size="11.5" fill="#475569">DeepSeek Harness（プラグイン化）· Pi（最小構成）</text>
+  <text x="514" y="457" font-size="11.5" fill="#475569">Muse Code（モデルと harness を一緒に訓練）</text>
 
   <rect x="500" y="478" width="400" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <text x="514" y="500" font-size="12.5" font-weight="bold" fill="#334155">定完再看组织状态：谁来维护插件与扩展</text>
-  <text x="514" y="520" font-size="11.5" fill="#64748b">四种状态对应四类工具，见 25.3.4</text>
+  <text x="514" y="500" font-size="12.5" font-weight="bold" fill="#334155">決めたら組織の状態：プラグインと拡張を誰が保守するか</text>
+  <text x="514" y="520" font-size="11.5" fill="#64748b">4 状態が 4 クラスのツールに対応、25.3.4 参照</text>
 
-  <text x="60" y="600" font-size="12.5" fill="#0f172a">两条铁律：跨层叠加（L3 各选一台 + L2 各选一台），同层二选一（同列只留一个）。</text>
-  <text x="60" y="622" font-size="11.5" fill="#64748b">star 与更新时间见本章两张速查表；许可为 NOASSERTION 或未标注的，商用前须法务确认。</text>
-  <text x="24" y="646" font-size="11" fill="#94a3b8">来源：本书第 4 篇 · 快照 2026-09</text>
+  <text x="60" y="600" font-size="12.5" fill="#0f172a">2 つの鉄律：層をまたいで重ねる（L3 で 1 つ + L2 で 1 つ）、同層は二択（同列には 1 つだけ）。</text>
+  <text x="60" y="622" font-size="11.5" fill="#64748b">star と更新時刻は本章の 2 枚のチートシート参照。ライセンスが NOASSERTION または未記載のものは、商用前に法務確認のこと。</text>
+  <text x="24" y="646" font-size="11" fill="#94a3b8">出典：本書 第 4 部 · スナップショット 2026-09</text>
 </svg>

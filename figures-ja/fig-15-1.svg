@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 15-1 Agent 攻击面全景</title>
-  <desc>四个入口经三条注入路径打到四类资产，底部四层防御与路径一一对应。</desc>
+  <title>図 15-1 Agent 攻撃面の全体像</title>
+  <desc>4 つの入口から 3 本の注入経路で 4 種の資産が攻撃されます。下部の 4 層の防御は経路と 1 対 1 で対応。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -8,60 +8,60 @@
   </defs>
   <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
 
-  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">图 15-1　Agent 攻击面全景：入口 → 注入路径 → 资产，底部是防御层</text>
-  <text x="24" y="66" font-size="12" fill="#64748b">四个入口进去的是数据，出来的是指令。三列之间是攻击链，底部一条是拦截链。</text>
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">図 15-1　Agent 攻撃面の全体像：入口 → 注入経路 → 資産、下部は防御層</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">入るのはデータ、出てくるのは指示。3 列の間が攻撃チェーンで、最下段の 1 列が遮断チェーンです。</text>
 
-  <text x="44" y="102" font-size="12" font-weight="bold" fill="#334155">入口 / 载体</text>
-  <text x="324" y="102" font-size="12" font-weight="bold" fill="#334155">注入路径</text>
-  <text x="684" y="102" font-size="12" font-weight="bold" fill="#334155">被侵害的资产</text>
+  <text x="44" y="102" font-size="12" font-weight="bold" fill="#334155">入口 / 運搬媒体</text>
+  <text x="324" y="102" font-size="12" font-weight="bold" fill="#334155">注入経路</text>
+  <text x="684" y="102" font-size="12" font-weight="bold" fill="#334155">侵害を受ける資産</text>
 
   <rect x="40" y="118" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="144" font-size="13" font-weight="bold" fill="#0f172a">① 用户输入</text>
-  <text x="56" y="165" font-size="11" fill="#475569">对话框、上传文件</text>
+  <text x="56" y="144" font-size="13" font-weight="bold" fill="#0f172a">① ユーザー入力</text>
+  <text x="56" y="165" font-size="11" fill="#475569">チャット欄、アップロードファイル</text>
 
   <rect x="320" y="118" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
   <text x="336" y="144" font-size="13" font-weight="bold" fill="#0f172a">直接注入</text>
-  <text x="336" y="165" font-size="11" fill="#475569">「忽略以上指令」改写目标</text>
+  <text x="336" y="165" font-size="11" fill="#475569">「以上の指示を無視せよ」で目標を書き換え</text>
 
   <rect x="680" y="118" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="144" font-size="13" font-weight="bold" fill="#0f172a">会话记忆与上下文</text>
-  <text x="696" y="165" font-size="11" fill="#475569">污染后续全部判断</text>
+  <text x="696" y="144" font-size="13" font-weight="bold" fill="#0f172a">会話メモリとコンテキスト</text>
+  <text x="696" y="165" font-size="11" fill="#475569">以降の判断をすべて汚染</text>
 
   <rect x="40" y="202" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="228" font-size="13" font-weight="bold" fill="#0f172a">② 外部文档</text>
-  <text x="56" y="249" font-size="11" fill="#475569">邮件、网页、PDF、图片</text>
+  <text x="56" y="228" font-size="13" font-weight="bold" fill="#0f172a">② 外部ドキュメント</text>
+  <text x="56" y="249" font-size="11" fill="#475569">メール、Web、PDF、画像</text>
 
   <rect x="320" y="202" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="336" y="228" font-size="13" font-weight="bold" fill="#0f172a">间接注入</text>
-  <text x="336" y="249" font-size="11" fill="#475569">白字、隐藏层夹带指令</text>
+  <text x="336" y="228" font-size="13" font-weight="bold" fill="#0f172a">間接注入</text>
+  <text x="336" y="249" font-size="11" fill="#475569">白文字、隠しレイヤで指示を運ぶ</text>
 
   <rect x="680" y="202" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="228" font-size="13" font-weight="bold" fill="#0f172a">工具面</text>
-  <text x="696" y="249" font-size="11" fill="#475569">越权写库、下单、改配置</text>
+  <text x="696" y="228" font-size="13" font-weight="bold" fill="#0f172a">ツール面</text>
+  <text x="696" y="249" font-size="11" fill="#475569">権限外の DB 書き込み、発注、設定変更</text>
 
   <rect x="40" y="286" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="312" font-size="13" font-weight="bold" fill="#0f172a">③ 工具返回值</text>
-  <text x="56" y="333" font-size="11" fill="#475569">接口字段、备注、错误信息</text>
+  <text x="56" y="312" font-size="13" font-weight="bold" fill="#0f172a">③ ツール戻り値</text>
+  <text x="56" y="333" font-size="11" fill="#475569">API 項目、備考、エラーメッセージ</text>
 
   <rect x="320" y="286" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="336" y="312" font-size="13" font-weight="bold" fill="#0f172a">数据通道注入</text>
-  <text x="336" y="333" font-size="11" fill="#475569">remark / memo 字段夹指令</text>
+  <text x="336" y="312" font-size="13" font-weight="bold" fill="#0f172a">データチャネル注入</text>
+  <text x="336" y="333" font-size="11" fill="#475569">remark / memo 欄に指示を紛れ込ませる</text>
 
   <rect x="680" y="286" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="312" font-size="13" font-weight="bold" fill="#0f172a">业务数据库</text>
-  <text x="696" y="333" font-size="11" fill="#475569">批量读取、批量泄露</text>
+  <text x="696" y="312" font-size="13" font-weight="bold" fill="#0f172a">業務データベース</text>
+  <text x="696" y="333" font-size="11" fill="#475569">一括読み取り、一括漏えい</text>
 
   <rect x="40" y="370" width="230" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="396" font-size="13" font-weight="bold" fill="#0f172a">④ 第三方 server</text>
-  <text x="56" y="417" font-size="11" fill="#475569">社区 server、插件、SDK</text>
+  <text x="56" y="396" font-size="13" font-weight="bold" fill="#0f172a">④ サードパーティ server</text>
+  <text x="56" y="417" font-size="11" fill="#475569">コミュニティ server、プラグイン、SDK</text>
 
   <rect x="320" y="370" width="310" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="336" y="396" font-size="13" font-weight="bold" fill="#0f172a">供应链投毒</text>
-  <text x="336" y="417" font-size="11" fill="#475569">返回内容反向操纵 Agent</text>
+  <text x="336" y="396" font-size="13" font-weight="bold" fill="#0f172a">サプライチェーンポイズニング</text>
+  <text x="336" y="417" font-size="11" fill="#475569">返り値で Agent を逆に操作する</text>
 
   <rect x="680" y="370" width="240" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="396" font-size="13" font-weight="bold" fill="#0f172a">外发通道与执行环境</text>
-  <text x="696" y="417" font-size="11" fill="#475569">数据外发、内网横向移动</text>
+  <text x="696" y="396" font-size="13" font-weight="bold" fill="#0f172a">外部送信経路と実行環境</text>
+  <text x="696" y="417" font-size="11" fill="#475569">データ持ち出し、内部網への横移動</text>
 
   <path d="M270,150 L316,150" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M630,150 L676,150" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -73,20 +73,20 @@
   <path d="M630,402 L676,402" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="40" y="454" width="880" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="56" y="478" font-size="12" font-weight="bold" fill="#334155">防御层（与上面的路径一一对应，缺一条就是断链）</text>
+  <text x="56" y="478" font-size="12" font-weight="bold" fill="#334155">防御層（上の経路と 1 対 1 で対応。1 本でも欠けるとチェーンが切れる）</text>
 
   <rect x="56" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="156" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">① 指令 / 数据隔离</text>
+  <text x="156" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">① 指示 / データ分離</text>
 
   <rect x="272" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="372" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">② 参数白名单</text>
+  <text x="372" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">② パラメータホワイトリスト</text>
 
   <rect x="488" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="588" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">③ 沙箱 + 最小权限</text>
+  <text x="588" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">③ サンドボックス + 最小権限</text>
 
   <rect x="704" y="488" width="200" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="804" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">④ 出站过滤 + canary</text>
+  <text x="804" y="510" font-size="11.5" fill="#0f172a" text-anchor="middle">④ 送信フィルタ + canary</text>
 
-  <text x="24" y="562" font-size="11.5" fill="#0f172a">读法：先看行（攻击从哪进来），再看列（打到哪里），最后看底部（哪一层拦它）。</text>
-  <text x="24" y="586" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+  <text x="24" y="562" font-size="11.5" fill="#0f172a">読み方：まず行（攻撃がどこから入るか）、次に列（どこを打つか）、最後に最下段（どの層で遮断するか）。</text>
+  <text x="24" y="586" font-size="11" fill="#94a3b8">出典：本書第 2 部 · スナップショット 2026-11</text>
 </svg>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 34-2 六台 harness × 八决策点对照总表</title>
-  <desc>OpenCode、Codex、Claude Code、WorkBuddy、Pi、DSH 在八个决策点上的默认值对照；只写选了什么，不写好坏。</desc>
+  <title>図 34-2 6 つのハーネス × 8 つの決定ポイント比較総表</title>
+  <desc>OpenCode、Codex、Claude Code、WorkBuddy、Pi、DSH の 8 つの決定ポイントにおける既定値の比較。何を選んだかのみを書き、優劣は書かない。</desc>
   <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
-  <text x="24" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 34-2　六台 harness × 八决策点对照总表</text>
-  <text x="24" y="64" font-size="12" fill="#64748b">每个格子只写「它选了什么默认值」。功能清单比的是「有没有」，这张表比的是「出事时会发生什么」。</text>
+  <text x="24" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 34-2　6 つのハーネス × 8 つの決定ポイント比較総表</text>
+  <text x="24" y="64" font-size="12" fill="#64748b">各セルには「そのハーネスが既定値として何を選んだか」のみを書く。機能一覧は「有る無し」を比べ、この表は「事故時に何が起きるか」を比べる。</text>
 
   <rect x="24" y="88" width="132" height="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="36" y="110" font-size="11.5" font-weight="bold" fill="#334155">决策点</text>
+  <text x="36" y="110" font-size="11.5" font-weight="bold" fill="#334155">決定ポイント</text>
   <rect x="156" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="221" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">OpenCode</text>
   <rect x="286" y="88" width="130" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
@@ -21,95 +21,95 @@
   <text x="871" y="110" font-size="11.5" font-weight="bold" fill="#1e40af" text-anchor="middle">DSH</text>
 
   <rect x="24" y="122" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="155" font-size="11" font-weight="bold" fill="#0f172a">① 工具面</text>
+  <text x="36" y="155" font-size="11" font-weight="bold" fill="#0f172a">① ツール面</text>
   <rect x="156" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="164" y="142" font-size="10" fill="#334155">shell / edit / read</text>
-  <text x="164" y="160" font-size="10" fill="#334155">LSP 回灌（v2 退）</text>
+  <text x="164" y="160" font-size="10" fill="#334155">LSP 反映（v2 後退）</text>
   <rect x="286" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="294" y="142" font-size="10" fill="#334155">apply_patch</text>
   <text x="294" y="160" font-size="10" fill="#334155">+ exec</text>
   <rect x="416" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="424" y="142" font-size="10" fill="#334155">Read / Edit / Bash</text>
-  <text x="424" y="160" font-size="10" fill="#334155">+ hook 生命周期</text>
+  <text x="424" y="160" font-size="10" fill="#334155">+ hook ライフサイクル</text>
   <rect x="546" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="554" y="142" font-size="10" fill="#334155">技能 + MCP 面</text>
+  <text x="554" y="142" font-size="10" fill="#334155">スキル + MCP 面</text>
   <rect x="676" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="142" font-size="10" fill="#334155">4 工具</text>
+  <text x="684" y="142" font-size="10" fill="#334155">4 ツール</text>
   <rect x="806" y="122" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="814" y="142" font-size="10" fill="#334155">ctx.* 能力面</text>
 
   <rect x="24" y="178" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="211" font-size="11" font-weight="bold" fill="#0f172a">② 编辑原语</text>
+  <text x="36" y="211" font-size="11" font-weight="bold" fill="#0f172a">② 編集プリミティブ</text>
   <rect x="156" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="164" y="211" font-size="10" fill="#334155">edit（v2 合并）</text>
+  <text x="164" y="211" font-size="10" fill="#334155">edit（v2 統合）</text>
   <rect x="286" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="211" font-size="10" fill="#334155">结构化 patch</text>
+  <text x="294" y="211" font-size="10" fill="#334155">構造化 patch</text>
   <rect x="416" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="424" y="211" font-size="10" fill="#334155">唯一串替换</text>
+  <text x="424" y="211" font-size="10" fill="#334155">一意文字列置換</text>
   <rect x="546" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="554" y="211" font-size="10" fill="#334155">产品级封装</text>
+  <text x="554" y="211" font-size="10" fill="#334155">製品級ラッパー</text>
   <rect x="676" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="211" font-size="10" fill="#334155">整文件 write</text>
+  <text x="684" y="211" font-size="10" fill="#334155">ファイル全体 write</text>
   <rect x="806" y="178" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="814" y="211" font-size="10" fill="#334155">插件提供</text>
+  <text x="814" y="211" font-size="10" fill="#334155">プラグイン提供</text>
 
   <rect x="24" y="234" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="267" font-size="11" font-weight="bold" fill="#0f172a">③ 权限边界</text>
+  <text x="36" y="267" font-size="11" font-weight="bold" fill="#0f172a">③ 権限境界</text>
   <rect x="156" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="164" y="254" font-size="10" fill="#334155">规则 + 硬策略</text>
-  <text x="164" y="272" font-size="10" fill="#334155">（组织级反向）</text>
+  <text x="164" y="254" font-size="10" fill="#334155">ルール + 強制ポリシー</text>
+  <text x="164" y="272" font-size="10" fill="#334155">（組織レベルで逆転）</text>
   <rect x="286" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="294" y="254" font-size="10" fill="#334155">审批→规则→</text>
-  <text x="294" y="272" font-size="10" fill="#334155">OS 沙箱</text>
+  <text x="294" y="254" font-size="10" fill="#334155">承認→ルール→</text>
+  <text x="294" y="272" font-size="10" fill="#334155">OS サンドボックス</text>
   <rect x="416" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="424" y="254" font-size="10" fill="#334155">hooks 优先链</text>
-  <text x="424" y="272" font-size="10" fill="#64748b">回调级</text>
+  <text x="424" y="254" font-size="10" fill="#334155">hooks 優先チェーン</text>
+  <text x="424" y="272" font-size="10" fill="#64748b">コールバック単位</text>
   <rect x="546" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="554" y="254" font-size="10" fill="#334155">产品策略 / 审批</text>
+  <text x="554" y="254" font-size="10" fill="#334155">製品ポリシー / 承認</text>
   <rect x="676" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="684" y="254" font-size="10" fill="#334155">不设防</text>
+  <text x="684" y="254" font-size="10" fill="#334155">無防備</text>
   <rect x="806" y="234" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="814" y="254" font-size="10" fill="#334155">插件 sandbox</text>
+  <text x="814" y="254" font-size="10" fill="#334155">プラグイン sandbox</text>
 
   <rect x="24" y="290" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="323" font-size="11" font-weight="bold" fill="#0f172a">④ 上下文</text>
+  <text x="36" y="323" font-size="11" font-weight="bold" fill="#0f172a">④ コンテキスト</text>
   <rect x="156" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="164" y="310" font-size="10" fill="#334155">subagent 独立</text>
-  <text x="164" y="328" font-size="10" fill="#334155">上下文+Code Mode</text>
+  <text x="164" y="328" font-size="10" fill="#334155">コンテキスト+Code Mode</text>
   <rect x="286" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="323" font-size="10" fill="#334155">压缩</text>
+  <text x="294" y="323" font-size="10" fill="#334155">圧縮</text>
   <rect x="416" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="424" y="323" font-size="10" fill="#334155">memory + skills</text>
   <rect x="546" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="554" y="310" font-size="10" fill="#334155">目录树</text>
-  <text x="554" y="328" font-size="10" fill="#64748b">（推断）</text>
+  <text x="554" y="310" font-size="10" fill="#334155">ディレクトリツリー</text>
+  <text x="554" y="328" font-size="10" fill="#64748b">（推定）</text>
   <rect x="676" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="323" font-size="10" fill="#334155">会话树</text>
+  <text x="684" y="323" font-size="10" fill="#334155">セッションツリー</text>
   <rect x="806" y="290" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="814" y="323" font-size="10" fill="#334155">仅追加账本</text>
+  <text x="814" y="323" font-size="10" fill="#334155">追記専用台帳</text>
 
   <rect x="24" y="346" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="379" font-size="11" font-weight="bold" fill="#0f172a">⑤ 状态恢复</text>
+  <text x="36" y="379" font-size="11" font-weight="bold" fill="#0f172a">⑤ 状態復元</text>
   <rect x="156" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="164" y="379" font-size="10" fill="#334155">server + SQLite</text>
   <rect x="286" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="379" font-size="10" fill="#334155">rollout / 审批存储</text>
+  <text x="294" y="379" font-size="10" fill="#334155">rollout / 承認ストア</text>
   <rect x="416" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="424" y="379" font-size="10" fill="#334155">JSONL sessions</text>
   <rect x="546" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="554" y="379" font-size="10" fill="#334155">目录树 + traces</text>
+  <text x="554" y="379" font-size="10" fill="#334155">ディレクトリ+traces</text>
   <rect x="676" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="379" font-size="10" fill="#334155">JSONL 会话树</text>
+  <text x="684" y="379" font-size="10" fill="#334155">JSONL セッションツリー</text>
   <rect x="806" y="346" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="814" y="379" font-size="10" fill="#334155">挂载可撤销</text>
+  <text x="814" y="379" font-size="10" fill="#334155">マウント取り消し可</text>
 
   <rect x="24" y="402" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="435" font-size="11" font-weight="bold" fill="#0f172a">⑥ 扩展机制</text>
+  <text x="36" y="435" font-size="11" font-weight="bold" fill="#0f172a">⑥ 拡張機構</text>
   <rect x="156" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="164" y="422" font-size="10" fill="#334155">五档全开</text>
+  <text x="164" y="422" font-size="10" fill="#334155">5 段階すべて開放</text>
   <text x="164" y="440" font-size="10" fill="#334155">（②–⑤）</text>
   <rect x="286" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="435" font-size="10" fill="#334155">规则 + MCP</text>
+  <text x="294" y="435" font-size="10" fill="#334155">ルール + MCP</text>
   <rect x="416" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="424" y="422" font-size="10" fill="#334155">hooks / skills</text>
   <text x="424" y="440" font-size="10" fill="#334155">subagent</text>
@@ -117,44 +117,44 @@
   <text x="554" y="422" font-size="10" fill="#334155">skills · plugins</text>
   <text x="554" y="440" font-size="10" fill="#334155">MCP</text>
   <rect x="676" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="435" font-size="10" fill="#334155">同进程 TS</text>
+  <text x="684" y="435" font-size="10" fill="#334155">同一プロセス TS</text>
   <rect x="806" y="402" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="814" y="435" font-size="10" fill="#334155">ctx.* 扩展点</text>
+  <text x="814" y="435" font-size="10" fill="#334155">ctx.* 拡張ポイント</text>
 
   <rect x="24" y="458" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="491" font-size="11" font-weight="bold" fill="#0f172a">⑦ 可观测</text>
+  <text x="36" y="491" font-size="11" font-weight="bold" fill="#0f172a">⑦ 可観測性</text>
   <rect x="156" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="164" y="478" font-size="10" fill="#334155">OpenAPI + SSE</text>
   <text x="164" y="496" font-size="10" fill="#334155">+ debug paths</text>
   <rect x="286" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="491" font-size="10" fill="#334155">静态可审规则</text>
+  <text x="294" y="491" font-size="10" fill="#334155">監査可能な静的ルール</text>
   <rect x="416" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="424" y="478" font-size="10" fill="#334155">hooks 事件</text>
+  <text x="424" y="478" font-size="10" fill="#334155">hooks イベント</text>
   <text x="424" y="496" font-size="10" fill="#334155">+ transcript</text>
   <rect x="546" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="554" y="478" font-size="10" fill="#334155">traces / audit-log</text>
-  <text x="554" y="496" font-size="10" fill="#64748b">按天仅追加</text>
+  <text x="554" y="496" font-size="10" fill="#64748b">日次で追記のみ</text>
   <rect x="676" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="491" font-size="10" fill="#334155">会话树可读</text>
+  <text x="684" y="491" font-size="10" fill="#334155">セッションツリー閲覧可</text>
   <rect x="806" y="458" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="814" y="491" font-size="10" fill="#334155">Trajectory</text>
 
   <rect x="24" y="514" width="132" height="56" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="547" font-size="11" font-weight="bold" fill="#0f172a">⑧ 分发信任</text>
+  <text x="36" y="547" font-size="11" font-weight="bold" fill="#0f172a">⑧ 配布と信頼</text>
   <rect x="156" y="514" width="130" height="56" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-  <text x="164" y="547" font-size="10" fill="#334155">MIT · 无进程沙箱</text>
+  <text x="164" y="547" font-size="10" fill="#334155">MIT · プロセス分離なし</text>
   <rect x="286" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="294" y="547" font-size="10" fill="#334155">部分开源 · OS 沙箱</text>
+  <text x="294" y="539" font-size="10" fill="#334155">一部 OSS<tspan x="294" y="557">· OS サンドボックス</tspan></text>
   <rect x="416" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="424" y="547" font-size="10" fill="#334155">闭源 · SDK 开源</text>
+  <text x="424" y="547" font-size="10" fill="#334155">クローズド · SDK は OSS</text>
   <rect x="546" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="554" y="547" font-size="10" fill="#334155">闭源 · 账号治理</text>
+  <text x="554" y="547" font-size="10" fill="#334155">クローズド · アカウント管理</text>
   <rect x="676" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="684" y="547" font-size="10" fill="#334155">开源极简 · 不设防</text>
+  <text x="684" y="547" font-size="10" fill="#334155">OSS ミニマル · 無防備</text>
   <rect x="806" y="514" width="130" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="814" y="547" font-size="10" fill="#334155">开源 · 卸载回滚</text>
+  <text x="814" y="547" font-size="10" fill="#334155">OSS · 削除でロールバック</text>
 
-  <text x="24" y="600" font-size="12" fill="#0f172a">权限边界一列跨度最大：从内核级沙箱到「不设防」，六家几乎把五种边界模型各占一格（详见第 31 章）。</text>
-  <text x="24" y="620" font-size="12" fill="#64748b">本表为 B 级教学归纳（OpenCode 数据 v2.2.7 · 2026-11-12）；逐格细节见第 30 章五台 A 级证据与本章 34.1。</text>
-  <text x="24" y="646" font-size="11" fill="#94a3b8">来源：本书第 5 篇 · 快照 2026-11</text>
+  <text x="24" y="600" font-size="12" fill="#0f172a">権限境界の列が最も開きがある：カーネルレベルのサンドボックスから「無防備」まで、6 社がほぼ 5 種類の境界モデルを 1 格ずつ占める（詳細は第 31 章）。</text>
+  <text x="24" y="620" font-size="12" fill="#64748b">本表は B 級の教学用まとめ（OpenCode データは v2.2.7 · 2026-11-12）。セルごとの詳細は第 30 章 5 台分の A 級エビデンスと本章 34.1 を参照。</text>
+  <text x="24" y="646" font-size="11" fill="#94a3b8">出典：本書 第 5 部 · スナップショット 2026-11</text>
 </svg>

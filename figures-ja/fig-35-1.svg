@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 35-1 加噪-去噪过程：从纯噪声到清晰图</title>
-  <desc>同一构图在六个噪声水平下的样子：左侧接近纯噪声，右侧清晰；上箭头为训练时的闭式加噪，下箭头为采样时的迭代去噪。</desc>
+  <title>図 35-1 ノイズ付加とデノイジングの過程：純ノイズからクリアな画像へ</title>
+  <desc>同一の構図が 6 つのノイズレベルでどう見えるか：左端はほぼ純ノイズ、右端はクリア。上矢印は学習時の閉形式ノイズ付加、下矢印はサンプリング時の反復デノイジング。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
     <marker id="art" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="430" fill="#ffffff"/>
-  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">图 35-1　加噪-去噪：同一个构图的六个噪声水平</text>
-  <text x="24" y="58" font-size="12" fill="#64748b">训练用上面的闭式加噪构造样本（不用学）；生成用下面的迭代去噪修回来（逐步、可调步数）。</text>
+  <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">図 35-1　ノイズ付加とデノイジング：同じ構図の 6 つのノイズレベル</text>
+  <text x="24" y="58" font-size="12" fill="#64748b">学習は上の閉形式ノイズ付加でサンプルを作る（学習不要）。生成は下の反復デノイジングで修復する（段階的、ステップ数は調整可）。</text>
 
   <path d="M60 84 L900 84" stroke="#d97706" stroke-width="1.5" marker-end="url(#ar)" opacity="0.9"/>
-  <text x="900" y="78" font-size="11" fill="#b45309" text-anchor="end">加噪：x_t = √ᾱ_t·x₀ + √(1−ᾱ_t)·ε　一步算出，无需迭代</text>
+  <text x="900" y="78" font-size="11" fill="#b45309" text-anchor="end">ノイズ付加：x_t = √ᾱ_t·x₀ + √(1−ᾱ_t)·ε　1 ステップで算出、反復不要</text>
 
 <g>
 <rect x="60" y="104" width="120" height="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
@@ -417,7 +417,7 @@
 <rect x="174" y="218" width="6" height="6" fill="rgb(93,88,140)"/>
 <rect x="60" y="104" width="120" height="120" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 </g>
-<text x="120.0" y="246" font-size="12" fill="#475569" text-anchor="middle">x_T　纯噪声</text>
+<text x="120.0" y="246" font-size="12" fill="#475569" text-anchor="middle">x_T　純ノイズ</text>
 <g>
 <rect x="204" y="104" width="120" height="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="204" y="104" width="6" height="6" fill="rgb(153,204,193)"/>
@@ -2442,16 +2442,16 @@
 <rect x="894" y="218" width="6" height="6" fill="rgb(241,245,249)"/>
 <rect x="780" y="104" width="120" height="120" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 </g>
-<text x="840.0" y="246" font-size="12" fill="#475569" text-anchor="middle">x_0　清晰</text>
+<text x="840.0" y="246" font-size="12" fill="#475569" text-anchor="middle">x_0　クリア</text>
 
   <path d="M900 264 L60 264" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arb)"/>
-  <text x="60" y="282" font-size="11" fill="#2563eb">去噪：从 x_T 出发，每步只修一点，steps 决定走几格　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　步数用尽 ≠ 画面可用，验收要靠外部门禁</text>
+  <text x="60" y="282" font-size="11" fill="#2563eb">デノイジング：x_T から出発し、各ステップで少しずつ修復。steps が進む分を決める　　　　　　ステップ数を使い切っても ≠ 画面が使える。検収は外部ゲートで</text>
 
   <rect x="24" y="300" width="912" height="6" fill="none"/>
   <rect x="24" y="334" width="912" height="66" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="44" y="358" font-size="12" font-weight="bold" fill="#0f172a">三句读图话</text>
-  <text x="150" y="358" font-size="12" fill="#475569">① 迭代是必要的：4 步只有轮廓，细节要走到 20 步以后才稳定。</text>
-  <text x="150" y="378" font-size="12" fill="#475569">② 收益递减：20→25 的改善远小于 4→10，这是采样器与步数优化的动机。</text>
-  <text x="150" y="398" font-size="12" fill="#475569">③ 这是教学示意条，不是真实出图；真实结果还受模型、采样器与 CFG 共同影响。</text>
-  <text x="24" y="416" font-size="11" fill="#94a3b8">来源：本书第 6 篇 · 快照 2026-11</text>
+  <text x="44" y="358" font-size="12" font-weight="bold" fill="#0f172a">図の読み方 3 句</text>
+  <text x="150" y="358" font-size="12" fill="#475569">① 反復は必要：4 ステップでは輪郭のみ、細部は 20 ステップ以降に安定する。</text>
+  <text x="150" y="378" font-size="12" fill="#475569">② 収穫逓減：20→25 の改善は 4→10 よりはるかに小さい。これがサンプラーとステップ数最適化の動機。</text>
+  <text x="150" y="398" font-size="12" fill="#475569">③ これは教学用の模式図であり実際の出力ではない。実際の結果はモデル・サンプラー・CFG の組み合わせに左右される。</text>
+  <text x="24" y="416" font-size="11" fill="#94a3b8">出典：本書 第 6 部 · スナップショット 2026-11</text>
 </svg>

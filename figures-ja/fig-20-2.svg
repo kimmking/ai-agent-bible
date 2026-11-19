@@ -1,55 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 20-2 调查助手证据链流</title>
-  <desc>调查请求经证据收集、关联归因、报告生成三段；置信不足或高风险走人工复核，全程留痕写入调查档案。</desc>
+  <title>図 20-2 調査アシスタントのエビデンスチェーンフロー</title>
+  <desc>調査リクエストはエビデンス収集、関連帰因、レポート生成の 3 段を経ます。信頼度不足または高リスクは人間レビューへ。全工程が監査証跡として調査ファイルに書き込まれます。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
-  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 20-2　调查助手证据链流：证据收集 → 归因 → 报告，全程留痕</text>
-  <text x="60" y="64" font-size="12" fill="#64748b">三段式每一步都写入调查档案；报告中的每个结论都挂证据 ID，复核结论回流案例库。</text>
+  <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 20-2　調査アシスタントのエビデンスチェーンフロー：収集 → 帰因 → レポート、全ステップで証跡</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">3 段式の各ステップは調査ファイルに書き込まれ、レポートの各結論にはエビデンス ID が付き、レビュー結論は案例ライブラリへ還流します。</text>
 
   <rect x="60" y="130" width="130" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="76" y="158" font-size="14" font-weight="bold" fill="#0f172a">调查请求</text>
-  <text x="76" y="182" font-size="11.5" fill="#475569">可疑交易 / 告警</text>
-  <text x="76" y="200" font-size="11.5" fill="#475569">单笔或批量</text>
+  <text x="76" y="158" font-size="14" font-weight="bold" fill="#0f172a">調査リクエスト</text>
+  <text x="76" y="182" font-size="11.5" fill="#475569">不審取引 / アラート</text>
+  <text x="76" y="200" font-size="11.5" fill="#475569">1 件または一括</text>
 
   <rect x="230" y="130" width="190" height="110" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="246" y="158" font-size="14" font-weight="bold" fill="#0f172a">① 证据收集</text>
-  <text x="246" y="182" font-size="11.5" fill="#475569">账户信息 · 近期流水</text>
-  <text x="246" y="200" font-size="11.5" fill="#475569">图谱邻居：同设备账户</text>
-  <text x="246" y="218" font-size="11.5" fill="#475569">历史判例（RAG 检索）</text>
+  <text x="246" y="158" font-size="14" font-weight="bold" fill="#0f172a">① エビデンス収集</text>
+  <text x="246" y="182" font-size="11.5" fill="#475569">口座情報 · 直近の取引履歴</text>
+  <text x="246" y="200" font-size="11.5" fill="#475569">グラフ近傍：同デバイスの口座</text>
+  <text x="246" y="218" font-size="11.5" fill="#475569">過去判例（RAG 検索）</text>
 
   <rect x="460" y="130" width="190" height="110" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="476" y="158" font-size="14" font-weight="bold" fill="#0f172a">② 关联归因</text>
-  <text x="476" y="182" font-size="11.5" fill="#475569">规则匹配：R-xxx</text>
-  <text x="476" y="200" font-size="11.5" fill="#475569">图谱路径：G-xx</text>
-  <text x="476" y="218" font-size="11.5" fill="#475569">推理判定 + 置信度</text>
+  <text x="476" y="158" font-size="14" font-weight="bold" fill="#0f172a">② 関連帰因</text>
+  <text x="476" y="182" font-size="11.5" fill="#475569">ルールマッチ：R-xxx</text>
+  <text x="476" y="200" font-size="11.5" fill="#475569">グラフパス：G-xx</text>
+  <text x="476" y="218" font-size="11.5" fill="#475569">推論判定 + 信頼度</text>
 
   <rect x="690" y="130" width="210" height="110" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="706" y="158" font-size="14" font-weight="bold" fill="#0f172a">③ 报告生成</text>
-  <text x="706" y="182" font-size="11.5" fill="#92400e">结论 + 依据 + 置信度</text>
-  <text x="706" y="200" font-size="11.5" fill="#92400e">每条结论挂证据 ID</text>
-  <text x="706" y="218" font-size="11.5" fill="#92400e">只写「命中规则 R-xxx」</text>
+  <text x="706" y="158" font-size="14" font-weight="bold" fill="#0f172a">③ レポート生成</text>
+  <text x="706" y="182" font-size="11.5" fill="#92400e">結論 + 根拠 + 信頼度</text>
+  <text x="706" y="200" font-size="11.5" fill="#92400e">各結論にエビデンス ID</text>
+  <text x="706" y="218" font-size="11.5" fill="#92400e">「ルール R-xxx にヒット」と記載</text>
 
   <path d="M190,185 L226,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M420,185 L456,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M650,185 L686,185" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="690" y="280" width="210" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="706" y="306" font-size="14" font-weight="bold" fill="#0f172a">人工复核出口</text>
-  <text x="706" y="330" font-size="11.5" fill="#991b1b">置信不足 / 高风险升级</text>
-  <text x="706" y="348" font-size="11.5" fill="#991b1b">复核结论回流案例库</text>
+  <text x="706" y="306" font-size="14" font-weight="bold" fill="#0f172a">人間レビュー出口</text>
+  <text x="706" y="330" font-size="11.5" fill="#991b1b">信頼度不足 / 高リスクで昇格</text>
+  <text x="706" y="348" font-size="11.5" fill="#991b1b">レビュー結論は案例ライブラリへ</text>
   <path d="M795,240 L795,276" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="60" y="390" width="840" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="80" y="418" font-size="14" font-weight="bold" fill="#0f172a">全程留痕：每一步写入调查档案</text>
-  <text x="80" y="440" font-size="12" fill="#5b21b6">输入 · 工具调用 · 中间结论 · 产出物，均以调查工单号串联，可回放、可审计</text>
+  <text x="80" y="418" font-size="14" font-weight="bold" fill="#0f172a">全工程の監査証跡：各ステップを調査ファイルへ記録</text>
+  <text x="80" y="440" font-size="12" fill="#5b21b6">入力 · ツール呼び出し · 中間結論 · 成果物。すべて調査チケット番号で連結、再生可能・監査可能</text>
 
   <path d="M325,240 L325,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
   <path d="M555,240 L555,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
   <path d="M795,360 L795,386" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
 
-  <text x="24" y="486" font-size="11" fill="#94a3b8">来源：本书第 3 篇 · 快照 2026-11</text>
+  <text x="24" y="486" font-size="11" fill="#94a3b8">出典：本書第 3 部 · スナップショット 2026-11</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 16-1 路由门控分流</title>
-  <desc>入口经轻量分类器与门控闸分流到三档模型，第四格是永远存在的兜底。</desc>
+  <title>図 16-1 ルーティングのゲーティング分流</title>
+  <desc>入口は軽量分類器とゲーティングで 3 段階のモデルへ分流され、4 つ目の枠は常に存在するフォールバックです。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -8,24 +8,24 @@
   </defs>
   <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
 
-  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">图 16-1　路由门控分流：入口 → 分类器 → 门控 → 三档模型 + 兜底</text>
-  <text x="24" y="66" font-size="12" fill="#64748b">门控不选模型，它决定「够不够格、不行怎么办」。兜底那一格永远存在。</text>
+  <text x="24" y="42" font-size="19" font-weight="bold" fill="#0f172a">図 16-1　ルーティングのゲーティング分流：入口 → 分類器 → ゲート → 3 段階のモデル + フォールバック</text>
+  <text x="24" y="66" font-size="12" fill="#64748b">ゲートはモデルを選ばず、「資格があるか、ダメならどうするか」を決めます。フォールバックの枠は常に存在します。</text>
 
   <rect x="380" y="96" width="200" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="480" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">统一入口</text>
-  <text x="480" y="140" font-size="11" fill="#475569" text-anchor="middle">全部用户请求</text>
+  <text x="480" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">統一入口</text>
+  <text x="480" y="140" font-size="11" fill="#475569" text-anchor="middle">全ユーザーリクエスト</text>
 
   <path d="M480,150 L480,172" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="300" y="176" width="360" height="72" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="480" y="202" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">分类器（tiny 级）</text>
-  <text x="480" y="222" font-size="11" fill="#475569" text-anchor="middle">输出：意图 + 难度 + 置信度</text>
-  <text x="480" y="239" font-size="11" fill="#64748b" text-anchor="middle">延迟 &lt; 10 ms，不用旗舰做路由</text>
+  <text x="480" y="202" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">分類器（tiny クラス）</text>
+  <text x="480" y="222" font-size="11" fill="#475569" text-anchor="middle">出力：意図 + 難易度 + 信頼度</text>
+  <text x="480" y="239" font-size="11" fill="#64748b" text-anchor="middle">レイテンシ &lt; 10 ms。ルーティングにフラッグシップは使わない</text>
 
   <path d="M480,248 L480,270" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="40" y="274" width="880" height="46" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="480" y="302" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">门控：置信 ≥ 0.6 才路由 · 敏感意图强制旗舰 · 路由目标禁止指向自己（max_hop ≤ 2）</text>
+  <text x="480" y="302" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">ゲート：信頼度 ≥ 0.6 のみルーティング · 敏感意図はフラッグシップ強制 · ルーティング先は自分を禁止（max_hop ≤ 2）</text>
 
   <path d="M140,320 L140,344" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M370,320 L370,344" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -33,30 +33,30 @@
   <path d="M825,320 L825,344" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="40" y="348" width="200" height="92" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="56" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">小模型 7B</text>
-  <text x="56" y="394" font-size="11" fill="#475569">意图明确、难度 trivial</text>
-  <text x="56" y="412" font-size="11" fill="#475569">0.002 美元 · 120 ms</text>
-  <text x="56" y="430" font-size="11" fill="#64748b">查询、客服、改写</text>
+  <text x="56" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">小モデル 7B</text>
+  <text x="56" y="394" font-size="11" fill="#475569">意図明確、難易度 trivial</text>
+  <text x="56" y="412" font-size="11" fill="#475569">0.002 米ドル · 120 ms</text>
+  <text x="56" y="430" font-size="11" fill="#64748b">照会、応対、リライト</text>
 
   <rect x="270" y="348" width="200" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="286" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">旗舰</text>
-  <text x="286" y="394" font-size="11" fill="#475569">难度 hard 或敏感意图</text>
-  <text x="286" y="412" font-size="11" fill="#475569">0.060 美元 · 900 ms</text>
-  <text x="286" y="430" font-size="11" fill="#64748b">理财建议、条款解读</text>
+  <text x="286" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">フラッグシップ</text>
+  <text x="286" y="394" font-size="11" fill="#475569">難易度 hard または敏感意図</text>
+  <text x="286" y="412" font-size="11" fill="#475569">0.060 米ドル · 900 ms</text>
+  <text x="286" y="430" font-size="11" fill="#64748b">資産運用アドバイス、条項の解説</text>
 
   <rect x="500" y="348" width="200" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="516" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">推理 + 投票</text>
-  <text x="516" y="394" font-size="11" fill="#475569">违规定性、差错核算</text>
-  <text x="516" y="412" font-size="11" fill="#475569">预算 6,000 · vote@3</text>
-  <text x="516" y="430" font-size="11" fill="#64748b">一致性 &lt; 0.8 转人工</text>
+  <text x="516" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">推論 + 投票</text>
+  <text x="516" y="394" font-size="11" fill="#475569">違反の判定、誤差の精算</text>
+  <text x="516" y="412" font-size="11" fill="#475569">予算 6,000 · vote@3</text>
+  <text x="516" y="430" font-size="11" fill="#64748b">一致性 &lt; 0.8 は人間へ引き継ぎ</text>
 
   <rect x="730" y="348" width="190" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="746" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">兜底</text>
-  <text x="746" y="394" font-size="11" fill="#475569">旗舰失败 / 分类异常</text>
-  <text x="746" y="412" font-size="11" fill="#475569">降级：旗舰 → 小模型</text>
-  <text x="746" y="430" font-size="11" fill="#64748b">不把错误抛给用户</text>
+  <text x="746" y="374" font-size="13.5" font-weight="bold" fill="#0f172a">フォールバック</text>
+  <text x="746" y="394" font-size="11" fill="#475569">フラッグシップ失敗 / 分類異常</text>
+  <text x="746" y="412" font-size="11" fill="#475569">降格：フラッグシップ→小モデル</text>
+  <text x="746" y="430" font-size="11" fill="#64748b">エラーをユーザーへ投げない</text>
 
-  <text x="24" y="474" font-size="12" fill="#0f172a">读法：门控是横切所有分支的一条闸——置信不足转人，敏感问题绝不落弱模型。</text>
-  <text x="24" y="496" font-size="12" fill="#0f172a">验收口径：路由准确率 0.96 · 延迟 8 ms · 转人率 5%（2026-11 快照，教学口径）。</text>
-  <text x="24" y="532" font-size="11" fill="#94a3b8">来源：本书第 2 篇 · 快照 2026-11</text>
+  <text x="24" y="474" font-size="12" fill="#0f172a">読み方：ゲートは全分岐を横断する 1 本の関——信頼度不足は人間へ、敏感な質問は決して弱いモデルへ落とさない。</text>
+  <text x="24" y="496" font-size="12" fill="#0f172a">検収基準：ルーティング精度 0.96 · レイテンシ 8 ms · エスカレーション率 5%（2026-11 スナップショット、教学用の数値）。</text>
+  <text x="24" y="532" font-size="11" fill="#94a3b8">出典：本書第 2 部 · スナップショット 2026-11</text>
 </svg>
