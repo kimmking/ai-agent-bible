@@ -70,13 +70,13 @@ Superpowers 的做法是在会话生命周期的三个位置同时下钩子，�
 配置本身很短，短到容易被跳过——而这恰好是本节的重点。
 
 ```json
-// finbot/.claude/hooks/hooks.json（命令以官方文档为准）
+// finbot/.claude/hooks/hooks.json（命令以官方文档为准；run-hook 为跨平台入口写法，各平台脚本后缀不同）
 {
   "matcher": "startup|clear|compact",
   "hooks": [
     {
       "type": "command",
-      "command": "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd session-start",
+      "command": "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook session-start",
       "async": false
     }
   ]
@@ -89,7 +89,7 @@ Superpowers 的做法是在会话生命周期的三个位置同时下钩子，�
 
 验证通过后，可以拿一个真任务试拦截。材料里的三次拦截记录很典型：
 
-```
+```text
 claude › "This is just a simple question."
 rule   › Questions are tasks. Check for skills.                    ✗
 claude › "I need more context first."
@@ -169,7 +169,7 @@ Common Rationalizations
 |---|---|---|
 | hook 注入成功率 | 应恒为 100% | 自己可测 |
 | 跳过技能直接改生产代码 | 0 次 | 自己可测 |
-| TDD 触发率 | 消融实验 8/10 → 5/10 | 作者自测，样本极小 |
+| TDD 触发率 | 消融实验：有纪律时 8/10；去掉纪律后 5/10 | 作者自测，样本极小 |
 | 速度提升倍数 | — | 官方自述，本团队未独立复现 |
 
 ## 22.2 流水线：把一次交付做成可回归的产线
@@ -182,7 +182,7 @@ Common Rationalizations
 
 材料里的教学示意是一条极常见的曲线：
 
-```
+```text
 dev-a › 给定投计划加个推荐
 claude › 边问边写 40 分钟，需求漂移 3 次
 ctx    › 68% → compact 触发 → 早期决定丢失
@@ -197,7 +197,7 @@ review › 自己写自己评，只看得到刚写的那段
 
 ### 22.2.2 14 个技能，四组分工
 
-Superpowers v6.x 的技能是 14 个，不是网上流传的 20 个（那混淆了中文 fork）。四组分工：
+Superpowers 的技能，2026-09-14 实测 14 个，v6.3.0（09-21）起 15 个；2026-11 复核最新 v7.0.2（见附录 D），不是网上流传的 20 个（那混淆了中文 fork）。四组分工：
 
 | 组 | 技能 | 关键约束 |
 |---|---|---|
@@ -225,7 +225,7 @@ Superpowers v6.x 的技能是 14 个，不是网上流传的 20 个（那混淆�
 
 任务报告用四值状态协议，缺一不可：
 
-```
+```text
 DONE                 完成，可进下一任务
 DONE_WITH_CONCERNS   完成但有保留（附清单）
 NEEDS_CONTEXT        信息不足，需要补上下文
@@ -266,7 +266,7 @@ task-4  PENDING
 
 只有四类事该停下来问人：不可逆或破坏性操作、安全敏感、工作树外的副作用（merge / push / publish）、计划彻底坏掉。其余一律自裁决，并留一条记录：
 
-```
+```text
 Ruling: 采用中台字段命名 — 理由：减少一次映射 — 代价：改名 3 处
 ```
 
@@ -397,7 +397,7 @@ $ cp $TMPDIR/*.json state/ && git commit -m "chore: state" && git push
 
 六条杠杆可以当作验收清单：可调度（触发器写在配置里，不写在某人的待办清单里）、可隔离（worktree 里试，拒绝即丢弃）、可验证（maker / checker 分离）、可接续（`STATE.md` 跨运行）、可审计（运行日志落盘）、可升级（超限明确交给一个人，不是静默失败）。
 
-材料里的就绪度工具 `loop-audit` 把这几条做成了分数：`Loop Ready: 58 / 100 · L1`，若「有 STATE、有 verifier、有人工升级路径」但「无 deny-list、无成本上限、无运行日志」，就停在这个分档上，还不具备修复能力。这个工具会直接以退出码 2 阻断 CI，所以可以当门禁用（工具版本与维度会变，2026-09 快照）。
+材料里的就绪度工具 `loop-audit`（示意工具）把这几条做成了分数：`Loop Ready: 58 / 100 · L1`，若「有 STATE、有 verifier、有人工升级路径」但「无 deny-list、无成本上限、无运行日志」，就停在这个分档上，还不具备修复能力。这个工具会直接以退出码 2 阻断 CI，所以可以当门禁用（工具版本与维度会变，2026-09 快照）。
 
 ### 22.3.8 不是什么都该循环
 
@@ -413,7 +413,7 @@ $ cp $TMPDIR/*.json state/ && git commit -m "chore: state" && git push
 
 材料里的日志片段是一个标准事故样本：
 
-```
+```text
 03:14:02 › CI 失败 → 派发 maker 修复
 03:16:41 › 测试仍红 → 再派发一个 maker
 03:21:08 › 测试仍红 → 换个思路再试
@@ -476,7 +476,7 @@ $ cp $TMPDIR/*.json state/ && git commit -m "chore: state" && git push
 ### 22.4.5 禁改清单要机械强制，不要靠恳求
 
 ```yaml
-# gate.yaml
+# gate.yaml（示意配置）
 deny:
   - "src/showcase/**"      # 对外展示层，改坏直接影响观感
   - "docs/primitives/**"   # 核心原语文档，是团队共识
@@ -525,13 +525,13 @@ on_violation: reject       # 不是警告，是直接拒绝
 
 绝大多数团队应停在第三档，且第三档里的「自动合并」也只应放开给低危改动。第四档只适合极少数成熟场景。
 
-最后一条提醒关于选型口径：**star 数不是成熟度**。一万 star 级的 loop 工具链，方法论与 CLI 文档都真，但统一入口仍是早期版本、部分子包在包管理器上装不到；十二万 star 级的命令行 agent，契约稳定、沙箱分档、官方 CI 集成齐全，最适合当教学载体；二十一万 star 级的插件内核，思想很漂亮，但发布版仍是 preview。看到大 star 就把它写进生产依赖，教程会先于它过期。选型三问：命令行契约稳不稳？非交互能不能跑？有没有官方 CI 集成？三问全过再进生产（star 与版本为 2026-09 快照，引用前请复核）。
+最后一条提醒关于选型口径：**star 数不是成熟度**。一万 star 级的 loop 工具链（ralph-claude-code、strands 一档），方法论与 CLI 文档都真，但统一入口仍是早期版本、部分子包在包管理器上装不到；十二万 star 级的命令行 agent，契约稳定、沙箱分档、官方 CI 集成齐全，最适合当教学载体；23.7 万 star 级的 DeepSeek Harness，思想很漂亮，但发布版仍是 preview。看到大 star 就把它写进生产依赖，教程会先于它过期。选型三问：命令行契约稳不稳？非交互能不能跑？有没有官方 CI 集成？三问全过再进生产（star 与版本为 2026-09 快照，引用前请复核）。
 
 ## 22.5 四讲作为一把尺子
 
 先给判断：**这四讲不是四个产品，是一组判据。后面二十九讲讲的每个工具，都可以用它们量一遍。**
 
-![图 22-1 方法论四段：纪律 → 计划 → 执行 → 门控](../figures/fig-22-1.svg)
+![图 22-1 方法论四段：纪律 → 计划 → 执行 → 门控](../../figures/fig-22-1.svg)
 
 四讲的分工可以压成一张表：
 

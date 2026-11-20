@@ -25,7 +25,7 @@ LoopX 的定位由此而来：它是跑在你现有 Agent 之上的**控制平�
 
 这四层的分法不是按「模块大小」，是按**变更频率**：Kernel 里的东西几年不变（目标、待办、配额的概念），Capability 几个月变一次（有哪些能力），Provider 几天变一次（接哪个系统），Extension 随时装随时卸。变更频率不同的东西不该放同一层——这是所有可持续架构的共同点。
 
-![图 23-1 LoopX 四层架构](../figures/fig-23-1.svg)
+![图 23-1 LoopX 四层架构](../../figures/fig-23-1.svg)
 
 一个具体的判断：**很多人把「记忆」当成 Kernel。** 不是。记忆（mem0、letta 那一类，见第 26 章）解决「跨 run 记住什么」，Kernel 解决「当前这个目标推进到哪一步」。前者是知识，后者是账本。混在一起的后果是：你要回答「这个切片验证过了吗」时，得去翻一堆语义记忆。
 
@@ -33,7 +33,7 @@ LoopX 的定位由此而来：它是跑在你现有 Agent 之上的**控制平�
 
 这是整章最需要记住的一张图。
 
-```
+```text
 执行路径：Agent ──▶ Capability ──▶ Provider
 控制路径：Provider readback ──▶ Capability transition ──▶ Kernel
 ```
@@ -132,7 +132,7 @@ $ loopx quota spend-slot    # ⑤ 计入已验证切片
 
 第 ② 步括号里那句「带租约」是整套机制里最不起眼、也最关键的一处。租约（lease）意味着领任务不是「标记为已领取」，而是「在一段时间内独占」。租约到期没续，别人可以领走——**它用时间上界解决了一个分布式系统问题：进程崩溃后，锁不会永久卡住。** 没有租约的实现，一次崩溃就会留下一个永久 in-progress 的任务，谁也不敢碰。
 
-![图 23-2 五步 tick 时序](../figures/fig-23-2.svg)
+![图 23-2 五步 tick 时序](../../figures/fig-23-2.svg)
 
 ### 23.2.3 为什么是五个命令，而不是一个 API
 
@@ -150,7 +150,7 @@ $ loopx quota spend-slot    # ⑤ 计入已验证切片
 
 把上面的东西拼起来，一条 tick 的形状是：
 
-```
+```text
 [确定性] should-run ──▶ deny ──▶ 安静退出（不烧钱、不刷屏）
                     └─ allow ─▶ claim（写 lease: owner + ttl）
                                   └─▶ [模型] 执行有界切片（Agent → Capability → Provider）
@@ -183,7 +183,7 @@ $ loopx quota spend-slot    # ⑤ 计入已验证切片
 
 这是三态里最容易被做坏的一处，也是投入产出比最高的一处。
 
-```
+```text
 ✗ BAD  状态：等待负责人
         → 没人知道该怎么处理，变成死阻塞
 
@@ -251,7 +251,7 @@ status: running
 
 多 Agent 的第二类事故是互相踩。LoopX 的做法是给每个 agent 一条独立的 lane（泳道），角色分工是 proposer → executor → evaluator：
 
-```
+```text
 proposer  提出假设      ──▶ 写回 evidence + 交接说明
 executor  跑有界切片    ──▶ 写回 evidence + 下一 todo
 evaluator 验证 + 晋级   ──▶ 无需用户 gate 则自动推进

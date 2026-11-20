@@ -17,7 +17,7 @@
 <rect x="506" y="122" width="260" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="520" y="142" font-size="11" font-weight="bold" fill="#334155">解决什么</text>
 <text x="520" y="160" font-size="11.5" fill="#475569">潜空间这笔账：1024² → 128²</text>
-<text x="520" y="178" font-size="11.5" fill="#475569">潜变量，算力差约 64×，</text>
+<text x="520" y="178" font-size="11.5" fill="#475569">潜变量，算力差约 48×，</text>
 <text x="520" y="196" font-size="11.5" fill="#475569">消费卡第一次跑得动</text>
 <rect x="782" y="122" width="154" height="78" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
 <text x="794" y="142" font-size="11" font-weight="bold" fill="#78350f">代价</text>
@@ -65,7 +65,7 @@
 <rect x="190" y="404" width="300" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="204" y="424" font-size="11" font-weight="bold" fill="#334155">结构</text>
 <text x="204" y="442" font-size="11.5" fill="#475569">3D VAE 同时压缩空间与时间</text>
-<text x="204" y="460" font-size="11.5" fill="#475569">+ 时空注意力；帧数常限 8n+1</text>
+<text x="204" y="460" font-size="11.5" fill="#475569">+ 时空注意力；帧数常限 4n+1 / 8n+1（按 VAE）</text>
 <rect x="506" y="404" width="260" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="520" y="424" font-size="11" font-weight="bold" fill="#334155">解决什么</text>
 <text x="520" y="442" font-size="11.5" fill="#475569">加时间维：帧间一致性建模，</text>

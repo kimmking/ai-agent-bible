@@ -40,7 +40,7 @@
 
 四种常用拓扑，先用一张图同页对照，再逐个讲适用面：
 
-![图 7-1 四种多体拓扑对照](../figures/fig-7-1.svg)
+![图 7-1 四种多体拓扑对照](../../figures/fig-7-1.svg)
 
 ### 7.2.1 主管-工人（Manager-Worker）
 
@@ -54,7 +54,7 @@
 # orchestrate.py —— 主管-工人最小骨架
 def run(task):
     plan = manager.decompose(task)          # 拆：可验收的子任务清单
-    results = [worker.run(p, timeout=8000)  # 并发：独立子任务同时跑
+    results = [worker.run(p, timeout=8000)  # 示意：逐个执行；真实并发用 asyncio.gather / 线程池（见第 8 章）
                for p in plan]
     report = manager.aggregate(results)     # 聚：汇总工件
     return reviewer.check(report)           # 审：复核后交付
