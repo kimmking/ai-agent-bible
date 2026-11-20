@@ -13,6 +13,7 @@
 - **英文版**：`manuscript-en/`（44 文件）+ `figures-en/`（60 SVG）→ `build/AI-Agent-Principles-and-Practice.en.html` · `.en.pdf`（648 页 / 8+51 书签）· 合并版 `-merged.en.md`（`python3 build/gen_book_multi.py --lang en [--pdf]` 可重建）
 - **日文版**：`manuscript-ja/`（44 文件）+ `figures-ja/`（60 SVG）→ `build/AI-Agent-Principles-and-Practice.ja.html` · `.ja.pdf`（631 页 / 7+48 书签）· 合并版 `-merged.ja.md`（`python3 build/gen_book_multi.py --lang ja [--pdf]` 可重建）
 - 翻译术语表：`build/translation-glossary-en.md` / `-ja.md`
+- **全书内容结构图**：完整版 `build/map.html`（每章一张 h2/h3 结构图 + 全书总图 + 三条阅读路线）· 概括版 `build/map-brief.html`（一屏六篇 · 每章一句核心结论）· 生成器 `build/gen_map.py`（标题结构自动提取，重跑 `python3 build/gen_map.py`）
 
 ## 材料来源
 

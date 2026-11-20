@@ -94,7 +94,8 @@ One iron law on the ingestion side: **knowledge-base quality outranks every algo
 
 An embedding model turns text into vectors; retrieval is nearest-neighbor search. Three selection criteria, each expanded one level:
 
-- **Language match**: mixed Chinese-English corpora take a multilingual model (the courseware case uses bge-m3); purely Chinese scenarios do not need to force one. The test is direct: take 50 real business questions and 50 document passages, and manually confirm whether the top-5 vector-recalled results are relevant—this spot-check of 100 samples is more convincing than any benchmark score.
+- **Language match**: mixed Chinese-English corpora take a multilingual model (the courseware case uses bge-m3); purely Chinese scenarios do not need to force one.
+  The test is direct: take 50 real business questions and 50 document passages, and manually confirm whether the top-5 vector-recalled results are relevant—this spot-check of 100 samples is more convincing than any benchmark score.
 - **Dimension and cost**: higher dimensions mean finer semantics, and storage and compute costs rise in step. Below tens of millions of passages, the quality gain from dimensions usually outweighs the cost delta; at hundreds of millions and above, start doing the math.
 - **Recall quality is measurable**: swapping embedding models requires running the same evaluation set for comparison (Section 9.5); never swap on feel. Once the embedding model changes, every vector in the base must be recomputed—an expensive change—so the evidence before changing must be solid.
 

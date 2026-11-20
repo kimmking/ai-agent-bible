@@ -58,8 +58,8 @@
 | crewAI | MIT | 58,067 | Roles are an organizational metaphor, not a control mechanism |
 | OpenHands | MIT | 86,132 | The platform solves "what it can do"; the control plane solves "whether you dare run it" |
 | autogen | CC-BY-4.0 | 60,795 | A high star count does not mean still alive — check the last update date |
-| langchain | to be rechecked | 145,612 | The widest abstraction layer, with the fullest ecosystem |
-| adk-python | to be rechecked | 21,400 | The official agent development kit |
+| langchain | MIT | 145,612 | The widest abstraction layer, with the fullest ecosystem |
+| adk-python | Apache-2.0 | 21,400 | The official agent development kit |
 
 ## Method layer / control plane additions — cross-cutting L2 / L3, not part of the five layers
 

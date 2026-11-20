@@ -66,7 +66,7 @@
 4. spec-kit がサポートするアシスタントの数（02:169「30 余り」）；
 5. inngest / restate のライセンス（書稿は NOASSERTION）；
 6. LangGraph：1.0 は LTS（2026-12 までサポート）、1.2.x が現行ライン——第 4 部の第 27 章で引用する際は、この口径を添えることを推奨。
-7. langchain / adk-python のライセンス（付録 B の新規行。本文に記録はなく、リポジトリの LICENSE を正とする）。
+7. ~~langchain / adk-python のライセンス~~ 解決（2026-11-21 にオンライン再検証）：langchain = MIT、adk-python（google/adk-python）= Apache-2.0。付録 B に反映済み。
 
 ## エビデンス採取と引用の規律
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AI Agent 原理与实践 · 概括版结构图</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#04070F,#0A1226 45%,#0C1730 80%,#060B18);
+ color:#F1F5F9;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.6}
+main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:64px 0 28px;text-align:center}
+.hero .kick{letter-spacing:.5em;color:#22D3EE;font-size:14px}
+.hero h1{font-size:44px;margin:14px 0 8px;letter-spacing:.04em;
+ background:linear-gradient(180deg,#F8FAFC,#93C5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#94A3B8;font-size:16px}
+.hero .line{width:min(560px,80%%);height:1.5px;margin:22px auto;background:linear-gradient(90deg,transparent,#22D3EE,#818CF8,transparent)}
+.hero .meta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .meta span{border:1px solid #23406b;border-radius:16px;padding:6px 16px;font-size:13px;color:#BAE6FD;background:#0B1730}
+.motto{margin:26px auto 0;text-align:center;font-size:19px;font-weight:700;color:#E0F2FE}
+.motto b{color:#22D3EE}
+h2.sec{margin:64px 0 6px;font-size:24px;color:#DBEAFE;border-left:4px solid #22D3EE;padding-left:14px}
+p.secd{color:#7C8DB0;margin:0 0 18px;font-size:13.5px}
+.overview .band{display:flex;gap:16px;background:rgba(11,23,48,.72);border:1px solid #1c2f52;
+ border-radius:14px;padding:14px 16px;margin:10px 0}
+.band-l{min-width:190px}.band-l b{display:block;font-size:16px;color:#DBEAFE}
+.band-l i{display:block;font-style:normal;font-size:11px;color:#818CF8;letter-spacing:.08em}
+.band-l em{display:block;font-style:normal;font-size:12px;color:#7C8DB0;margin-top:4px}
+.band-r{display:flex;flex-wrap:wrap;gap:8px;align-content:center}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#0B1730;border:1px solid #24406b;
+ border-radius:10px;padding:7px 12px;font-size:13px;color:#D6E6FF}
+.chip .no{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#22D3EE;border:1px solid #1e4d63;
+ border-radius:6px;padding:1px 6px;background:#08203a}
+.ribbon{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(11,23,48,.72);
+ border:1px dashed #2a4a7a;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:13.5px;color:#C7D7F5}
+.ribbon b{color:#E0F2FE}
+.arr{color:#22D3EE;font-weight:700}
+.layer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.layer span{font-size:12px;border:1px solid #24406b;border-radius:8px;padding:4px 10px;color:#9FB6DF;background:#081428}
+.part{margin-top:26px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.ccard{background:rgba(11,23,48,.72);border:1px solid #1c2f52;border-radius:14px;margin:0}
+.ccard summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;padding:14px 16px}
+.ccard summary::-webkit-details-marker{display:none}
+.ccard summary .no{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#22D3EE;
+ border:1px solid #1e4d63;border-radius:6px;padding:1px 7px;background:#08203a;white-space:nowrap}
+.ccard summary b{font-size:15.5px;color:#EAF2FF}
+.ccard[open] summary{border-bottom:1px solid #16294c}
+.card-core{margin:10px 16px 0;padding:8px 12px;border-left:3px solid #818CF8;background:#0A1428;
+ border-radius:0 8px 8px 0;color:#C7D7F5;font-size:13px}
+.tree{padding:10px 16px 4px}
+.n2{position:relative;padding:5px 0 5px 22px;font-size:13.5px;color:#C9D9F6}
+.n2::before{content:'';position:absolute;left:6px;top:14px;width:8px;height:8px;border-radius:50%%;
+ background:#22D3EE;box-shadow:0 0 6px rgba(34,211,238,.7)}
+.n2::after{content:'';position:absolute;left:9px;top:22px;bottom:-8px;width:1.5px;background:#1e4d63}
+.tree .n2:last-child::after{display:none}
+.h3s{list-style:none;margin:2px 0 0;padding:0 0 0 4px}
+.h3s li{position:relative;font-size:12.3px;color:#8FA6CF;padding:2px 0 2px 16px}
+.h3s li::before{content:'';position:absolute;left:2px;top:.85em;width:9px;height:1.2px;background:#2a4a7a}
+.sps{padding:4px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.sp{font-size:11.5px;border:1px solid #1e4d63;border-radius:12px;padding:3px 10px;color:#7DD3FC;background:#08203a}
+.card-meta{padding:8px 16px 14px;display:flex;gap:14px;font-size:11.5px;color:#64748B}
+.card-meta .fig0{color:#F59E0B}
+.brief main{max-width:1280px}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.bcol{background:rgba(11,23,48,.72);border:1px solid #1c2f52;border-radius:14px;padding:10px}
+.bcol h3{margin:2px 4px 10px;font-size:13.5px;color:#DBEAFE}
+.bcol h3 i{display:block;font-style:normal;font-size:10px;color:%(ac2)s;letter-spacing:.06em}
+.bchip{background:#081428;border:1px solid #1c365e;border-radius:10px;padding:8px 9px;margin:7px 0}
+.bchip .t{font-size:12.3px;color:#D6E6FF;display:flex;gap:6px;align-items:baseline}
+.bchip .t .no{font-family:ui-monospace,Menlo,monospace;color:#22D3EE;font-size:10.5px}
+.bchip .c{font-size:10.8px;color:#7C8DB0;margin-top:4px;line-height:1.45;display:-webkit-box;
+ -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bfoot{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#C7D7F5}
+.bfoot span{border:1px dashed #2a4a7a;border-radius:10px;padding:6px 12px;background:#0B1730}
+@media(max-width:960px){.bgrid{grid-template-columns:repeat(2,1fr)}.band{flex-direction:column}}
+</style></head><body class='brief'><main><div class='hero' style='padding:40px 0 12px'><div class='kick'>BOOK MAP · BRIEF</div><h1 style='font-size:34px'>AI Agent 原理与实践 —— 一屏概括</h1><div class='sub'>六篇 39 章 · 每章一句核心结论 · 金框为决策链站点</div><div class='line'></div></div><div class='motto' style='font-size:16px'>模型是<b>不确定</b>的，<b>流程</b>必须是<b>确定</b>的</div><div style='height:18px'></div><div class='bgrid'><div class='bcol'><h3>前言<i>Preface</i></h3><div class='bchip' style=''><div class='t'><span class='no'>0</span>前言</div><div class='c'>为什么是「工程化地驾驭模型」：把 Agent 当系统来设计</div></div></div><div class='bcol'><h3>第一篇 原理篇<i>Part 1 · Principles</i></h3><div class='bchip' style='outline:1.5px solid #818CF8;'><div class='t'><span class='no'>1</span>导论：从用模型到工程化地驾驭模型</div><div class='c'>Agent 不是一个更聪明的模型，而是一套套在模型外面的循环与契约；能力上限由模型决定，交付质量由 harness 决定。</div></div><div class='bchip' style=''><div class='t'><span class='no'>2</span>底座：规格驱动与文档工程</div><div class='c'>规格定义「什么算对」，文档定义「我是谁」；两者都是进版本库的意图，而不是留在聊天框里的默契。</div></div><div class='bchip' style=''><div class='t'><span class='no'>3</span>引擎：循环工程与提示词工程</div><div class='c'>Agent 的能力来自循环，可靠性来自终止条件；提示词不是咒语，是循环每拍都要重读的一份契约。</div></div><div class='bchip' style=''><div class='t'><span class='no'>4</span>支柱一：上下文工程</div><div class='c'>上下文不是仓库，是每轮重新拼装的工作台；工程动作不是「写一段好提示」，是每轮做四次取舍。</div></div><div class='bchip' style=''><div class='t'><span class='no'>5</span>支柱二：工具工程</div><div class='c'>工具不是「越多越好」的接口集合，而是一份带副作用等级的能力契约；描述质量决定选对率，分级决定敢不敢放它跑。</div></div><div class='bchip' style=''><div class='t'><span class='no'>6</span>支柱三：记忆工程</div><div class='c'>窗口是易失内存，记忆是持久存储；记忆工程的难点不在「存多少」，而在「写什么、怎么取、何时忘」。</div></div><div class='bchip' style=''><div class='t'><span class='no'>7</span>支柱四：多 Agent 系统</div><div class='c'>多体的价值来自三个天花板——上下文隔离、专业化、并行；但拆分本身就是复杂度税，单 Agent 加好工具常常更优。</div></div><div class='bchip' style=''><div class='t'><span class='no'>8</span>编排：图工程</div><div class='c'>图不是更花哨的流程图，是可被执行的流程规格——流程一旦显式化，就同时获得可控、可观测、可复盘。</div></div><div class='bchip' style=''><div class='t'><span class='no'>9</span>知识：检索增强生成 RAG</div><div class='c'>RAG 不是功能，是私有知识与模型之间的桥——仓库是货，检索是取货上架的流程；检索质量决定上限，生成只负责表达。</div></div><div class='bchip' style=''><div class='t'><span class='no'>10</span>护栏：评测工程</div><div class='c'>你无法改进你无法度量之物——评测把「我觉得」变成「数据显示」，是贯穿全程的护栏。</div></div></div><div class='bcol'><h3>第二篇 生产篇<i>Part 2 · Production</i></h3><div class='bchip' style=''><div class='t'><span class='no'>11</span>可观测性：看不见就治理不了</div><div class='c'>生产 Agent 的第一性需求不是更聪明，而是可回溯——每一次回答都要能被还原成一条带 token 与耗时的链路。</div></div><div class='bchip' style=''><div class='t'><span class='no'>12</span>成本与缓存：一样的答案，别付两次钱</div><div class='c'>token 是 Agent 的电费；能复用就复用，能降级就降级——一样的答案，十分之一的成本。</div></div><div class='bchip' style=''><div class='t'><span class='no'>13</span>流式与体验：用户等的是反应，不是答案</div><div class='c'>用户等的是有反应，不是有答案；流，就是把「正在计算」变成「可感知的进度」。</div></div><div class='bchip' style=''><div class='t'><span class='no'>14</span>线上评测：上线不是终点，是评测的开始</div><div class='c'>离线过关只是拿到驾照，上路稳不稳要影子与灰度证明；你交付的不是模型，而是一个持续度量的生产闭环。</div></div><div class='bchip' style=''><div class='t'><span class='no'>15</span>安全、合规与人在回路</div><div class='c'>安全不靠模型自觉，靠四层确定性结构：指令与数据隔离、最小权限、全链路留痕、人在闸上。</div></div><div class='bchip' style=''><div class='t'><span class='no'>16</span>模型选型、路由与推理</div><div class='c'>选型不是选最强的模型，是把每个请求送到「刚好够用」的那一档算力上，并保证送错了也兜得住。</div></div><div class='bchip' style=''><div class='t'><span class='no'>17</span>协议与检索基建</div><div class='c'>协议解决 N×M 的连线地狱，检索决定 RAG 的天花板；两者都是「封装一次、处处复用」的基建，不是一次性项目。</div></div></div><div class='bcol'><h3>第三篇 业务落地篇<i>Part 3 · Adoption</i></h3><div class='bchip' style=''><div class='t'><span class='no'>18</span>市场增长</div><div class='c'>市场 Agent 的价值不是写得更多，而是把合规闸门前置到生成层——规模化创意的前提，是可控化合规。</div></div><div class='bchip' style=''><div class='t'><span class='no'>19</span>运营</div><div class='c'>把重复劳动交给 Agent，把决策留给人——分级的意义在于让自动与人工各守各的关。</div></div><div class='bchip' style=''><div class='t'><span class='no'>20</span>风控</div><div class='c'>可解释的拦截，才敢自动拦——规则做底线，图谱找关联，RAG 补案例，推理给判定，缺一不可。</div></div><div class='bchip' style=''><div class='t'><span class='no'>21</span>数据分析</div><div class='c'>把分析能力还给业务——但每一个数字都必须有出处，来源贴在结论上，黑盒数字没人敢签字。</div></div></div><div class='bcol'><h3>第四篇 生态与工具篇<i>Part 4 · Ecosystem</i></h3><div class='bchip' style=''><div class='t'><span class='no'>22</span>方法论：Superpowers 与 Loop 工程</div><div class='c'>方法论的价值不在让模型更聪明，在让流程「不可跳过」；四讲分别对应刹车、产线、发动机、护栏，缺哪一段都是事故。</div></div><div class='bchip' style=''><div class='t'><span class='no'>23</span>控制平面内核：LoopX</div><div class='c'>LoopX 是长时程 Agent 的控制平面（Control Plane）——它不替你干活，它管住「下一步做什么、谁批准、做完了算不……</div></div><div class='bchip' style='outline:1.5px solid #818CF8;'><div class='t'><span class='no'>24</span>五层工具坐标系</div><div class='c'>不分层，任何比较都是错的；star 是历史投票，更新时间才是现状投票——先定层，再选型。</div></div><div class='bchip' style=''><div class='t'><span class='no'>25</span>执行层与控制平面工具巡礼</div><div class='c'>执行层决定「能不能做」，控制平面决定「敢不敢跑」；选型不是挑最强的，是挑不打架的。</div></div><div class='bchip' style=''><div class='t'><span class='no'>26</span>状态记忆层与持久底座</div><div class='c'>记忆解决「跨 run 记住什么」，底座解决「挂了怎么办」；两者都是插件不是地基——先有循环，再补它们，顺序不能反。</div></div><div class='bchip' style=''><div class='t'><span class='no'>27</span>通用编排框架</div><div class='c'>框架解决「怎么搭」，控制平面解决「怎么管」；选框架前先问「你的复杂度是真的，还是想象出来的」。</div></div><div class='bchip' style=''><div class='t'><span class='no'>28</span>重叠、组合与运行时内核</div><div class='c'>调度权归 LoopX，方法权归 superpowers；可以替换一切不等于应该替换一切——生态越开放，白名单越重要。</div></div></div><div class='bcol'><h3>第五篇 源码解剖篇<i>Part 5 · Anatomy</i></h3><div class='bchip' style='outline:1.5px solid #818CF8;'><div class='t'><span class='no'>29</span>八个决策点坐标系</div><div class='c'>功能列表是给观众看的，默认值是给工程队用的；比较 harness 的正确单位，是八个决策点上各自填了什么。</div></div><div class='bchip' style=''><div class='t'><span class='no'>30</span>五台 harness 纵深解剖</div><div class='c'>五台 harness 是五种内核契约——改行为、可回滚、可治理、可整体读懂、拦得住，分别把默认值推到了自洽；抄之前先想清楚你要的是哪……</div></div><div class='bchip' style=''><div class='t'><span class='no'>31</span>横切三刀：工具面、权限、上下文</div><div class='c'>差别不在工具叫什么、权限叫什么、策略叫什么——在失败时能不能定位、拒绝落在哪一层、留痕与检索有没有配套。</div></div><div class='bchip' style=''><div class='t'><span class='no'>32</span>扩展点与自建内核</div><div class='c'>扩展点五档，每升一档多欠一份升级的债；两百行循环是半天的活，八个默认值是一个季度的事。</div></div><div class='bchip' style='outline:1.5px solid #818CF8;'><div class='t'><span class='no'>33</span>选型矩阵与团队落地</div><div class='c'>五家不是五选一，是一张按场景切的组合表；跨层才叠加，同层别并列；公共设施别自建。</div></div><div class='bchip' style=''><div class='t'><span class='no'>34</span>OpenCode 与六台横比</div><div class='c'>loop 大家都差不多，差的是默认值——尤其「权限拦在哪一层」「状态怎么活下来」「扩展改的是谁」。</div></div></div><div class='bcol'><h3>第六篇 多模态篇<i>Part 6 · Multimodal</i></h3><div class='bchip' style=''><div class='t'><span class='no'>35</span>扩散模型原理</div><div class='c'>生成一张图不是一次函数调用，而是一段可调步数、可调度、可复现的迭代过程；不理解这三件事，所有参数都是黑话。</div></div><div class='bchip' style=''><div class='t'><span class='no'>36</span>ComfyUI：图即程序</div><div class='c'>ComfyUI 不是画图软件，是带 GUI 的 DAG 执行引擎；节点是纯函数、边是张量、workflow JSON 就是源码——看……</div></div><div class='bchip' style=''><div class='t'><span class='no'>37</span>可控性与一致性资产</div><div class='c'>模型没有跨请求的记忆，可控性只能来自结构化的输入（五段式、权重、参考图），一致性只能来自可版本化的资产（LoRA、参考图、色彩卡）。</div></div><div class='bchip' style=''><div class='t'><span class='no'>38</span>评测门禁与工程化平台</div><div class='c'>别问「这张几分」，问「几张出一张能用」；硬门禁自动拦单张，软指标统计看趋势，不达标不进资产库——门禁必须先于规模化。</div></div><div class='bchip' style='outline:1.5px solid #818CF8;'><div class='t'><span class='no'>39</span>选型、成本与金融合规</div><div class='c'>先看许可，再看数据，再看成本，最后才看画质；先划红线，再谈效率——前三步任一不过，第四步不用看。</div></div></div><div class='bcol'><h3>附录<i>Appendices</i></h3><div class='bchip' style=''><div class='t'><span class='no'>附录 A</span>五系列讲次 ↔ 章节映射总表</div><div class='c'>92 讲 → 39 章的正向映射 + 章→讲次反查</div></div><div class='bchip' style=''><div class='t'><span class='no'>附录 B</span>工具速查卡</div><div class='c'>32 行工具速查（五层 + 许可列 + 方法层）</div></div><div class='bchip' style=''><div class='t'><span class='no'>附录 C</span>术语表</div><div class='c'>全书术语表（含多模态补充 25 条）</div></div><div class='bchip' style=''><div class='t'><span class='no'>附录 D</span>参考与快照基线</div><div class='c'>快照基线 + FinBot 基线表（F1–F18）</div></div></div></div><div class='bfoot'><span><b>决策链</b>：Ch1 → 24 → 29 → 33 → 39（约 2 小时）</span><span><b>产研通读</b>：Ch1–10 → Ch11–17 → Ch22–34</span><span><b>部门岗</b>：Ch1 → Ch18–21（+Ch15/16 护栏）</span><span><b>FinBot 卡片全程</b>：36 生成 → 37 资产 → 38 门禁 → 39 归档</span></div><p class='secd' style='margin-top:26px'>完整版（每章一张内容结构图）见 build/map.html · 生成于 build/gen_map.py</p></main></body></html>

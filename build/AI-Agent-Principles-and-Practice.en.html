@@ -6561,7 +6561,8 @@ overlap    = 64     # overlap between adjacent chunks, keeps semantics coherent
 <h3 id="sec-0167">9.2.2 Embedding Selection and Retrieval</h3>
 <p>An embedding model turns text into vectors; retrieval is nearest-neighbor search. Three selection criteria, each expanded one level:</p>
 <ul>
-<li><strong>Language match</strong>: mixed Chinese-English corpora take a multilingual model (the courseware case uses bge-m3); purely Chinese scenarios do not need to force one. The test is direct: take 50 real business questions and 50 document passages, and manually confirm whether the top-5 vector-recalled results are relevant—this spot-check of 100 samples is more convincing than any benchmark score.</li>
+<li><strong>Language match</strong>: mixed Chinese-English corpora take a multilingual model (the courseware case uses bge-m3); purely Chinese scenarios do not need to force one.
+  The test is direct: take 50 real business questions and 50 document passages, and manually confirm whether the top-5 vector-recalled results are relevant—this spot-check of 100 samples is more convincing than any benchmark score.</li>
 <li><strong>Dimension and cost</strong>: higher dimensions mean finer semantics, and storage and compute costs rise in step. Below tens of millions of passages, the quality gain from dimensions usually outweighs the cost delta; at hundreds of millions and above, start doing the math.</li>
 <li><strong>Recall quality is measurable</strong>: swapping embedding models requires running the same evaluation set for comparison (Section 9.5); never swap on feel. Once the embedding model changes, every vector in the base must be recomputed—an expensive change—so the evidence before changing must be solid.</li>
 </ul>
@@ -22090,13 +22091,13 @@ labeling:
 </tr>
 <tr>
 <td>langchain</td>
-<td>to be rechecked</td>
+<td>MIT</td>
 <td>145,612</td>
 <td>The widest abstraction layer, with the fullest ecosystem</td>
 </tr>
 <tr>
 <td>adk-python</td>
-<td>to be rechecked</td>
+<td>Apache-2.0</td>
 <td>21,400</td>
 <td>The official agent development kit</td>
 </tr>
@@ -23098,7 +23099,7 @@ labeling:
 <li>The number of assistants spec-kit supports (02:169 "more than 30");</li>
 <li>The licenses of inngest / restate (manuscript: NOASSERTION);</li>
 <li>LangGraph: 1.0 is LTS (supported through 2026-12), 1.2.x is the current line — when citing it in Chapter 27 of Part 4, carry this calibration;</li>
-<li>The licenses of langchain / adk-python (new rows in Appendix B; no record in the body — defer to the repo LICENSE files).</li>
+<li>~~Licenses of langchain / adk-python~~ Resolved (re-checked online 2026-11-21): langchain = MIT, adk-python (google/adk-python) = Apache-2.0; Appendix B updated.</li>
 </ol>
 <h2 id="sec-0791">Forensics and Citation Discipline</h2>
 <ol>

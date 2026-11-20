@@ -65,7 +65,7 @@
 4. spec-kit 支持的助手数量（02:169「30 余种」）；
 5. inngest / restate 的许可证（书稿 NOASSERTION）；
 6. LangGraph：1.0 为 LTS（支持至 2026-12），1.2.x 为当前线——第四篇 27 章引用时建议带上这层口径；
-7. langchain / adk-python 的许可证（附录 B 新增行，正文无记录，以仓库 LICENSE 为准）。
+7. ~~langchain / adk-python 的许可证~~ 已核（2026-11-21 联网复核）：langchain = MIT、adk-python（google/adk-python）= Apache-2.0，附录 B 已回填。
 
 ## 取证与引用纪律
 

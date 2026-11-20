@@ -67,7 +67,7 @@
 4. The number of assistants spec-kit supports (02:169 "more than 30");
 5. The licenses of inngest / restate (manuscript: NOASSERTION);
 6. LangGraph: 1.0 is LTS (supported through 2026-12), 1.2.x is the current line — when citing it in Chapter 27 of Part 4, carry this calibration;
-7. The licenses of langchain / adk-python (new rows in Appendix B; no record in the body — defer to the repo LICENSE files).
+7. ~~Licenses of langchain / adk-python~~ Resolved (re-checked online 2026-11-21): langchain = MIT, adk-python (google/adk-python) = Apache-2.0; Appendix B updated.
 
 ## Forensics and Citation Discipline
 
