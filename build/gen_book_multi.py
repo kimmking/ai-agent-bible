@@ -213,13 +213,17 @@ def add_bookmarks(cfg, pdf_path):
     text = subprocess.run(["pdftotext", "-layout", pdf_path, "-"], capture_output=True).stdout.decode("utf-8", "ignore")
     pages = text.split("\f")
     from pypdf import PdfWriter
-    part_prefixes = cfg["bm_part_prefix"]
+    part_names_ns = {re.sub(r"\s+", "", name).replace(" ", "") for name, _ in cfg["parts"]}
     entries, seen = [], set()
     for pno, page in enumerate(pages):
         lines = [l.strip() for l in page.splitlines() if l.strip()][:3]
         for line in lines:
             line = re.sub(r"\s+", " ", line)
-            is_part = (line in part_prefixes) if cfg["lang_attr"] == "en" else any(line.startswith(p) for p in part_prefixes)
+            line_ns = line.replace(" ", "")
+            if cfg["lang_attr"] == "en":
+                is_part = line in part_names_ns
+            else:
+                is_part = line_ns in part_names_ns
             if cfg["lang_attr"] == "en":
                 is_part = any(line == p for p in
                               ["Preface", "Part I Principles", "Part II Production", "Part III Business Adoption",
