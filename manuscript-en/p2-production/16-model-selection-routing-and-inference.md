@@ -11,7 +11,7 @@ First, the verdict: **the first principle of model selection is not "which one i
 
 This sounds like a money-saving move, but before saving money it first solves a quality problem. One model for everything steps on three rakes at once: a flagship on simple tasks is waste (expensive and slow), a general flagship on narrow-domain tasks answers inaccurately (no specialization), and a weak model on complex tasks is an incident (wrong answers). The three problems are entangled; any single-point optimization robs one to pay another.
 
-FinBot's early bills show the scale effect. With everything on the flagship, 800,000 calls a day produced a $48,000 bill and a P99 latency of 2.1 seconds. The largest share was questions like "what is my account balance" — $0.06 per call, with the answer sitting in a single SQL query. The model was not bad; **the wrong model was being used**.
+FinBot's early bills show the scale effect. With everything on the flagship, 800,000 calls a day (scaled teaching caliber: a teaching setup, not the same stage as Chapter 1's 1,842 first-month calls — Appendix D F12) produced a $48,000 bill and a P99 latency of 2.1 seconds. The largest share was questions like "what is my account balance" — $0.06 per call, with the answer sitting in a single SQL query. The model was not bad; **the wrong model was being used**.
 
 Selection starts by tiering the tasks, then assigning a model to each tier:
 
@@ -57,7 +57,7 @@ What deserves reading most in this table is not 0.98 but **the distance between 
 
 > **Reality-tier cross-reference (snapshot 2026-11-20 review)**: The three tiers in the table above are pedagogical calibration; mapped onto the real market as of 2026-11, the tiers correspond roughly to — small-model tier: open-weight models (Qwen, GLM, Kimi K3 and the like); flagship tier: the first line of Claude Fable 5.2, GPT-6.1 Sol, Gemini 4 Carbon; reasoning tier: each vendor's reasoning variants. **Tiers turn over about every half year; the tiering method does not go stale**: cite the tables and flows in this section by tier and do not bind them to specific models; when models change generations, swap only the baseline rows in Appendix D — do not touch the body text.
 
-Here is an account you must compute yourself, or every discussion of "value for money" stays a feeling: **does one year of the price difference fund an improvement project?** At the case's scale — 800,000 calls a day with a per-call price gap of $0.058 — the daily gap is on the order of $46,000. That number is enough to charter a project at any company, and enough to explain why "selection" deserves a chapter of its own.
+Here is an account you must compute yourself, or every discussion of "value for money" stays a feeling: **does one year of the price difference fund an improvement project?** At the case's scale — 800,000 calls a day (scaled caliber, Appendix D F12) with a per-call price gap of $0.058 — the daily gap is on the order of $46,000. That number is enough to charter a project at any company, and enough to explain why "selection" deserves a chapter of its own.
 
 Anti-pattern: sending every request to the flagship. The price is thirty times the spend and double the latency, while the quality gain is imperceptible on most tasks — because those tasks' ceiling already sits near 95%, and the remaining 3 points come from annotation noise, not model capability.
 
@@ -227,7 +227,7 @@ The last cell deserves its own emphasis: **slow thinking cures "insufficient rea
 
 The same model, given 200 tokens to think versus 8,000 tokens to think, differs by a tier in quality. But "thinking more" has a cost, and the cost runs in both directions:
 
-- **What should be fast became slow**: a balance check where the reasoning model spent 4,200 tokens, 11.4 seconds, and ¥0.42. The answer sits in one query; the thinking was pure waste.
+- **What should be fast became slow**: a balance check where the reasoning model spent 4,200 tokens, about 8 seconds, and ¥0.42. The answer sits in one query; the thinking was pure waste.
 - **What should be slow became fast**: a cross-border proxy payment compliance call where the standard model answered in 0.8 seconds with "probably not a violation", missing the "aggregate within 7 days to the same payee" step — an instant reply with a wrong conclusion.
 
 Four tiers of thinking depth form a cost—accuracy spectrum:
@@ -319,6 +319,7 @@ Four design points in this configuration are worth copying:
 
 1. **The fallback chain is ordered**: flagship failure drops to the small model; small-model failure returns safe wording and escalates. Degradation is not "retry with another model"; it is "continue serving under a different quality bar" — the small model preserves "can answer", the flagship pursues "answers well".
 2. **Classifier and answering model are separate**: classification runs on tiny-bert at near-zero cost and 8 ms latency; letting the answering model double as the classifier means paying full price first for every request.
+
 3. **Thinking tiers and routing tiers share one difficulty signal**: "sent to the flagship" and "allowed to think slowly" become the same verdict, so you never see the contradictory combination of "routed to the small model yet asked for deep reasoning".
 4. **Every tier carries measured cost and latency values**: numbers in the configuration are what let you reconcile accounts after launch; a configuration that only names models cannot support capacity planning.
 
@@ -356,7 +357,7 @@ The ledger after three steps (same golden set, before versus after):
 | Overall accuracy | 0.98 | 0.96 | −2 points |
 | Average cost per call | $0.060 | about $0.002 | about −30 times |
 | P95 latency | 2.1 s | Sub-second | Markedly down |
-| Daily bill (800,000 calls) | $48,000 | Sharply down at the same scale | See above |
+| Daily bill (800,000 calls, scaled caliber, Appendix D F12) | $48,000 | Sharply down at the same scale | See above |
 
 One more operational lesson worth recording: **the metric to add after the retrofit is the escalation rate, which is more sensitive than accuracy.** A sudden jump from 5% to 15% usually does not mean the model got worse; it means the upstream intent distribution shifted (say, a new product line launched and questions now contain phrasings the classifier has never seen). This signal appears days before accuracy moves, an early warning of classifier drift.
 

@@ -17,8 +17,9 @@
   <text x="80" y="133" font-size="12" fill="#2563eb">第 1–10 章 · 約 6.6 万字 · 図 14 点</text>
 
   <text x="450" y="106" font-size="13" font-weight="bold" fill="#0f172a">答え：エージェントはどの部品で構成される？</text>
-  <text x="450" y="126" font-size="11" fill="#64748b">基盤（スペック / ドキュメント）· エンジン（ループ / プロンプト）· 支柱（コンテキスト / ツール / メモリ）</text>
-  <text x="450" y="143" font-size="11" fill="#64748b">· マルチエージェント · オーケストレーション（グラフ）· 知識（RAG）· ガードレール（評価）</text>
+  <text x="450" y="126" font-size="12" fill="#64748b">基盤（スペック / ドキュメント）· エンジン（ループ / プロンプト）</text>
+  <text x="450" y="143" font-size="12" fill="#64748b">· 支柱（コンテキスト / ツール / メモリ / マルチエージェント）</text>
+  <text x="450" y="160" font-size="12" fill="#64748b">· オーケストレーション（グラフ）· 知識（RAG）· ガードレール（評価）</text>
 
   <path d="M240,148 L240,172" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 
@@ -28,7 +29,7 @@
   <text x="80" y="223" font-size="12" fill="#0d9488">第 11–17 章 · 約 4.9 万字 · 図 8 点</text>
 
   <text x="450" y="196" font-size="13" font-weight="bold" fill="#0f172a">答え：どう安定して動かし、見える化し、説明するか？</text>
-  <text x="450" y="216" font-size="12" fill="#64748b">オブザーバビリティ · コスト · ストリーミング · 本番評価 · 安全・コンプライアンス HITL</text>
+  <text x="450" y="216" font-size="12" fill="#64748b">オブザーバビリティ·コスト·ストリーミング·本番評価·安全コンプライアンス·HITL</text>
   <text x="450" y="233" font-size="12" fill="#64748b">· モデルルーティングと推論 · プロトコルと検索インフラ</text>
 
   <path d="M240,238 L240,262" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -40,7 +41,7 @@
 
   <text x="450" y="286" font-size="13" font-weight="bold" fill="#0f172a">答え：同じ能力を、自分のビジネスではどう使う？</text>
   <text x="450" y="306" font-size="12" fill="#64748b">マーケティング · 運営 · リスクコントロール（価値が最も高い）· データ分析</text>
-  <text x="450" y="323" font-size="12" fill="#64748b">各章とも同一テンプレート：シーン → ワークフロー → ガードレール → 指標</text>
+  <text x="450" y="323" font-size="12" fill="#64748b">各章とも同一テンプレート：シナリオ → ワークフロー → ガードレール → 指標</text>
 
   <path d="M240,328 L240,352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 
@@ -71,7 +72,7 @@
   <text x="80" y="561" font-size="13" font-weight="bold" fill="#78350f">第 6 部　マルチモーダル編：ノイズから生産ラインへ</text>
 
   <text x="450" y="548" font-size="12" fill="#64748b">答え：テキスト以外のもう半分をどうエンジニアリングする？（第 35–39 章）</text>
-  <text x="450" y="566" font-size="11" fill="#64748b">拡散の原理 · ComfyUI グラフ・イズ・プログラム · 一貫性アセット · ゲートとコンプライアンス</text>
+  <text x="450" y="566" font-size="11" fill="#64748b">拡散の原理·ComfyUI グラフ・イズ・プログラム·一貫性アセット·ゲートとコンプライアンス</text>
 
   <text x="24" y="594" font-size="11" fill="#94a3b8">出典：本書の構成設計 v1.0 · スナップショット 2026-11 · 各部末尾の字数・図数は推定値</text>
 </svg>

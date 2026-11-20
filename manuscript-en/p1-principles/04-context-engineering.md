@@ -84,7 +84,7 @@ The correct move is to let knowledge take the read-time path of Section 4.4.2 �
 
 Assemble the four blocks and the thing actually sent out looks roughly like this (ellipsis marks real content):
 
-```
+```text
 [system]
 You are FinBot, a compliance assistant for licensed financial institutions. Answer only from tool results.
 Forbidden: write operations, definitive conclusions, fabricated yield figures.
@@ -187,7 +187,7 @@ To choose, ask whether your state is "narrative" or "itemized." Conversation is 
 
 Compression must answer two questions; miss one and you compress something you needed:
 
-- **When to compress**: waiting until 92% is already too late; usually "compression plus hard truncation" happen together, and hard truncation does not pick its targets. Start at 85% to keep a comfortable margin.
+- **When to compress**: three tiers — 85% warn, 90% graceful compact, 92% hard backstop. Waiting until 92% is already too late; usually "compression plus hard truncation" happen together, and hard truncation does not pick its targets. The warn and graceful-compact tiers act early, leaving a comfortable margin.
 - **What must never be compressed**: `system` never; this beat's `last_observation` never; constraints the user stated explicitly never. These three belong in the code's `keep` set, not in a document.
 
 ### 4.3.4 Trim: Deleting Takes More Discipline Than Adding
@@ -267,7 +267,7 @@ The counterexample is writing the draft as a diary: "The user asked about the ba
 
 Another benefit of write-time mode is **verifiability**. Fields can be asserted (`verified` must be a bool); a diary cannot.
 
-Its boundary must also be stated clearly: **structured fields are a poor carrier for "reasoning."** You cannot express "why this transaction looks suspicious" in fields. The right division of labor: facts go into scratch fields, reasoning goes into history (or skips the window entirely and goes only to the logs). Force reasoning into fields and you get a long, unmaintainable JSON.
+Its boundary must also be stated clearly: **structured fields are a poor carrier for "reasoning."** You cannot express "why this transaction looks suspicious" in fields. The right division of labor: facts go into scratch fields, reasoning goes into history (or skips the window entirely and goes only to the logs — the `reasoning` field in Chapter 3's output schema is exactly this log channel; it never enters the context window). Force reasoning into fields and you get a long, unmaintainable JSON.
 
 ### 4.4.2 Read-Time: Don't Memorize — Retrieve
 
@@ -291,7 +291,7 @@ Each of the four parameters carries its own pitfalls:
 | `filter` | Restrict knowledge domain and permissions | No permission filtering; over-privileged data enters the window |
 | Reranking | Fetch 20, rerank down to 5 | Taking the top 5 by vector similarity alone |
 
-The last row is the main source of quality differences. Vector similarity recalls "similar"; a reranking model judges "useful" — not the same thing. Chapter 9 gives the full pipeline; here only one point matters: **retrieval hit rate is not recall; it is "of the pieces that entered the window, how many were actually used."**
+The last row is the main source of quality differences. Vector similarity recalls "similar"; a reranking model judges "useful" — not the same thing. Chapter 9 gives the full pipeline; here only one point matters: **into-window utilization is not recall; it is "the share of retrieved content that is actually used after entering the window."**
 
 The `query` item deserves its own paragraph. Retrieving with the user's raw words usually hits poorly, because colloquial speech lacks domain terms. The common fix has two steps: first, one lightweight call rewrites "check whether A8821 has anything unusual in the last 7 days" into "account A8821 transaction records anomaly rule hit"; then retrieve. Rewriting costs a call, but the hit-rate gain usually outweighs the cost.
 
@@ -315,7 +315,7 @@ The product of compaction must be traceable too. A summary without "which turns 
 
 In production the three are chained together, in a fixed order:
 
-```
+```text
 Fixed anchor (write-time, human-written) → dynamic retrieval (read-time) → compaction (preserve density) → trim (remove redundancy) → send
 ```
 
@@ -339,7 +339,7 @@ def build_context(state, cfg):
     parts["retrieval"] = cite(hits)                  # source ID on every hit
 
     # ③ History: recent verbatim + distant summary
-    parts["history"] = recent(state.history, turns=4) + summary(state.history)
+    parts["history"] = recent(state.history, turns=4) + summary(state.history[:-4])
 
     # ④ Compaction: compress when over budget; system and last_obs untouched
     used = count_tokens(parts)
@@ -369,7 +369,7 @@ The three paradigms have entirely different cost structures; talking about "cont
 |---|---|---|---|
 | Write-time | Linear in turns | Rewriting the draft each turn | Update only changed fields |
 | Read-time | Linear in query count | Retrieval + rerank calls | Caching + filtering early |
-| Compaction | Linear in trigger count | One extra model call per trigger | Raise the trigger threshold, reduce triggers |
+| Compaction | Linear in trigger count | One extra model call per trigger | Grow the first half of the window more slowly, so compaction triggers less often |
 
 Read-time cost is the most underestimated: a top_k=20 retrieval plus rerank may itself be a model call. Retrieve every beat and 12 beats mean 12 extra calls. So cache retrievals — the same query in the same run is fetched once.
 
@@ -408,7 +408,7 @@ The verdict: **once a wrong observation enters the window, it is treated as fact
 
 The courseware recorded one cascading error:
 
-```
+```text
 Observation : balance ¥1,280      # correct
 Observation : balance ¥999,999    # one-off tool glitch, recorded anyway
 Thought     : the user is rich → give high-risk advice   # cascading error
@@ -424,7 +424,7 @@ Pollution comes in three kinds, handled differently:
 | Stale data | A previous turn's conclusion overturned by new results | Explicitly invalidate the old entry; do not append duplicates |
 | Injected content | Retrieved documents, user input | Mark and isolate; treat as data, not instructions (Chapter 3) |
 
-The first kind's validation must be specific to business rules: the balance cannot be negative, cannot exceed the account's historical peak by two orders of magnitude, currency units must match. Such assertions are easy to write; the hard part is **deciding what to do when validation fails** — drop, flag, or escalate. FinBot flags `UNVERIFIED` and lowers that conclusion's confidence rather than silently dropping, because silent dropping leaves later reasoning missing a piece without knowing it.
+The first kind's validation must be specific to business rules: the balance cannot be negative, cannot exceed 10× the account's historical peak, currency units must match. Such assertions are easy to write; the hard part is **deciding what to do when validation fails** — drop, flag, or escalate. FinBot flags `UNVERIFIED` and lowers that conclusion's confidence rather than silently dropping, because silent dropping leaves later reasoning missing a piece without knowing it.
 
 The second kind hinges on the act of invalidation. Append-only, no overwrite (Chapter 3, Section 3.3.2) does not mean accumulating without ever deleting: old entries get a `superseded_by` mark so the model knows they are void. Otherwise two versions of the balance lie in the window at once.
 
@@ -490,15 +490,16 @@ Why keep a 10% buffer? Because a single beat's Observation size is uncontrollabl
 
 After allocation, monitor. The courseware's context ledger looks like this:
 
-```
+```text
+# basis: 38,000 = 34.2k content + 3.8k reserve
 [ctx] T005 [OK]   sys=1.2k hist=4.1k retr=2.0k = 7.3k
 [ctx] T008 [OK]   +retr 0.9k  compress -1.4k   = 6.8k
-[ctx] T010 [WARN] budget 92% → triggered compact → gate
+[ctx] T010 [WARN] budget 90% → triggered compact → gate
 ```
 
 Three kinds of information: **usage** (actual tokens per turn), **hits** (whether retrieval was truly relevant), and **throttling** (how much compression saved). This ledger is a shared observation surface for cost and quality — look only at the bill and you know it is expensive; read the ledger and you know which block is expensive.
 
-Set the alert threshold at 85%: acting only at 92% leaves compaction no time, and hard truncation is all that is left.
+Set the thresholds in three tiers: 85% warn, 90% graceful compact, 92% hard backstop — act only at 92% and compaction usually has no time left; hard truncation is all that remains.
 
 Allocation is not gut feel; four steps tune it in:
 
@@ -525,23 +526,24 @@ FinBot's context configuration lives in a single file; its parameters share a so
 ```yaml
 # finbot/context.yaml
 budget:
-  window: 38000            # peak window (courseware calibration)
+  window: 38000            # peak window = 34.2k content + 3.8k reserve (Appendix D F5)
   reserve_output: 3800     # reserve 10% for output and bursts
-  warn_at: 0.85            # alert at 85%
-  compact_at: 0.92         # forced compaction at 92%
-blocks:
+  warn_at: 0.85            # warn at 85%
+  compact_at: 0.90         # graceful compaction at 90%
+  hard_at: 0.92            # hard backstop at 92%; fail rather than truncate
+blocks:                    # per-block maxes sum to ≤ 34.2k (content budget), plus the 3.8k reserve
   system:
-    max: 11400             # ≤ 30%, includes the CLAUDE.md summary
+    max: 10200             # ≤ 30%, includes the CLAUDE.md summary
     never_trim: true
   tools:
     max: 4000
     style: "signature + one-line purpose"   # no long descriptions
   history:
-    max: 13300
+    max: 11500
     strategy: summarize    # distant summary + recent verbatim
     keep_last_turns: 4
   retrieval:
-    max: 9500
+    max: 8500
     top_k: 5
     rerank_from: 20
     filter: {scope: kb_finance}
@@ -569,7 +571,7 @@ Before/after comparison (two weeks in production, teaching figures, same batch o
 | Metric | Without design | With design | Notes |
 |---|---|---|---|
 | Peak window | Uncontrolled (hit the ceiling repeatedly) | 38k | Hard budget ceiling |
-| Retrieval hit rate | Not tracked | 92% | Reranking + domain filter |
+| Into-window utilization | Not tracked | 92% | Reranking + domain filter (Appendix D F7) |
 | Truncation loss rate | High (long conversations often lost early constraints) | 3% | Summaries preserved conclusions |
 | Token consumption | Baseline | Down 41% | Slimmer fixed sections + on-demand retrieval |
 | Cascading errors from pollution | Occurred (¥999,999) | 0 times | Pre-entry validation |

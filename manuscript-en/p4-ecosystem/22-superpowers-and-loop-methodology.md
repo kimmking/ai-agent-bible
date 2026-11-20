@@ -71,13 +71,13 @@ The first three rows all require **a human to remember first**; the fourth row h
 The configuration itself is short — short enough to be skipped, which is exactly the point of this section.
 
 ```json
-// finbot/.claude/hooks/hooks.json (command per the official docs)
+// finbot/.claude/hooks/hooks.json (command per the official docs; run-hook is the cross-platform entry-point spelling — platform script extensions differ)
 {
   "matcher": "startup|clear|compact",
   "hooks": [
     {
       "type": "command",
-      "command": "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd session-start",
+      "command": "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook session-start",
       "async": false
     }
   ]
@@ -90,7 +90,7 @@ There is exactly one way to verify: after `/clear`, you must see the `injected` 
 
 Once verification passes, try an interception with a real task. The three interception records in the source material are typical:
 
-```
+```text
 claude › "This is just a simple question."
 rule   › Questions are tasks. Check for skills.                    ✗
 claude › "I need more context first."
@@ -170,7 +170,7 @@ How do you know it actually works? Ignore the stars; look at your own counters:
 |---|---|---|
 | Hook injection success rate | Should be a constant 100% | Self-measurable |
 | Editing production code with skills skipped | 0 occurrences | Self-measurable |
-| TDD trigger rate | Ablation 8/10 → 5/10 | Author's own test, extremely small sample |
+| TDD trigger rate | Ablation: 8/10 with discipline; 5/10 without | Author's own test, extremely small sample |
 | Speedup multiple | — | Official claim; not independently reproduced by this team |
 
 ## 22.2 The Pipeline: Turning One Delivery into a Regression-Testable Production Line
@@ -183,7 +183,7 @@ The previous section solved "not following the rules"; this section solves "foll
 
 The teaching scenario in the source material traces a very common curve:
 
-```
+```text
 dev-a › Add a recommendation to the DCA plan
 claude › Asks and writes for 40 minutes; requirements drift 3 times
 ctx    › 68% → compact triggered → early decisions lost
@@ -198,7 +198,7 @@ Note the last one: it is not the same class of problem as the first three. The f
 
 ### 22.2.2 Fourteen Skills, Four Groups
 
-Superpowers v6.x ships 14 skills, not the 20 circulating online (that number confuses it with a Chinese fork). Four groups, four jobs:
+Superpowers ships 14 skills measured on 2026-09-14, 15 from v6.3.0 (09-21); re-checked 2026-11: latest v7.0.2 (Appendix D) — not the 20 circulating online (that number confuses it with a Chinese fork). Four groups, four jobs:
 
 | Group | Skills | Key constraint |
 |---|---|---|
@@ -226,7 +226,7 @@ The tiering of step 5 is worth copying: the early rounds let the original implem
 
 Task reports use a four-value status protocol; all four are indispensable:
 
-```
+```text
 DONE                 complete; may proceed to the next task
 DONE_WITH_CONCERNS   complete with reservations (list attached)
 NEEDS_CONTEXT        insufficient information; needs more context
@@ -267,7 +267,7 @@ The ledger records four things: status, rounds, model, tokens. Read it before ev
 
 Only four classes of thing should stop and ask a human: irreversible or destructive operations, security-sensitive actions, side effects outside the working tree (merge / push / publish), and a plan that is thoroughly broken. Everything else is self-adjudicated, with one record left behind:
 
-```
+```text
 Ruling: adopt the platform-standard field naming — rationale: removes one mapping — cost: 3 renames
 ```
 
@@ -398,7 +398,7 @@ The value of this pattern is zero infrastructure cost: **state is just files com
 
 The six levers double as an acceptance checklist: schedulable (the trigger lives in configuration, not in someone's to-do list), isolatable (tried in a worktree; rejected means discarded), verifiable (maker / checker separation), continuable (`STATE.md` across runs), auditable (run logs written to disk), and escalatable (over-limit is explicitly handed to one person, not a silent failure).
 
-The readiness tool in the source material, `loop-audit`, turns these items into a score: `Loop Ready: 58 / 100 · L1`. With "STATE present, verifier present, manual escalation path present" but "no deny-list, no cost cap, no run logs," it sits at this level without fix capability. The tool blocks CI directly with exit code 2, so it can serve as a gate (tool versions and dimensions will change; snapshot 2026-09).
+The readiness tool in the source material, `loop-audit` (illustrative tool), turns these items into a score: `Loop Ready: 58 / 100 · L1`. With "STATE present, verifier present, manual escalation path present" but "no deny-list, no cost cap, no run logs," it sits at this level without fix capability. The tool blocks CI directly with exit code 2, so it can serve as a gate (tool versions and dimensions will change; snapshot 2026-09).
 
 ### 22.3.8 Not Everything Should Be Looped
 
@@ -414,7 +414,7 @@ The previous section got the loop running. This section addresses the deadlier q
 
 The log excerpt in the source material is a standard incident sample:
 
-```
+```text
 03:14:02 › CI failed → dispatch a maker to fix
 03:16:41 › Tests still red → dispatch another maker
 03:21:08 › Tests still red → try a different angle
@@ -477,7 +477,7 @@ The two deployment modes measure differently:
 ### 22.4.5 Deny-Lists Must Be Mechanically Enforced, Not Pleaded
 
 ```yaml
-# gate.yaml
+# gate.yaml (illustrative config)
 deny:
   - "src/showcase/**"      # the public showcase layer; breaking it directly hurts appearances
   - "docs/primitives/**"   # core primitives documentation; team consensus
@@ -526,7 +526,7 @@ Another number is Grade C evidence: one blogger reports running 32 MRs through a
 
 The vast majority of teams should stop at the third tier, and even within the third tier, "auto-merge" should be opened only for low-risk changes. The fourth tier suits only a very few mature scenarios.
 
-One final reminder about selection criteria: **star count is not maturity**. The loop toolchain at the 10,000-star level has real methodology and real CLI documentation, but its unified entry point is still an early version and some sub-packages cannot be installed from package managers; the command-line agent at the 120,000-star level has a stable contract, sandbox tiers, and complete official CI integration — the best teaching vehicle; the plugin kernel at the 210,000-star level has beautiful ideas, but its release is still a preview. Write a big-star tool into your production dependencies on sight, and the tutorial will expire before it does. Three selection questions: Is the command-line contract stable? Can it run non-interactively? Is there official CI integration? Only when all three pass does it enter production (star counts and versions are snapshot 2026-09; re-verify before citing).
+One final reminder about selection criteria: **star count is not maturity**. The ~10k-star loop tooling tier (ralph-claude-code, strands and peers) has real methodology and real CLI documentation, but its unified entry point is still an early version and some sub-packages cannot be installed from package managers; the command-line agent at the 120,000-star level has a stable contract, sandbox tiers, and complete official CI integration — the best teaching vehicle; the 237k-star DeepSeek Harness has beautiful ideas, but its release is still a preview. Write a big-star tool into your production dependencies on sight, and the tutorial will expire before it does. Three selection questions: Is the command-line contract stable? Can it run non-interactively? Is there official CI integration? Only when all three pass does it enter production (star counts and versions are snapshot 2026-09; re-verify before citing).
 
 ## 22.5 The Four Lectures as a Ruler
 

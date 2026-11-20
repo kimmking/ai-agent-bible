@@ -99,6 +99,8 @@ The graph's update cadence decides its adversarial value. Log-driven edges (logi
 
 For the lag problem of rules and the graph, the only solution is to turn "confirming a new fraud case" into a structured store update, not a verbal debrief:
 
+The following is an illustrative DSL, not an existing CLI; defer to the current version's documentation:
+
 ```bash
 # Every confirmed fraud case flows back into three stores
 $ ragkit ingest ./new_cases/2026-08/*.jsonl   # case vector store
@@ -112,7 +114,7 @@ The third line matters as much as the first two: **the store is alive, so it mus
 
 ## 20.3 Workflow: The Investigation Assistant's Evidence-Chain Flow
 
-First, the verdict: **The investigation assistant's value is not "concluding for humans" but "compressing 25 minutes of information hauling into a 3-minute evidence chain".**
+First, the verdict: **The investigation assistant's value is not "concluding for humans" but "compressing 25 minutes of information hauling into a 4-minute evidence chain".**
 
 An investigator's daily work is three things: pulling records (accounts, transaction history, related parties), finding precedents (how this trick was judged before), and writing the report (conclusion plus grounds). The investigation assistant is designed as three stages around these three things, shown in Figure 20-2.
 
@@ -124,20 +126,23 @@ The investigation assistant's first mode of operation is embedding into the bloc
 
 ```python
 # finbot blocking chain (simplified sketch)
+BLOCK_CONF = 0.9                              # confidence threshold for auto-blocking high risk
 tx = monitor.next_transaction()               # tap into the real-time transaction stream
 g = KnowledgeGraph.query(device=tx.device)    # graph: look up same-device accounts
 if g.same_device_accounts(tx.device) >= 3:    # multiple accounts on one device, suspicious structure
     cases = RAG.search("同设备多账户 欺诈案例")  # retrieve historical precedents
     v = reasoner.judge(tx, g, cases)          # reasoning: verdict + confidence
-    if v.risk == "HIGH" and v.conf < threshold:
-        route_to_human(tx, v)                 # high risk, insufficient confidence: route to human review
+    if v.risk == "HIGH" and v.conf >= BLOCK_CONF:
+        block(tx, reason=v.explain)           # high risk, high confidence → auto-block, with the verdict's rationale
+    elif v.risk == "HIGH":
+        route_to_human(tx, v)                 # high risk, low confidence → route to human review
     else:
-        block(tx, reason=v.explain)           # block, with the verdict's rationale attached
+        pass_through(tx, v)                   # low risk → pass through, audit trail as usual
 ```
 
-Note that both branches carry grounds: the block's `reason` comes from the reasoner's explanation field, and the routed-to-human branch passes `tx` and `v` through in full. **There is no "silent block" branch** — every blocked transaction must get its reason within the same call.
+Note that every branch carries grounds: the block's `reason` comes from the reasoner's explanation field, and the route-to-human and pass-through branches pass `tx` and `v` through in full. **There is no "silent block" branch** — every blocked transaction must get its reason within the same call.
 
-Also note that the condition is written `v.risk == "HIGH" and v.conf < threshold`: **risk level and confidence are two independent criteria**, combining into four cases, each with its own destination — high-risk high-confidence goes to automatic blocking, high-risk low-confidence goes to human review, low-risk never enters disposition. Collapsing the two into one score throws away the "high risk but uncertain" quadrant — the one that most demands a human.
+Also note that the condition is written `v.risk == "HIGH" and v.conf >= BLOCK_CONF`: **risk level and confidence are two independent criteria**, combining into four outcomes, three destinations — high-risk high-confidence goes to automatic blocking, high-risk low-confidence routes to human review, low-risk passes through with the audit trail regardless of confidence. Collapsing the two into one score throws away the "high risk but uncertain" quadrant — the one that most demands a human.
 
 ### 20.3.2 The Three-Stage Investigation: Evidence, Attribution, Report
 
@@ -205,7 +210,7 @@ Regulators' and internal audit's replay requirements can be reduced to three que
 
 The third question is the most often ignored and the most often asked. Audit's concern is not only "was this decision right" but also "was this decision made properly" — if the threshold configuration auto-blocks everything above 0.9 and the system's verdict at the time was 0.94, the replay must be able to prove exactly that. Recording alternative paths is, in essence, putting the decision rules themselves into the evidence scope: **the grounds must be recorded, and so must the rules that produced the grounds.**
 
-The storage cost of the three questions is not small, but there is exactly one place to compromise: the retrieved original text can be stored as hash plus version number and fetched back on demand. **What cannot be compromised is completeness** — if any link is missing from the replay chain, audit's verdict is "the system is not auditable", and once that label is applied, the entire automated-blocking capability has to fall back to humans.
+The storage cost of the three questions is not small, but there is exactly one place to compromise: the retrieved original text can be stored as hash plus version number and fetched back on demand. **What cannot be compromised is completeness** — if any link is missing from the replay chain, audit's verdict is "the system is not auditable", and once that label is applied, the entire automated-blocking capability has to fall back to humans (engineering judgment).
 
 **Anti-pattern: false blocks that cannot be appealed.** The blocked user has nowhere to complain, and support can only repeat "the system judged it risky". This is not an experience problem; it is a regulator-incident-in-waiting. The appeal entrance and the rollback capability must live in the architecture (bottom right of Figure 20-1), not in support scripts.
 
@@ -244,7 +249,7 @@ The most watchable indirect indicator in the quality layer is the **appeal succe
 
 How to set thresholds? Three sources, in priority order: the historical baseline (mean and fluctuation band of the same hours over the last 90 days), business constraints (a ceiling on the funds that false blocks can touch), regulatory requirements (some numbers leave no room to negotiate). ⚠ specific values must be set from your own institution's data; this chapter gives no generic numbers — copying someone else's thresholds equals having none.
 
-Alert grading follows the P0–P3 four levels, each with its own action: P0 urgent — real-time blocking plus human review; P1 high — automatic block plus evidence retention; P2 medium — flag and observe; P3 low — record only. Grading has exactly one purpose: **press the scarce human attention onto what most needs blocking**.
+Alert grading follows the P0–P3 four levels; alert levels themselves follow Chapter 11's three tiers (FATAL / RETRY / IGNORE), and P0–P3 is a disposition priority scale operating at a different layer — each with its own action: P0 urgent — real-time blocking plus human review; P1 high — automatic block plus evidence retention; P2 medium — flag and observe; P3 low — record only. Grading has exactly one purpose: **press the scarce human attention onto what most needs blocking**.
 
 ## Chapter Summary
 

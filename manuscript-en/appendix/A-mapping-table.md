@@ -1,8 +1,10 @@
-<!-- translated from manuscript/appendix/A-映射总表.md on 2026-11-20 -->
+<!-- translated from manuscript/appendix/A-映射总表.md on 2026-11-21 -->
 
 # Appendix A Master Mapping Table: Five Lecture Series ↔ Book Chapters
 
 > A complete crosswalk from the 92 lectures to the 39 chapters, for tracing material back to its source. The original courseware lives in `kkai/agent-series/` (snapshot 2026-11-11 / 09).
+>
+> Additional sources (non-numbered lectures, not listed in the tables above): Preface ← Part1-Map / Course Overview; Chapter 1 ← Part1-Summary.
 
 ## Part 1 · Principles (11 lectures → Part 1)
 
@@ -120,3 +122,50 @@
 | Part5-11 | Evaluation and Quality Gates | Chapter 38 |
 | Part5-12 | Finance Use Cases and Compliance | Chapter 39 |
 | Part5-13 | Engineering Platforms (elective) | Chapter 38 |
+
+## Chapter → Lecture Reverse Lookup
+
+> Rolled up in reverse from the tables above: which lectures were merged into each chapter, one row per chapter. For the sources of the Preface and Chapter 1, see "Additional sources" at the top.
+
+| Chapter | Lectures merged |
+|---|---|
+| Preface | Part1-Map / Course Overview (non-numbered lecture) |
+| Chapter 1 | Part1-Summary (non-numbered lecture) |
+| Chapter 2 | Part1-01, Part1-10 |
+| Chapter 3 | Part1-02, Part1-08 |
+| Chapter 4 | Part1-03 |
+| Chapter 5 | Part1-07 |
+| Chapter 6 | Part1-05 |
+| Chapter 7 | Part1-06 |
+| Chapter 8 | Part1-09 |
+| Chapter 9 | Part1-11 |
+| Chapter 10 | Part1-04 |
+| Chapter 11 | Part2-01 |
+| Chapter 12 | Part2-02 |
+| Chapter 13 | Part2-03 |
+| Chapter 14 | Part2-04 |
+| Chapter 15 | Part2-05–07 |
+| Chapter 16 | Part2-08–10 |
+| Chapter 17 | Part2-11–12 |
+| Chapter 18 | Part2-13 |
+| Chapter 19 | Part2-14 |
+| Chapter 20 | Part2-15 |
+| Chapter 21 | Part2-16 |
+| Chapter 22 | Part3-01–04 |
+| Chapter 23 | Part3-05–06 |
+| Chapter 24 | Part3-07 |
+| Chapter 25 | Part3-08–16, Part3-20–25, Part3-38 (for the deep dives into 20–22, see also Chapters 30 / 34) |
+| Chapter 26 | Part3-17–19, Part3-26–28 |
+| Chapter 27 | Part3-29–32 |
+| Chapter 28 | Part3-33–37 (the deep dives into 34 / 36 are in Chapter 30) |
+| Chapter 29 | Part4-01 |
+| Chapter 30 | Part4-02–06 (also includes the deep dives into Part3-21 / 22 / 34 / 36) |
+| Chapter 31 | Part4-07–09 |
+| Chapter 32 | Part4-10–11 |
+| Chapter 33 | Part4-12 |
+| Chapter 34 | Part4-13–14 (also includes the deep dive into Part3-20) |
+| Chapter 35 | Part5-01–03 |
+| Chapter 36 | Part5-04–06 |
+| Chapter 37 | Part5-07–09 |
+| Chapter 38 | Part5-11, Part5-13 |
+| Chapter 39 | Part5-10, Part5-12 |

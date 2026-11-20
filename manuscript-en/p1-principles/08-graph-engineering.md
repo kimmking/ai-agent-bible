@@ -62,9 +62,11 @@ class State(TypedDict):
     risk_level: str        # risk level
     retries: int           # retry counter; the basis for loop-edge guardrails
     evidence_ids: list     # evidence references, for review and traceability
+    last_node: str         # last executed node; used by fuse when packaging the handoff
+    failure_reason: str    # most recent failure reason; used by the fallback edge and fuse
 ```
 
-Each of the four fields has a job: `retries` is the counter behind the loop-edge guardrail—the routing function reads it to decide fallback or fuse; `evidence_ids` serves the review node and downstream auditing, echoing Chapter 15's requirement that "every conclusion is replayable." State fields are the graph's common language—before adding a field, ask: which nodes read it? Who writes it? Never add a field with no consumer.
+Each of the six fields has a job: `retries` is the counter behind the loop-edge guardrail—the routing function reads it to decide fallback or fuse; `evidence_ids` serves the review node and downstream auditing, echoing Chapter 15's requirement that "every conclusion is replayable"; `last_node` and `failure_reason` are written by the fallback edge and read by the fuse node (Sections 8.3.2 and 8.3.3). State fields are the graph's common language—before adding a field, ask: which nodes read it? Who writes it? Never add a field with no consumer.
 
 ### 8.2.2 Minimal Modeling: Six Beats
 
@@ -123,7 +125,7 @@ def route(state) -> str:
     return "fuse"                          # backstop: rather fuse than spin
 ```
 
-Note the second branch: **in high-risk scenarios, fuse takes priority over retry**. The common wrong ordering is to check retry first and risk second, and the result is a high-risk operation retried over and over—every retry is a real execution of a dangerous action. Branch ordering is itself a safety design.
+Note the second if (the third branch): **in high-risk scenarios, fuse takes priority over retry**. The common wrong ordering is to check retry first and risk second, and the result is a high-risk operation retried over and over—every retry is a real execution of a dangerous action. Branch ordering is itself a safety design.
 
 Routing functions also need tests. Their advantage: deterministic inputs and outputs, so plain unit tests cover them—give a set of state samples and assert the target node each one returns. This test costs orders of magnitude less than end-to-end evaluation of the whole graph, yet blocks most flow-level regressions—**branch coverage of route is the highest-ROI test investment in Graph Engineering.**
 
@@ -329,10 +331,10 @@ edges:
     - [classify, risk_check]
     - [execute, verify]
   conditional:
-    node: risk_check
-    route: { pass: execute, block: reject }
-    node: verify
-    route: { ok: END, fail: retry_gate }
+    - node: risk_check
+      route: { pass: execute, block: reject }
+    - node: verify
+      route: { ok: END, fail: retry_gate }
   loop:
     retry_gate: { to: execute, max_retries: 3 }
   fuse:

@@ -128,7 +128,9 @@ tracer = trace.get_tracer("finbot")
 
 with tracer.start_as_current_span("llm.call") as s:
     s.set_attribute("model", "gpt-4o")
-    s.set_attribute("tokens", 1280)      # input tokens
+    s.set_attribute("tokens_in", 1280)     # input tokens
+    s.set_attribute("tokens_out", 210)     # output tokens
+    s.set_attribute("cache_read", 0)       # cache hits recorded separately (Chapter 12)
     # ... call the model ...
 # Export to Langfuse / Phoenix or other backends and the full chain becomes visible
 ```
@@ -303,7 +305,7 @@ Alerts without severity levels equal no alerts. Three levels suffice:
 
 The anti-pattern is "all errors alert at the same level." The consequence is not missed reports but **alert fatigue**: after two hundred messages a day, the on-call person starts ignoring in bulk, and the one truly fatal alert gets ignored with the rest. Severity levels are not about ranking badness; they are about **protecting attention, the scarce resource** — every alert allowed to wake a human must be worth that price.
 
-For thresholds, means are meaningless; use quantiles: latency at P99, cost at P95, error rate over a 5-minute sliding window. Chapter 20 extends this set into the three-tier alerting of risk control (transaction counts, win rate, P&L) — same lineage of thinking: **each tier of monitoring watches only the anomalies its own tier can explain**.
+For thresholds, means are meaningless; use quantiles: latency at P99, cost at P95, error rate over a 5-minute sliding window. Chapter 20 extends this set into the three-tier alerting of risk control — volume (case counts), quality (false-blocks and appeals), P&L — same lineage of thinking: **each tier of monitoring watches only the anomalies its own tier can explain**.
 
 ### 11.5.2 Where Thresholds Come From
 

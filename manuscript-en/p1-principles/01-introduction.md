@@ -33,7 +33,7 @@ One counterexample makes the point. A team built an "intelligent customer-servic
 
 Beginners most often confuse the boundaries among these three layers:
 
-```
+```text
 Model               — tokens in, tokens out. No state, no memory, no tools.
 Agent               — model + loop + tool surface + state. Has control flow, can take multiple steps.
 Agent System        — Agent + peripherals (gateway, storage, monitoring, approvals, evals). Can go to production.
@@ -154,6 +154,7 @@ The six steps map to six chapters:
 1. **Read the documentation** (Chapter 2): load `AGENTS.md` to learn the output format, the currency units, and the forbidden phrasing (for instance, it cannot write "suspected money laundering"; it can only write "matched rule R-107").
 2. **Understand the task per the spec** (Chapter 2): translate "anomaly" into decidable conditions—a rule match, an amount that jumps 3x, a counterparty on the blacklist.
 3. **Loop reasoning** (Chapter 3): query the account, then the transactions, then the rules, deciding each next step from the previous result.
+
 4. **Call tools, write memory** (Chapters 5, 6): retry and annotate failed tool calls; write intermediate findings to a scratchpad to avoid repeat queries.
 5. **Graph orchestration** (Chapter 8): if the transactions exceed 200, take the "batched query" branch; if a high-risk rule matches, jump straight to the "escalate to a human" node.
 6. **Evaluation guard** (Chapter 10): before output, run structured validation and a golden-set comparison; regenerate on format errors or unsupported conclusions.
@@ -171,7 +172,7 @@ The six parts form one dependency chain:
 - **Part 5 Anatomy** (Chapters 29–34): why five mature harnesses are built the way they are, and which part you should borrow.
 - **Part 6 Multimodal** (Chapters 35–39): the other half beyond text—from noise to the production line.
 
-Three reading paths (the Preface sketched them; here is the finer trade-off):
+Three reading paths (the route in the preface is the condensed one — 5 chapters, about 2 hours; this is the expanded route: 8 required + 3 optional chapters, about 3–4 hours):
 
 | Path | Required | Optional | Estimated |
 |---|---|---|---|
@@ -196,7 +197,7 @@ When FinBot was chartered, the first thing the team wrote was not a prompt but a
 # finbot/harness.yaml — defaults fixed on the day the project was chartered
 loop:
   max_steps: 12            # force convergence past 12 beats; output "investigation incomplete"
-  max_tokens: 60000        # context budget for a single investigation
+  max_tokens: 60000        # cumulative token budget (billed across ticks; per-tick window cap is 38k — Appendix D F5)
   max_tool_calls: 8        # total tool-call ceiling
   exit:
     - task_done: "report.schema_valid and report.evidence_complete"

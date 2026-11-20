@@ -63,7 +63,7 @@ Miss any of the three questions and the evaluation is empty. Most evaluations ge
 
 ## 29.2 The Eight Decision Points
 
-The eight columns are the table skeleton of the whole Part. Chapter 30 goes deep on "this column" vendor by vendor; Chapter 31 cross-cuts "different answers to the same column."
+The eight rows are the table skeleton of the whole Part. Chapter 30 goes deep on "this column" vendor by vendor; Chapter 31 cross-cuts "different answers to the same column."
 
 | # | Decision point | What it must answer | Knock-on effects of a change |
 |---|---|---|---|
@@ -134,7 +134,7 @@ The last four rows do not decide boundary hardness; they decide whether this thi
 
 **Row 6, extension mechanism.** The five tiers of programmability (config → skill → hook → plugin → fork) differ enormously in cost and compatibility; Chapter 32 analyzes them tier by tier. Here you only need one criterion: **is the extension point "adding capability" or "changing behavior"?** Add capability with config and skill; change behavior with hook and plugin; fork only to change the kernel. Pick a tier too high and upgrades will drag you down.
 
-**Row 7, observability.** Logs and event streams are two different species. Logs are text for humans to read; event streams are structured records for programs to consume. To hook into an audit system or automate alerting, you need the latter. WorkBuddy's `audit-log/*.jsonl` is the canonical implementation of this row: one file per day, append-only, naturally tamper-proof and easy to archive (Grade B evidence, from local directory observation).
+**Row 7, observability.** Logs and event streams are two different species. Logs are text for humans to read; event streams are structured records for programs to consume. To hook into an audit system or automate alerting, you need the latter. WorkBuddy's `audit-log/*.jsonl` is the canonical implementation of this row: one file per day, append-only — appending makes silent tampering hard (engineering judgment; holds only with read-only directory permissions) — and easy to archive (Grade B evidence, from local directory observation).
 
 **Row 8, distribution and trust.** This row is the most easily ignored, yet it is often a one-vote veto: a single binary passes intranet approval; an npx pull does not; a marketplace package must pass supply-chain review; a subscription model is outright disqualified where data cannot leave the domain. Ask it in the first round of evaluation and you can save two weeks of technical validation later.
 
@@ -164,7 +164,7 @@ Evidence grading: this table is a composite of Grade A direct evidence and Grade
 
 **This axis is not a ranking.** It measures one specific property: how far the enforcement point of the boundary is from the application layer. Closer to the kernel, the more it "blocks"; closer to the application, the more it "records." Security and compliance divide labor along this axis rather than compete for the top — that is the main thread of Section 31.2.
 
-The ordering of the two vendors in the middle depends on the judging dimension: on mechanism strength, DSH's sandbox backend is a plugin, replaceable and also mis-replaceable; on the governance surface, WorkBuddy's approval and audit are more complete. This chapter follows Part B's presentation order and does not imply strength or weakness.
+The ordering of the two vendors in the middle depends on the judging dimension: on mechanism strength, DSH's sandbox backend is a plugin, replaceable and also mis-replaceable; on the governance surface, WorkBuddy's approval and audit are more complete. This chapter's table order and Chapter 30's presentation order agree on the first three vendors and reverse the last two (Chapter 30 covers Pi first, then DSH); the ordering does not imply strength or weakness.
 
 ### 29.3.1 Both Extremes Are Self-Consistent
 
@@ -202,7 +202,7 @@ The common thread of the three misplacements: they all ask "is it strict enough,
 
 **The purpose of reading source code is not to judge better or worse; it is to obtain the verbatim text of the defaults.** The method is fixed at five steps:
 
-1. **Clone and pin the version.** Record the commit and date into the forensics directory. All citations use that commit; never use phrasings like "the latest version" that expire.
+1. **Clone and pin the version.** Record the commit and date into the forensics directory. All citations use that commit; never use phrasings like "the latest version" that expire. This manuscript itself did not log per-conclusion commits — a discipline item for the book to improve (see Appendix D).
 2. **Read policy statements.** "We do not do X," as written in READMEs and design docs, is the class of evidence least likely to expire, because it expresses intent rather than implementation.
 3. **Find config keys.** The names of configuration options are themselves design statements: the existence of keys like `writable_roots`, `allowed_sandbox_modes`, `approval_policy` proves that a boundary was explicitly designed.
 4. **Run behaviors.** For closed-source products this is the primary method: record three reproducible behaviors (rejection, failure message, escalation path), then enumerate the on-disk directories.

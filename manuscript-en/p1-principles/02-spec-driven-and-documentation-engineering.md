@@ -12,7 +12,7 @@ First, the verdict: **the payoff of Spec-Driven Development (SDD) lies not in "w
 
 Chapter 1 split contracts into task, capability, and behavior layers; the easiest one to skip is the task contract. The typical symptom of skipping it is the same fatigue recurring throughout a day. The courseware recorded that day in full:
 
-```
+```text
 09:00  Write me a payment gateway signature       — it runs
 11:00  Switch to HMAC-SHA256                      — done, but callback verification untouched
 14:00  Why 401 in production?                     — sorry, I didn't consider the timestamp window
@@ -56,7 +56,7 @@ This section covers the skeleton of SDD. The verdict: **SDD replaces "writing co
 
 The courseware's mental model treats the AI as a compiler:
 
-```
+```text
 SOURCE (source)      Spec — the source of truth, written by humans
 COMPILE (compile)    AI Agent — multi-step refinement, not a one-shot guess
 ARTIFACT (artifact)  Code — if unsatisfied, delete and regenerate
@@ -113,7 +113,7 @@ Then  the gateway HMAC-SHA256-signs + adds the auth header + forwards upstream +
 
 Note what P1/P2/P3 mean: **priority is delivery order**. Do P1 first; talk about the rest later. This discipline directly rules out the meeting-room illusion that "everything is important."
 
-**Gate three: asking until clear.** `/speckit.clarify` is the least glamorous gate with the highest payoff. It runs one question at a time, forcing assumptions hidden in heads into requirements written in black and white. This session (2026-04-07) had 5 rounds of clarification; a few typical exchanges:
+**Gate three: asking until clear.** `/speckit.clarify` is the least glamorous gate with the highest payoff. It runs one question at a time, forcing assumptions hidden in heads into requirements written in black and white. This session (2026-04-07) had 5 rounds of clarification; of the 5 rounds, 4 typical questions are excerpted below:
 
 | Clarification question | Resolution | Lands in which requirement |
 |---|---|---|
@@ -293,7 +293,7 @@ Three tiers of scope decide which document overrides which:
 
 The names differ but the essence is the same: `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex and the general convention), `.cursorrules` (Cursor) — all are "resident briefings for the Agent." The load order is a fixed six beats:
 
-```
+```text
 startup → read user-level → read project-level → read team-level → merge (specific overrides general) → enter the Loop
 ```
 
@@ -404,7 +404,7 @@ Conversely, the cost of a missing foundation is concrete too. Without a spec, th
 
 FinBot's first week after kickoff produced no code — it produced two directories: `specs/` and three documents at the project root. Below is the trimmed real structure (config keys taken from the courseware case; the numbers are teaching figures — pedagogical calibration).
 
-```
+```text
 finbot/
 ├── CLAUDE.md                     # six-section main file, navigation only
 ├── docs/

@@ -104,7 +104,7 @@ v2's three officially documented breaking changes: any old tutorial copied verba
 
 The three breaking changes: a brand-new plugin API (v1 plugins do not run on v2); the Server API changed contract (migrated to `@opencode/client`); TUI configuration merged (the layered `tui.json(c)` is deprecated, replaced by a single global `~/.config/opencode/cli.json`, auto-migrated on first launch).
 
-Two "kept but not active" regressions deserve even more vigilance: the `lsp` configuration is kept but not run; `request.body` (temperature and the like) is kept but not sent with requests. Claimed capabilities must be tested item by item — this is the book's consistent stance on closed-source and fast-iterating products (Grade C: behavior as described in the migration docs, pending re-verification in the target environment). Community material is largely stuck at v1; before citing any configuration found online, you must pin the version number and run it yourself once: that is the terminology tax, and this chapter pins everything to v2.2.7.
+Two "kept but not active" regressions deserve even more vigilance: the `lsp` configuration is kept but not run; `request.body` (temperature and the like) is kept but not sent with requests. Claimed capabilities must be tested item by item — this is the book's consistent stance on closed-source and fast-iterating products (Grade A · official migrate docs). Community material is largely stuck at v1; before citing any configuration found online, you must pin the version number and run it yourself once: that is the terminology tax, and this chapter pins everything to v2.2.7.
 
 Paying the terminology tax can be standardized into three steps, written into the team's onboarding spec: **step one, pin the version** — every configuration appearing in materials is annotated "verified on vX.Y.Z"; **step two, run the minimal verification** — new configurations first run through a minimal loop in a throwaway directory, not straight into the project repo; **step three, record the divergences** — any behavior that contradicts the documentation goes into the internal known-issues table, with the version number attached. These three steps cost about an hour, while skipping them costs at least a day per incident — and in most cases a production outage on top.
 
@@ -142,7 +142,9 @@ OpenCode's handling of one request, taken apart (Grade B: an execution model gen
 
 Against the loop's four beats in Chapter 3, steps 3, 5, and 6 are the engineered versions of perception, action, and observation; what genuinely differs across implementations is only step 2 (what capabilities get registered) and step 4 (which layer the permission intercept sits on). When writing a self-built kernel, these two positions correspond to the `tools` and `permission` slots in Chapter 32's skeleton.
 
-Each of the six steps hides half a pitfall, worth calling out one by one: step 1's pitfall is assuming the server follows the terminal — it is actually user-level resident, and killing the terminal does not kill it; step 2's pitfall is the merge direction of the six configuration layers — ordinary settings are nearest-first, so when debugging, temporarily empty the project-root configuration first and confirm the problem is not in the configuration layer before digging deeper; step 3's pitfall is tool declarations inconsistent with actual capabilities — a tool declared but not registered gets rejected at step 4; step 4's pitfall was already covered — ordinary settings and hard constraints run in opposite directions; step 5's pitfall is write-back without truncation, stdout flooding straight back into the window; step 6's pitfall is a wrap-up condition that only checks "no tool_call," forgetting the two hard exits of step limit and budget limit (corresponding to Chapter 3's triple termination).
+Each of the six steps hides half a pitfall, worth calling out one by one: step 1's pitfall is assuming the server follows the terminal — it is actually user-level resident, and killing the terminal does not kill it; step 2's pitfall is the merge direction of the six configuration layers — ordinary settings are nearest-first, so when debugging, temporarily empty the project-root configuration first and confirm the problem is not in the configuration layer before digging deeper; step 3's pitfall is tool declarations inconsistent with actual capabilities — a tool declared but not registered gets rejected at step 4;
+
+step 4's pitfall was already covered — ordinary settings and hard constraints run in opposite directions; step 5's pitfall is write-back without truncation, stdout flooding straight back into the window; step 6's pitfall is a wrap-up condition that only checks "no tool_call," forgetting the two hard exits of step limit and budget limit (corresponding to Chapter 3's triple termination).
 
 ### 34.2.2 LSP Diagnostic Write-Back: The Hardest Differentiator, and the Easiest One to Get Wrong
 
@@ -196,21 +198,25 @@ The right way to compare is Chapter 29's eight decision points: each cell only r
 
 **The first four decision points (tools / editing / permissions / context):**
 
-| Decision point | OpenCode | Codex | Claude Code | WorkBuddy | Pi | DSH |
-|---|---|---|---|---|---|---|
-| Tool surface | shell / edit / read + LSP (v2 regression) | apply_patch + exec | Read / Edit / Bash + hook | skills + MCP surface | 4 tools | ctx.* capability surface |
-| Editing primitive | edit (v2 merge) | Structured patch | Unique-string replacement | Product-grade wrapping | Whole-file write | Provided by plugins |
-| Permission boundary | Rules + hard policy | Approval → rules → OS sandbox | hooks priority chain | Product policy / approval | Unguarded | Plugin sandbox |
-| Context | subagent + Code Mode | Compression | memory + skills | Directory tree (inferred) | Session tree | Append-only ledger |
+| Harness | Tool surface | Editing primitive | Permission boundary | Context |
+|---|---|---|---|---|
+| OpenCode | shell / edit / read + LSP (v2 regression) | edit (v2 merge) | Rules + hard policy | subagent + Code Mode |
+| Codex | apply_patch + exec | Structured patch | Approval → rules → OS sandbox | Compression |
+| Claude Code | Read / Edit / Bash + hook | Unique-string replacement | hooks priority chain | memory + skills |
+| WorkBuddy | skills + MCP surface | Product-grade wrapping | Product policy / approval | Directory tree (inferred) |
+| Pi | 4 tools | Whole-file write | Unguarded | Session tree |
+| DSH | ctx.* capability surface | Provided by plugins | Plugin sandbox | Append-only ledger |
 
 **The last four decision points (state / extension / observability / distribution):**
 
-| Decision point | OpenCode | Codex | Claude Code | WorkBuddy | Pi | DSH |
-|---|---|---|---|---|---|---|
-| State recovery | server + SQLite | rollout / approval storage | JSONL sessions | Directory tree + traces | JSONL session tree | Revocable mounts |
-| Extension mechanism | All five tiers open | Rules + MCP | hooks / skills / subagent | skills / plugins / MCP | Same-process TS | ctx.* extension points |
-| Observability | OpenAPI + SSE + debug paths | Statically auditable rules | hooks events + transcript | traces / audit-log | Readable session tree | Trajectory |
-| Distribution trust | MIT · no process sandbox | Partially open source · OS sandbox | Closed source · open-source SDK | Closed source · account governance | Open-source minimal · unguarded | Open source · uninstall-rollback |
+| Harness | State recovery | Extension mechanism | Observability | Distribution trust |
+|---|---|---|---|---|
+| OpenCode | server + SQLite | All five tiers open | OpenAPI + SSE + debug paths | MIT · no process sandbox |
+| Codex | rollout / approval storage | Rules + MCP | Statically auditable rules | Partially open source · OS sandbox |
+| Claude Code | JSONL sessions | hooks / skills / subagent | hooks events + transcript | Closed source · open-source SDK |
+| WorkBuddy | Directory tree + traces | skills / plugins / MCP | traces / audit-log | Closed source · account governance |
+| Pi | JSONL session tree | Same-process TS | Readable session tree | Open-source minimal · unguarded |
+| DSH | Revocable mounts | ctx.* extension points | Trajectory | Open source · uninstall-rollback |
 
 ![Figure 34-2 Six harnesses × eight decision points master table](../../figures-en/fig-34-2.svg)
 
@@ -226,7 +232,7 @@ The landing point of the comparison is not a ranking — it is constraints. Thre
 
 **Constraint A: model neutrality / code stays in-domain.** Pick OpenCode: BYOK to 75+ providers, can point at an intranet gateway, policies as a provider whitelist. The full cost of this route was already listed in Section 34.1 — configuration, models, permission boundaries, and version terminology are all carried by you. It fits organizations that treat "code stays in-domain" as a hard constraint and have a platform team to absorb the configuration burden.
 
-**Constraint B: out-of-the-box code quality.** Pick Claude Code / CodeBuddy: model and harness co-tuned, mature ecosystem, low onboarding cost. The cost is model and account lock-in — once the vendor adjusts pricing or policy, switching cost suddenly materializes. The mitigation is precisely a side product of Constraint A's route: skill assets are same-source across three edges; you can lock the tool, but not the accumulation.
+**Constraint B: out-of-the-box code quality.** Pick Claude Code (or a comparable closed-source controlled execution layer): model and harness co-tuned, mature ecosystem, low onboarding cost. The cost is model and account lock-in — once the vendor adjusts pricing or policy, switching cost suddenly materializes. The mitigation is precisely a side product of Constraint A's route: skill assets are same-source across three edges; you can lock the tool, but not the accumulation.
 
 **Constraint C: a minimal auditable kernel.** Pick Pi or Chapter 32's self-built minimal kernel: four tools plus a thousand-token prompt, all behavior readable, every line explicable. The cost is that governance, observability, and recovery must all be built by you — it suits scenarios where "explicability" is the first constraint (regulatory review, safety-critical), not daily development.
 

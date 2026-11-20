@@ -1,78 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 6-1 三类记忆 × 三层作用域矩阵</title>
-  <desc>行是语义/情景/程序三类记忆，列是用户级/项目级/全局级三层作用域，下方上下文窗口为易失现货，两者之间有读与写两条通路。</desc>
+  <title>図 6-1 3 種のメモリ × 3 層のスコープ行列</title>
+  <desc>行は意味/エピソード/手続きの 3 種メモリ、列はユーザー級/プロジェクト級/グローバル級の 3 層スコープ、下のコンテキストウィンドウは揮発性の現物で、両者の間に読みと書きの 2 本の経路がある。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
-  <text x="64" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 6-1　三类记忆 × 三层作用域，及与上下文窗口的读写关系</text>
-  <text x="64" y="64" font-size="12" fill="#64748b">行＝记忆类型（存什么），列＝作用域（属于谁）；下方灰色条是本轮可用的上下文窗口，只装现货。</text>
+  <text x="64" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 6-1　3 種のメモリ × 3 層のスコープとコンテキストウィンドウの読み書き関係</text>
+  <text x="64" y="64" font-size="12" fill="#64748b">行＝メモリタイプ（何を保存するか）、列＝スコープ（誰のものか）。下の灰色の帯はこのターンで使えるコンテキストウィンドウで、現物だけを載せる。</text>
 
-  <text x="290" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">用户级</text>
-  <text x="290" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">tenant + user · 默认 7 天</text>
-  <text x="534" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">项目级</text>
-  <text x="534" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">project · 版本号递增</text>
-  <text x="778" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">全局级</text>
-  <text x="778" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">global · 只走发布流程</text>
+  <text x="290" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">ユーザー級</text>
+  <text x="290" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">tenant + user · デフォルト 7 日</text>
+  <text x="534" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">プロジェクト級</text>
+  <text x="534" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">project · バージョン番号が増加</text>
+  <text x="778" y="120" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">グローバル級</text>
+  <text x="778" y="138" font-size="10.5" fill="#64748b" text-anchor="middle">global · リリースフローのみ経由</text>
 
   <rect x="64" y="150" width="110" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="119" y="177" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">语义记忆</text>
-  <text x="119" y="198" font-size="10.5" fill="#475569" text-anchor="middle">记「是谁」</text>
+  <text x="119" y="177" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">意味メモリ</text>
+  <text x="119" y="198" font-size="10.5" fill="#475569" text-anchor="middle">「誰か」を記憶</text>
   <rect x="174" y="150" width="232" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="188" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">画像：角色 / 偏好</text>
-  <text x="188" y="197" font-size="11" fill="#475569">去噪后的稳定事实</text>
+  <text x="188" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">プロファイル：役割 / 好み</text>
+  <text x="188" y="197" font-size="11" fill="#475569">ノイズ除去後の安定した事実</text>
   <rect x="418" y="150" width="232" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="432" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">口径：术语 / 阈值</text>
-  <text x="432" y="197" font-size="11" fill="#475569">团队共识，可评审</text>
+  <text x="432" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">統一基準：用語 / 閾値</text>
+  <text x="432" y="197" font-size="11" fill="#475569">チームの合意、レビュー可</text>
   <rect x="662" y="150" width="232" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="676" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">规则库 / 禁用表述</text>
-  <text x="676" y="197" font-size="11" fill="#475569">硬约束，压过个性化</text>
+  <text x="676" y="176" font-size="12.5" font-weight="bold" fill="#0f172a">ルール集 / 禁止表現</text>
+  <text x="676" y="197" font-size="11" fill="#475569">ハード制約、パーソナライズに優先</text>
 
   <rect x="64" y="226" width="110" height="68" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="119" y="253" font-size="13" font-weight="bold" fill="#115e59" text-anchor="middle">情景记忆</text>
-  <text x="119" y="274" font-size="10.5" fill="#475569" text-anchor="middle">记「发生过什么」</text>
+  <text x="119" y="253" font-size="13" font-weight="bold" fill="#115e59" text-anchor="middle">エピソードメモリ</text>
+  <text x="119" y="274" font-size="10.5" fill="#475569" text-anchor="middle">何が起きたかを記録</text>
   <rect x="174" y="226" width="232" height="68" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="188" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">事件：投诉 / 到账慢</text>
-  <text x="188" y="273" font-size="11" fill="#475569">带时间戳，TTL 90 天</text>
+  <text x="188" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">イベント：クレーム / 入金遅延</text>
+  <text x="188" y="273" font-size="11" fill="#475569">タイムスタンプ付き、TTL 90 日</text>
   <rect x="418" y="226" width="232" height="68" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="432" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">判例 / 事故复盘</text>
-  <text x="432" y="273" font-size="11" fill="#475569">按项目归档，供溯因</text>
+  <text x="432" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">判例 / 事故の振り返り</text>
+  <text x="432" y="273" font-size="11" fill="#475569">プロジェクト別に保管、原因追及用</text>
   <rect x="662" y="226" width="232" height="68" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="676" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">变更 / 发布记录</text>
-  <text x="676" y="273" font-size="11" fill="#475569">只追加，不改写</text>
+  <text x="676" y="252" font-size="12.5" font-weight="bold" fill="#0f172a">変更 / リリース記録</text>
+  <text x="676" y="273" font-size="11" fill="#475569">追記のみ、書き換えない</text>
 
   <rect x="64" y="302" width="110" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="119" y="329" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">程序记忆</text>
-  <text x="119" y="350" font-size="10.5" fill="#475569" text-anchor="middle">记「怎么做成」</text>
+  <text x="119" y="329" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">手続きメモリ</text>
+  <text x="119" y="350" font-size="10.5" fill="#475569" text-anchor="middle">やり方を記録</text>
   <rect x="174" y="302" width="232" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
-  <text x="188" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">常用操作路径</text>
-  <text x="188" y="349" font-size="11" fill="#475569">个人习惯，弱约束</text>
+  <text x="188" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">よく使う操作経路</text>
+  <text x="188" y="349" font-size="11" fill="#475569">個人の習慣、弱い制約</text>
   <rect x="418" y="302" width="232" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
-  <text x="432" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">SOP / 提示模板</text>
-  <text x="432" y="349" font-size="11" fill="#475569">团队复用，可回归</text>
+  <text x="432" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">SOP / プロンプトテンプレート</text>
+  <text x="432" y="349" font-size="11" fill="#475569">チームで再利用、回帰テスト可</text>
   <rect x="662" y="302" width="232" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
-  <text x="676" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">标准调查流程</text>
-  <text x="676" y="349" font-size="11" fill="#475569">走发布，强约束</text>
+  <text x="676" y="328" font-size="12.5" font-weight="bold" fill="#0f172a">標準調査フロー</text>
+  <text x="676" y="349" font-size="11" fill="#475569">リリースに載せる、強い制約</text>
 
   <path d="M300,436 L300,376" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M680,374 L680,436" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
-  <text x="312" y="410" font-size="11" fill="#1d4ed8">读 recall：取回并注入窗口</text>
-  <text x="668" y="410" font-size="11" fill="#1d4ed8" text-anchor="end">写 write：会话结尾提炼落库</text>
+  <text x="312" y="406" font-size="11" fill="#1d4ed8">読み recall：<tspan x="312" dy="14">取り出してウィンドウへ注入</tspan></text>
+  <text x="668" y="406" font-size="11" fill="#1d4ed8" text-anchor="end">書き write：<tspan x="668" dy="14">セッション末尾で要点を整理して保存</tspan></text>
 
   <rect x="64" y="440" width="120" height="62" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="124" y="466" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">上下文窗口</text>
-  <text x="124" y="486" font-size="10.5" fill="#475569" text-anchor="middle">易失 · 会话即丢</text>
+  <text x="124" y="466" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">コンテキストウィンドウ</text>
+  <text x="124" y="486" font-size="10" fill="#475569" text-anchor="middle">揮発 · セッションで消失</text>
   <rect x="194" y="440" width="167" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="206" y="466" font-size="12" font-weight="bold" fill="#0f172a">system</text>
-  <text x="206" y="486" font-size="10.5" fill="#475569">硬约束、禁用表述</text>
+  <text x="206" y="486" font-size="10.5" fill="#475569">ハード制約、禁止表現</text>
   <rect x="371" y="440" width="167" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="383" y="466" font-size="12" font-weight="bold" fill="#0f172a">tools</text>
-  <text x="383" y="486" font-size="10.5" fill="#475569">工具描述与 schema</text>
+  <text x="383" y="486" font-size="10.5" fill="#475569">ツール説明と schema</text>
   <rect x="548" y="440" width="167" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="560" y="466" font-size="12" font-weight="bold" fill="#0f172a">history</text>
-  <text x="560" y="486" font-size="10.5" fill="#475569">本会话消息</text>
+  <text x="560" y="486" font-size="10.5" fill="#475569">本セッションのメッセージ</text>
   <rect x="725" y="440" width="169" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="737" y="466" font-size="12" font-weight="bold" fill="#0f172a">scratch</text>
-  <text x="737" y="486" font-size="10.5" fill="#475569">草稿、中间结论</text>
+  <text x="737" y="486" font-size="10.5" fill="#475569">下書き、中間結論</text>
 
-  <text x="64" y="534" font-size="12" fill="#0f172a">读时先按 user_id 过滤、再按 7 天衰减；写时先归纳入库，无来源与置信度不写。</text>
-  <text x="24" y="566" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="64" y="534" font-size="12" fill="#0f172a">読み時はまず user_id でフィルタし、次に 7 日減衰を適用。書き時はまず整理して保存し、出典と信頼度のないものは書かない。</text>
+  <text x="24" y="566" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

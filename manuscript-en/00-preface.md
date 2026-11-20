@@ -67,4 +67,4 @@ While writing this book I kept returning to one judgment: **we are not using mod
 
 The former is calling. The latter is design. Calling can run on inspiration; design must rest on structure. The next 39 chapters are that structure.
 
-![Figure 0-1 The knowledge map of the book](../../figures-en/fig-0-1.svg)
+![Figure 0-1 The knowledge map of the book](../figures-en/fig-0-1.svg)

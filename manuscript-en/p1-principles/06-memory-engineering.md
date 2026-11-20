@@ -35,7 +35,7 @@ The course material offers a quantified feel for it: an Agent without persistent
 
 Strip a memory system to its core and four operations remain: **Write, Read, Consolidate, Forget**. What they share is that all of them happen across loops — writing does not happen inside the current turn's reasoning, and reading does not necessarily serve the current turn either. Memory is therefore the loop's "external hard drive," not part of the context.
 
-Unrolled into a sequence, that is six beats: observe → encode → store → retrieve → inject → forget. Every beat must carry two fields: `user_id` and a TTL. Without ownership, memories get crossed between users; without an expiry, memories only accumulate dirt.
+Unrolled into a sequence, that is six beats: observe → encode → store → retrieve → inject → forget. Consolidation does not happen mid-session — consolidation happens in the wrap-up beat (the sixth). Every beat must carry two fields: `user_id` and a TTL. Without ownership, memories get crossed between users; without an expiry, memories only accumulate dirt.
 
 A minimal implementation makes the point (example code simplified per the course material):
 
@@ -43,6 +43,7 @@ A minimal implementation makes the point (example code simplified per the course
 # memory.py — minimal memory: write, retrieve, consolidate
 def remember(obs):
     emb = embed(obs)                  # encode: text to vector
+    # illustrative: in production, pass the write criteria (see 6.3) before retaining — not a bulk upsert of every observation
     store.upsert(user_id, emb, obs)   # store: persist keyed by owner
     consolidate(user_id)              # consolidate: distill into semantic memory
 
@@ -93,6 +94,10 @@ def build_memory_context(user_id, project_id, query):
 
 Note the position of the `owner=user_id` parameter: it must be part of the query conditions, not a post-filter. Post-filtering means the unauthorized data has already been read out of the store and merely not returned — from an audit standpoint, that still counts as "read." This is the same principle that will recur when Chapter 15 discusses data classification: **permissions must take effect before data is fetched, not before it is returned.**
 
+![Figure 6-1 Memory types × scope matrix](../../figures-en/fig-6-1.svg)
+
+Read the figure rows first, then columns: the rows are the three memory types — semantic / episodic / procedural (they decide "what gets stored"); the columns are the three scopes — user / project / global (they decide "whose it is and who may read it"); the gray bar at the bottom is the context window available in the current turn — it carries only spot inventory, and memory feeds it through two channels, read and write — the graphical version of Section 6.4's converged view.
+
 ### 6.2.1 Key Design and Migration
 
 Once scopes are fixed, changing them is expensive, so key design has to be right in v1. Four lessons, each from a real pitfall:
@@ -142,7 +147,7 @@ The `source` and `confidence` fields are the gates against pollution: on retriev
 
 Forgetting has three triggers, all indispensable:
 
-1. **TTL expiry**: 7 days by default, tuned per memory type. Episodic memories can be shorter; global conventions go by version number, not TTL.
+1. **TTL expiry**: set per memory type — the semantic consolidation window is 7 days; episodic memory is retained for 90 days (see `memory.yaml` in FinBot in Practice); global conventions go by version number, not TTL.
 2. **Time decay**: old memories get downweighted at retrieval time (`decay="7d"`); no need to actually delete, but they fall back in ranking.
 3. **Explicit retraction**: the user requests deletion, the fact is falsified, or the source is revoked. This one is the compliance floor — it must be a hard delete or a provably equivalent soft delete.
 
@@ -242,7 +247,7 @@ FinBot's memory layer is a two-table structure of "user profile + key events." T
 |---|---|---|
 | User profile entries | 120k | Semantic memory; 3.2 entries per user on average |
 | Cross-session hit rate | 88% | Share of new sessions whose first turn retrieves a valid profile |
-| Repeat-question drop | 31% | Before-vs-after comparison with memory enabled |
+| Repeat-question drop | 31% (relative) | Before-vs-after comparison with memory enabled |
 | Default TTL | 7 days | Episodic memory 90 days; global conventions go by version |
 
 The configuration changed only four parameters; the rest are defaults:
@@ -267,7 +272,7 @@ memory:
     on_conflict: supersede      # new facts supersede; old entries become read-only
 ```
 
-The before-vs-after comparison has an episode worth recording. In the first version with memory enabled, repeat questions did drop to 31%, but the escalation rate rose by 4 percentage points at the same time — episodic memories like "complained last time" were being stuffed into the context, the model treated them as current risk signals, and it turned conservative. The fix was not to delete memories but **segmented injection**: semantic memory goes into the "user background" section, episodic memory into the "historical reference" section, with the prompt stating explicitly that "past events do not represent the current state." After the change, the escalation rate fell back to within ±1 percentage point of baseline while the repeat-question drop held.
+The before-vs-after comparison has an episode worth recording. In the first version with memory enabled, repeat questions did drop 31% (relative), but the escalation rate rose by 4 percentage points at the same time — episodic memories like "complained last time" were being stuffed into the context, the model treated them as current risk signals, and it turned conservative. The fix was not to delete memories but **segmented injection**: semantic memory goes into the "user background" section, episodic memory into the "historical reference" section, with the prompt stating explicitly that "past events do not represent the current state." After the change, the escalation rate fell back to within ±1 percentage point of baseline while the repeat-question drop held.
 
 The conclusion of that episode matters more than any metric: **memory's effect depends not on what is stored but on where in the context it is placed after retrieval and in what capacity it appears.**
 
@@ -275,5 +280,5 @@ The conclusion of that episode matters more than any metric: **memory's effect d
 
 - Assembling and budgeting the context window: Chapter 4, "Pillar One: Context Engineering"
 - Chunking, reranking, and citation in the retrieval pipeline: Chapter 9, "Knowledge: Retrieval-Augmented Generation (RAG)"
-- Three philosophies of memory products compared (mem0 / beads / letta): Chapter 26, "State & Memory Layers and the Durable Base"
+- Three philosophies of memory products compared (mem0 and letta (memory layers) plus beads (a git-backed issue tracker that treats agent state as issues)): Chapter 26, "State & Memory Layers and the Durable Base"
 - Data classification and redaction in memory: Chapter 15, "Security, Compliance, and Human-in-the-Loop"

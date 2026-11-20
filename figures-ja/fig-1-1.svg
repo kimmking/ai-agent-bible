@@ -4,13 +4,13 @@
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
   <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
 <text x="60" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 1-1　五層ナレッジ体系：基盤 → 支柱 → エンジン → オーケストレーション、評価は縦に貫く</text>
-<text x="60" y="64" font-size="12" fill="#64748b">矢印の下向きは依存を示す：上の層が成立するには、下の層が先に成立していなければなりません。右側のガードレールは層を占有せず、4 層すべてにまたがります。</text>
+<text x="60" y="64" font-size="12" fill="#64748b">矢印の下向きは依存を示す：上の層が成り立つには、下の層が先に成り立つ必要がある。右端のガードレールは層を占めず、4 層すべてにまたがる。</text>
 <rect x="160.0" y="410" width="640" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
 <text x="180.0" y="437" font-size="15" font-weight="bold" fill="#0f172a">① 基盤　スペック + ドキュメント</text>
 <text x="180.0" y="458" font-size="11.5" fill="#475569">Spec-Driven Development · AGENTS.md / CLAUDE.md</text>
 <text x="784.0" y="437" font-size="11.5" fill="#2563eb" text-anchor="end">第 2 章</text>
 <rect x="220.0" y="330" width="520" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-<text x="240.0" y="357" font-size="15" font-weight="bold" fill="#0f172a">② 支柱　コンテキスト / ツール / メモリ / マルチエージェント</text>
+<text x="240.0" y="357" font-size="13" font-weight="bold" fill="#0f172a">② 支柱　コンテキスト / ツール / メモリ / マルチエージェント</text>
 <text x="240.0" y="378" font-size="11.5" fill="#475569">何を見る · 何をする · 何を覚える · 誰と協働する</text>
 <text x="724.0" y="357" font-size="11.5" fill="#0d9488" text-anchor="end">第 4–7 章</text>
 <rect x="280.0" y="250" width="400" height="66" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
@@ -18,14 +18,14 @@
 <text x="300.0" y="298" font-size="11.5" fill="#475569">感知 → 推理 → 動作 → 観察、＋ 1 つのプロンプト契約</text>
 <text x="664.0" y="277" font-size="11.5" fill="#0d9488" text-anchor="end">第 3 章</text>
 <rect x="340.0" y="170" width="280" height="66" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-<text x="360.0" y="197" font-size="15" font-weight="bold" fill="#0f172a">④ オーケストレーション＝グラフ</text>
-<text x="360.0" y="218" font-size="11.5" fill="#475569">ノード＋エッジ＋状態、フローの可視化・変更・再生</text>
+<text x="360.0" y="197" font-size="15" font-weight="bold" fill="#0f172a">④ オーケストレーション<tspan x="360.0" y="214" font-size="12">グラフエンジニアリング</tspan></text>
+<text x="360.0" y="230" font-size="11.5" fill="#475569">ノード＋エッジ＋状態、フローの可視化・変更・再生</text>
 <text x="604.0" y="197" font-size="11.5" fill="#7c3aed" text-anchor="end">第 8 章</text>
 <path d="M480,476 L480,488" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <path d="M480,396 L480,408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <path d="M480,316 L480,328" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <rect x="806" y="170" width="94" height="306" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="853" y="200" font-size="14" font-weight="bold" fill="#78350f" text-anchor="middle">⑤ ガードレール</text>
+<text x="853" y="200" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">⑤ ガードレール</text>
 <text x="853" y="222" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">Evals</text>
 <text x="853" y="248" font-size="11" fill="#92400e" text-anchor="middle">評価は層を占めず</text>
 <text x="853" y="266" font-size="11" fill="#92400e" text-anchor="middle">層をまたぎ</text>

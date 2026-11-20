@@ -123,8 +123,8 @@ One counterexample shows what it costs to lack a base. Teams without an event lo
 | Tool | Positioning | Stars (snapshot 2026-09) | License | Operations form |
 |---|---|---|---|---|
 | temporal | The industrial standard for durable execution | 22,816 | MIT | Self-managed cluster |
-| inngest | Serverless durable steps | 5,805 | NOASSERTION | Hosted / serverless |
-| restate | Fault tolerance built into the base | 4,375 | NOASSERTION | Self-hosted, lighter |
+| inngest | Serverless durable steps | 5,805 | NOASSERTION (license per repo LICENSE; to re-verify — Appendix D) | Hosted / serverless |
+| restate | Fault tolerance built into the base | 4,375 | NOASSERTION (license per repo LICENSE; to re-verify — Appendix D) | Self-hosted, lighter |
 
 ### 26.2.1 temporal: Use It for "Not Losing"; Use LoopX for "Control"
 
@@ -242,7 +242,9 @@ View this chapter inside the Five-Layer Coordinate System: L4 and L1 sandwich th
 
 FinBot's memory need originated in one concrete incident: for the same transaction, the specialist asked about it once on Monday, and on Thursday the Agent re-pulled the transaction history from scratch — and reached an intermediate conclusion inconsistent with Monday's. Following this chapter's method, the team did three things.
 
-Step one: install mem0 self-hosted (compliance requires data to stay inside the intranet) and wire in two explicit actions — write a summary when an investigation ends, recall by account when one begins. The write policy is explicit: only "conclusive facts of this case's investigation" may enter the store; exploratory queries along the way are never recorded. Before launch, recall was validated with 30 probe questions: 28 hits, 2 false recalls — both coming from expired old rules, fixed by adding timestamp-based filtering to memories. Before/after: duplicate queries dropped from an average of 3.2 per investigation to 1.1, and Thursday's intermediate conclusions no longer contradicted Monday's. Step two: take the "audit trail" out of mem0 — decision rationale goes into a separate append-only log, and mem0 stores only tidy-able semantic facts. This boundary paid off three months later in a regulatory inspection: the auditor asked "why was the conclusion A at the time," and the answer was in the audit log, not in memories that might already have been merged.
+Step one: install mem0 self-hosted (compliance requires data to stay inside the intranet) and wire in two explicit actions — write a summary when an investigation ends, recall by account when one begins. The write policy is explicit: only "conclusive facts of this case's investigation" may enter the store; exploratory queries along the way are never recorded. Before launch, recall was validated with 30 probe questions: 28 hits, 2 false recalls — both coming from expired old rules, fixed by adding timestamp-based filtering to memories. Before/after: duplicate queries dropped from an average of 3.2 per investigation to 1.1, and Thursday's intermediate conclusions no longer contradicted Monday's.
+
+Step two: take the "audit trail" out of mem0 — decision rationale goes into a separate append-only log, and mem0 stores only tidy-able semantic facts. This boundary paid off three months later in a regulatory inspection: the auditor asked "why was the conclusion A at the time," and the answer was in the audit log, not in memories that might already have been merged.
 
 Step three was the base decision. After evaluating, the team **did not adopt temporal**: FinBot's single investigation averages 25 minutes, and the cost of rerunning a failure is low — it fails the "long workflow that cannot lose state" test. They redirected that budget to exit detection and quotas. This "not choosing" proved more correct than any "choosing" — because the base's biggest cost is not the license; it is operations.
 

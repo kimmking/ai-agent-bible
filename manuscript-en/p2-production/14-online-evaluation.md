@@ -39,7 +39,7 @@ In the four-tier progression, shadow sits after offline and before canary, and t
 
 In shadow mode, the new version runs bypass on full traffic: it receives inputs identical to the live version's, fully executes reasoning and judgment, but **results never take effect, never persist, never touch users**. Its output is used only for per-transaction comparison against the version running in production.
 
-The shadow run of FinBot's new risk-control policy V2 produced this method's typical yield: during the shadow phase not one real transaction was blocked, yet the run captured real hit and false-block rates — hit rate 12.3%, essentially flat versus V1's 12.1%; false-block rate 0.02%, far below the 0.5% red line. **These two numbers are something the Golden Set can never produce**: they come from that day's real traffic distribution, not from samples labeled last week.
+The shadow run of FinBot's new risk-control policy V2 produced this method's typical yield: during the shadow phase not one real transaction was blocked, yet the run captured real hit and false-block rates — hit rate 12.3%, essentially flat versus V1's 12.1%; potential false-block rate (shadow-vs-live divergence) 0.02%, far below the 0.5% red line. **These two numbers are something the Golden Set can never produce**: they come from that day's real traffic distribution, not from samples labeled last week.
 
 ![Figure 14-1 Shadow mode architecture](../../figures-en/fig-14-1.svg)
 
@@ -50,6 +50,7 @@ Figure 14-1 draws shadow mode as four paths: a splitter feeds the same batch of 
 Shadow is not "a side run"; it has its own discipline:
 
 1. **Read-only, no writes**. The shadow version must not trigger any customer-facing side effect — no notifications sent, no charges made, no writes to business databases. FinBot's shadow policy calls only query-type tools, and verdicts are written to a separate comparison store. Chapter 5's tool tiering planted this constraint early: the shadow version's permission surface should be narrower than the live version's, not equal to it.
+
 2. **Same input, same conditions**. Comparison means something only when "inputs match": the shadow and live versions must see the same requests and the same data snapshot. If upstream data shifts between them, the comparison conclusion is waste paper.
 3. **Comparison needs a referee**. A per-transaction diff requires defining "who is right": in risk control there are explicit hit labels to check against; in open-domain Q&A use LLM-as-Judge (Chapter 10) plus human spot checks. A comparison without a referee is just two columns of numbers.
 
@@ -62,7 +63,7 @@ When the shadow run finishes, you hold two columns of verdicts. The comparison c
 | Criterion | Question | FinBot example |
 |---|---|---|
 | Hit rate | Does the new version miss anything | 12.3% vs 12.1% |
-| False-block rate | Does the new version over-block | 0.02% vs the 0.5% red line |
+| Potential false-block rate (shadow-vs-live divergence) | Does the new version over-block | 0.02% vs the 0.5% red line |
 | Divergence count | How many transactions the two versions disagree on | Divergent samples go to human review |
 
 Divergence count is the easiest to overlook and often the most informative: where divergences cluster is exactly where the old and new policies differ in understanding and where the Golden Set has no coverage. **Divergent samples are a more precious evaluation asset than "samples the new version got wrong"** — they point straight at the cognitive boundary between the two versions.
@@ -89,7 +90,7 @@ Once shadow comparison passes, enter canary: route 1% of real traffic to the new
 
 | Stage | Traffic | What to watch | Pass condition |
 |---|---|---|---|
-| Shadow | 100% bypass | Hit-rate and false-block-rate comparison | Flat against baseline and no red-line breach |
+| Shadow | 100% bypass | Hit-rate and potential-false-block-rate (divergence) comparison | Flat against baseline and no red-line breach |
 | Canary 1 | 1% | Harm metrics + user feedback | One full business cycle with no anomalies |
 | Canary 2 | 5% → 25% | Same, plus long-tail time windows | Metrics steady |
 | Full launch | 100% | Continuous monitoring | — |
@@ -102,9 +103,9 @@ The canary gate must be automatic. The reaction speed of humans watching dashboa
 
 ```yaml
 # Canary circuit-breaker thresholds: any breach auto-cuts traffic and reverts to the old version
-false_kill_rate:  > 0.5%    # false-block rate → triggers rollback
-hallucination_rate: > 1.0%  # hallucination rate → triggers rollback
-latency_p99:      > 800ms   # tail latency → triggers rollback
+false_kill_rate:    "> 0.5%"   # false-block rate → triggers rollback
+hallucination_rate: "> 1.0%"   # hallucination rate → triggers rollback
+latency_p99:        "> 800ms"  # tail latency → triggers rollback
 ```
 
 One counterintuitive discipline comes with it: **cheering metrics going up is not a pass reason**. Rising satisfaction, rising resolution rate — neither offsets a harm metric crossing the line; satisfaction is an average, while a false block lands on a specific person. The rollback plan must also meet one engineering requirement: **triggerable in one click, no waiting for a release**. Rollback goes through a config or traffic switch, not a redeploy of old code — the latter takes ten-plus minutes, and incidents cannot wait.
@@ -189,7 +190,7 @@ feedback:
   target: offline_regression_set   # flows back into Chapter 10's Golden Set
 ```
 
-The complete trajectory of new risk-control policy V2: offline gate all green (Chapter 10's criteria) → shadow on full traffic bypass: hit rate 12.3% vs V1's 12.1%, false-block rate 0.02%, far below the 0.5% red line, and not one real transaction blocked during comparison → canary 1% → 5% → 25%, harm metrics steady throughout → full launch. Contrast one real incident as a foil: a change that skipped shadow and went straight to full launch pushed the false-block rate to 4.8% within 30 minutes — the very incident that made FinBot turn "shadow comparison" from optional into a gate item.
+The complete trajectory of new risk-control policy V2: offline gate all green (Chapter 10's criteria) → shadow on full traffic bypass: hit rate 12.3% vs V1's 12.1%, potential false-block rate (shadow-vs-live divergence) 0.02%, far below the 0.5% red line, and not one real transaction blocked during comparison → canary 1% → 5% → 25%, harm metrics steady throughout → full launch. Contrast one real incident as a foil: a change that skipped shadow and went straight to full launch pushed the false-block rate to 4.8% within 30 minutes — the very incident that made FinBot turn "shadow comparison" from optional into a gate item.
 
 ## Further Reading
 

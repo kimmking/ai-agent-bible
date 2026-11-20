@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 8-1 StateGraph 示例</title>
-  <desc>FinBot 审批流状态图：主链路加条件边（pass/block）、循环边（fail 回退，重试上限 3）与熔断出口（转人工接管）。</desc>
+  <title>図 8-1 StateGraph の例</title>
+  <desc>FinBot 審査フローの状態グラフ：主経路に条件辺（pass/block）、ループ辺（fail で差し戻し、リトライ上限 3）とサーキットブレーカ出口（人間への引き継ぎ）を加える。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
   <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
-  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 8-1　StateGraph 示例：条件边、循环边与熔断出口</text>
-  <text x="48" y="64" font-size="12" fill="#64748b">主链路四个节点；block 拦截走拒绝出口，fail 回退受重试上限护栏，超限进熔断转人工接管。</text>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 8-1　StateGraph の例：条件辺、ループ辺とサーキットブレーカ出口</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">主経路は 4 ノード。block による遮断は拒否出口へ、fail の差し戻しはリトライ上限のガードレールに守られ、超過すればサーキットブレーカで人間へ引き継ぐ。</text>
 
   <rect x="48" y="150" width="90" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="93" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">START</text>
   <text x="93" y="190" font-size="10.5" fill="#64748b" text-anchor="middle">入口</text>
   <rect x="158" y="150" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="223" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">classify</text>
-  <text x="223" y="190" font-size="10.5" fill="#475569" text-anchor="middle">意图识别</text>
+  <text x="223" y="190" font-size="10.5" fill="#475569" text-anchor="middle">意図分類</text>
   <rect x="318" y="150" width="140" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="388" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">risk_check</text>
-  <text x="388" y="190" font-size="10.5" fill="#475569" text-anchor="middle">风控判定</text>
+  <text x="388" y="190" font-size="10.5" fill="#475569" text-anchor="middle">リスクコントロール判定</text>
   <rect x="508" y="150" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="573" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">execute</text>
-  <text x="573" y="190" font-size="10.5" fill="#475569" text-anchor="middle">执行动作</text>
+  <text x="573" y="190" font-size="10.5" fill="#475569" text-anchor="middle">動作を実行</text>
   <rect x="678" y="150" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="743" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">verify</text>
-  <text x="743" y="190" font-size="10.5" fill="#475569" text-anchor="middle">复核校验</text>
+  <text x="743" y="190" font-size="10.5" fill="#475569" text-anchor="middle">再検証</text>
   <rect x="848" y="150" width="90" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="893" y="171" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">END</text>
   <text x="893" y="190" font-size="10.5" fill="#64748b" text-anchor="middle">出口</text>
@@ -28,45 +28,45 @@
   <path d="M138,176 L156,176" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M288,176 L316,176" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M458,176 L506,176" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arb)" fill="none"/>
-  <text x="482" y="164" font-size="10.5" fill="#2563eb" text-anchor="middle">pass 放行</text>
+  <text x="482" y="164" font-size="10.5" fill="#2563eb" text-anchor="middle">pass 通過</text>
   <path d="M638,176 L676,176" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arb)" fill="none"/>
   <text x="657" y="164" font-size="10.5" fill="#2563eb" text-anchor="middle">ok</text>
   <path d="M808,176 L846,176" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
 
   <rect x="318" y="270" width="140" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="388" y="291" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">reject</text>
-  <text x="388" y="310" font-size="10.5" fill="#64748b" text-anchor="middle">拒绝出口</text>
+  <text x="388" y="310" font-size="10.5" fill="#64748b" text-anchor="middle">拒否出口</text>
   <path d="M388,202 L388,268" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arb)" fill="none"/>
-  <text x="398" y="244" font-size="10.5" fill="#2563eb">block 拦截</text>
+  <text x="398" y="244" font-size="10.5" fill="#2563eb">block 遮断</text>
   <path d="M388,322 L388,460 L893,460 L893,204" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
 
   <rect x="678" y="270" width="130" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
   <text x="743" y="291" font-size="12.5" font-weight="bold" fill="#78350f" text-anchor="middle">retry_gate</text>
-  <text x="743" y="310" font-size="10.5" fill="#92400e" text-anchor="middle">重试 &lt; 3 次？</text>
+  <text x="743" y="310" font-size="10.5" fill="#92400e" text-anchor="middle">リトライ &lt; 3 回？</text>
   <path d="M743,202 L743,268" stroke="#d97706" stroke-width="1.5" marker-end="url(#ara)" fill="none"/>
-  <text x="753" y="244" font-size="10.5" fill="#b45309">fail 失败</text>
+  <text x="753" y="244" font-size="10.5" fill="#b45309">fail 失敗</text>
   <path d="M678,296 L573,296 L573,204" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ara)" fill="none"/>
-  <text x="622" y="288" font-size="10.5" fill="#b45309" text-anchor="middle">retry 回退换策略</text>
+  <text x="622" y="288" font-size="10.5" fill="#b45309" text-anchor="middle">retry 差し戻し・戦略変更</text>
 
   <rect x="560" y="386" width="130" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
   <text x="625" y="407" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="middle">fuse</text>
-  <text x="625" y="426" font-size="10.5" fill="#b91c1c" text-anchor="middle">熔断出口</text>
+  <text x="625" y="426" font-size="10.5" fill="#b91c1c" text-anchor="middle">サーキットブレーカ</text>
   <path d="M743,322 L743,354 L625,354 L625,384" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)" fill="none"/>
-  <text x="690" y="348" font-size="10.5" fill="#b91c1c" text-anchor="middle">超限熔断</text>
+  <text x="690" y="348" font-size="10.5" fill="#b91c1c" text-anchor="middle">上限超過でサーキット</text>
 
   <rect x="730" y="386" width="130" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
   <text x="795" y="407" font-size="12.5" font-weight="bold" fill="#5b21b6" text-anchor="middle">human_review</text>
-  <text x="795" y="426" font-size="10.5" fill="#6d28d9" text-anchor="middle">人工接管</text>
+  <text x="795" y="426" font-size="10.5" fill="#6d28d9" text-anchor="middle">人間への引き継ぎ</text>
   <path d="M690,412 L728,412" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
-  <text x="795" y="380" font-size="10.5" fill="#6d28d9" text-anchor="middle">打包状态交接</text>
+  <text x="795" y="380" font-size="10.5" fill="#6d28d9" text-anchor="middle">状態をパッケージして引き継ぎ</text>
 
   <path d="M48,470 L78,470" stroke="#2563eb" stroke-width="1.5" fill="none"/>
-  <text x="86" y="474" font-size="11" fill="#475569">条件边（route 决定）</text>
+  <text x="86" y="474" font-size="11" fill="#475569">条件辺（route が決定）</text>
   <path d="M240,470 L270,470" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>
-  <text x="278" y="474" font-size="11" fill="#475569">循环边（带上限）</text>
+  <text x="278" y="474" font-size="11" fill="#475569">ループ辺（上限付き）</text>
   <path d="M420,470 L450,470" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>
-  <text x="458" y="474" font-size="11" fill="#475569">熔断出口（转人工）</text>
+  <text x="458" y="474" font-size="11" fill="#475569">サーキット出口（人間へ）</text>
 
-  <text x="48" y="494" font-size="12" fill="#0f172a">评审一张图，就是把这四类边各审一遍：主链路、条件分支、回退环护栏、熔断后的交接。</text>
-  <text x="24" y="516" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="48" y="494" font-size="12" fill="#0f172a">1 枚のグラフをレビューするとは、この 4 種の辺をそれぞれ確認すること：主経路、条件分岐、差し戻しループのガードレール、サーキット後の引き継ぎ。</text>
+  <text x="24" y="516" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

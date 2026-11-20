@@ -106,9 +106,9 @@
 
 ```python
 TOOLS = [
-    Tool("query_balance", read=True),
-    Tool("request_otp",   write=True),
-    Tool("transfer",      dangerous=True),   # human-in-the-loop が必須
+    Tool("query_balance", level="read"),
+    Tool("request_otp",   level="write"),
+    Tool("transfer",      level="dangerous"),   # human-in-the-loop が必須
 ]
 ```
 
@@ -167,14 +167,14 @@ Tool("transfer", level="dangerous")
 
 まず事故を見ます。FinBot には 2 つのツールの説明文がよく似ていて、モデルが頻繁に誤選択し、引数のハルシネーションまで発生しました。
 
-```
+```yaml
 desc: "get user money"        # 曖昧、モデルが誤選択
 param: amount=??              # 存在しないフィールドをハルシネーション
 ```
 
 改め方は 3 つの事柄を同時にやることです。用途を明確に書く、引数をはっきり列挙する、制約を分かりやすく説明する。良い説明文はだいたいこうなります。
 
-```
+```yaml
 query_balance:
   用途：指定口座の残高を照会（読み取り専用）
   引数：account_id（必須、文字列）
@@ -278,7 +278,7 @@ MCP との関係は 1 文だけ残します。MCP はツールの標準化され
 
 Function Calling の実体は数ラウンドのメッセージの連結です。シーケンスを広げて見ると、多くのナゾめいた問題は消えます。
 
-```
+```text
 assistant → tool_call: {"name": "query_balance",
                         "arguments": {"account_id": "A8821"}}
 tool      → tool_result: {"amount": 1280.00, "unit": "CNY"}
@@ -329,7 +329,7 @@ assistant → "口座 A8821 の現在の残高は 1,280.00 元です。"
 
 3 状態の間には向きがあり、無作為な飛び移りではありません。
 
-```
+```text
 自動 ──信頼度低下/レッドライン該当──▶ 提案 ──人が確認──▶ 自動
   └──不可逆なアクション──▶ エスカレーション ──人が承認──▶ 自動
                     └──人が拒否──▶ 終了（理由付き）
@@ -394,7 +394,7 @@ TOOLS = [
 
 ツール台帳はこう見えます。どの行も具体的なステップにリプレイできます。
 
-```
+```text
 [tool] query_balance      OK    412ms   # read
 [tool] request_otp        OK     88ms   # write
 [tool] transfer           HOLD          # dangerous → HITL

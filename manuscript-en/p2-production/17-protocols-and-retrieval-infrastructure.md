@@ -11,7 +11,7 @@ First, the verdict: **a protocol does not solve "whether tools are pleasant to u
 
 Chapter 5 covered Tool Engineering — how to sign a tool, how to write its description, how to grade it. That is the **single-Agent view**: assuming you have only one Agent and asking "is this tool well designed". Six months after landing, the question changes: the wealth Agent's `position lookup` cannot be used by the service Agent; every time a new Agent comes online, the tool adapter layer gets rewritten from scratch.
 
-The numbers make the predicament concrete. With 3 Agents and 9 internal systems, point-to-point direct connections need 27 adapter layers. On Monday the wealth Agent launches and writes `tools/positions.py` to integrate the position middle platform — three days. On Wednesday the service Agent also needs position lookup; different framework, different schema, another adapter — three more days. On Friday the middle platform renames a field, and 4 adapter layers all break — and **nobody knows how many there are in total**. The problem is not a shortage of tools; it is inconsistent wiring — every integration becomes a bespoke project.
+The numbers make the predicament concrete. With 3 Agents and 9 internal systems, point-to-point direct connections need 27 adapter layers. On Monday the wealth Agent launches and writes `tools/positions.py` to integrate the position middle platform — three days. On Wednesday the service Agent also needs position lookup; different framework, different schema, another adapter — three more days. On Friday the middle platform renames a field, and 3 adapter layers all break — and **nobody knows how many there are in total**. The problem is not a shortage of tools; it is inconsistent wiring — every integration becomes a bespoke project.
 
 The fix is not "write better glue" but **turning N×M into N+M**: insert a standard protocol layer in the middle.
 
@@ -327,7 +327,7 @@ When metrics regress, you must be able to locate which stage broke, so evaluatio
 | Rerank layer | Did the correct ones enter the top-8 | Low post-rerank relevance → reranker ill-suited to the domain |
 | Generation layer | Given the right chunks, does it still answer correctly | Retrieval good but answer wrong → prompt or model problem |
 
-This table's value lies in **elimination**. In real scenarios, the attribution chain for "the answer was wrong" is long; without staging, all you can do is guess. With stages, the problem converges to one: if the recall layer's recall is 0.96 while end-to-end accuracy is only 0.78, the bottleneck must be reranking or generation — changing the chunking is pure waste.
+This table's value lies in **elimination**. In real scenarios, the attribution chain for "the answer was wrong" is long; without staging, all you can do is guess. With stages, the problem converges to one: if the recall layer's recall is 0.94 while end-to-end accuracy is only 0.72, the bottleneck must be reranking or generation — changing the chunking is pure waste.
 
 One real failure sample is worth dissecting. The user asks "how many days is our refund policy"; the system answers 7 days when the truth is 3 days, and BM25 never recalled the correct clause at all. Three-stage diagnosis:
 

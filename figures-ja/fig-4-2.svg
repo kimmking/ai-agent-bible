@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 4-2 写时、读时、压缩三范式数据流</title>
-  <desc>固定锚走写时、外部知识走读时、运行历史走压缩，三条支流汇入一次拼装，再送入上下文窗口。</desc>
+  <title>図 4-2 書き込み時・読み取り時・圧縮の 3 パラダイムデータフロー</title>
+  <desc>固定アンカーは書き込み時、外部知識は読み取り時、実行履歴は圧縮へ流れ、3 本の支流が 1 回の組み立てに合流してからコンテキストウィンドウへ送られる。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
-  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 4-2　三范式数据流：三条支流汇入一次拼装</text>
-  <text x="30" y="63" font-size="12" fill="#64748b">写时锚定不变的东西，读时取来可变的知识，压缩让增长的部分瘦身；三者顺序固定。</text>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 4-2　3 パラダイムのデータフロー：3 本の支流が 1 回の組み立てに合流</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">書き込み時は変わらないものを固定し、読み取り時は可変な知識を取りにいき、圧縮は増える部分をスリム化する。3 者の順序は固定。</text>
 
   <rect x="30" y="96" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="46" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">固定锚</text>
-  <text x="46" y="140" font-size="11" fill="#475569">system + tools，人写</text>
+  <text x="46" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">固定アンカー</text>
+  <text x="46" y="140" font-size="11" fill="#475569">system + tools、人間が作成</text>
 
   <rect x="30" y="186" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="46" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">外部知识</text>
-  <text x="46" y="230" font-size="11" fill="#475569">知识库 / 规则库，按需取</text>
+  <text x="46" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">外部知識</text>
+  <text x="46" y="230" font-size="11" fill="#475569">ナレッジ / ルール集、都度取得</text>
 
   <rect x="30" y="276" width="220" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="46" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">运行状态</text>
-  <text x="46" y="320" font-size="11" fill="#475569">history + scratch，逐轮增长</text>
+  <text x="46" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">実行状態</text>
+  <text x="46" y="320" font-size="11" fill="#475569">history + scratch、毎ターン増加</text>
 
   <path d="M250,127 L296,127" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M250,217 L296,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M250,307 L296,307" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="300" y="96" width="270" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="316" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">写时　Context Writing</text>
-  <text x="316" y="140" font-size="11" fill="#475569">结构化写入，只更新变化字段</text>
+  <text x="316" y="118" font-size="12.5" font-weight="bold" fill="#0f172a">書き込み時　Context Writing</text>
+  <text x="316" y="140" font-size="11" fill="#475569">構造化書き込み、変化フィールドのみ更新</text>
 
   <rect x="300" y="186" width="270" height="62" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="316" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">读时　Context Retrieval</text>
-  <text x="316" y="230" font-size="11" fill="#475569">先过滤再重排，取 top-5 并标来源</text>
+  <text x="316" y="208" font-size="12.5" font-weight="bold" fill="#0f172a">読み取り時　Context Retrieval</text>
+  <text x="316" y="230" font-size="11" fill="#475569">フィルタ→再ランク、top-5 を出典付きで取得</text>
 
   <rect x="300" y="276" width="270" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="316" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">压缩　Compaction</text>
-  <text x="316" y="320" font-size="11" fill="#475569">远期摘要 + 滑窗 + 优先级队列</text>
+  <text x="316" y="298" font-size="12.5" font-weight="bold" fill="#0f172a">圧縮　Compaction</text>
+  <text x="316" y="320" font-size="11" fill="#475569">遠期は要約 + スライド窓 + 優先度キュー</text>
 
   <path d="M570,127 L596,127 L596,206 L612,206" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
   <path d="M570,217 L612,217" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -43,18 +43,18 @@
 
   <rect x="616" y="186" width="314" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="632" y="208" font-size="13" font-weight="bold" fill="#0f172a">assemble + trim → send</text>
-  <text x="632" y="228" font-size="11" fill="#475569">带边界标记拼装；超预算直接报错，不静默截断</text>
-  <text x="632" y="244" font-size="11" fill="#2563eb">keep = {system, last_observation}</text>
+  <text x="632" y="223" font-size="11" fill="#475569">境界マーカー付きで組み立て。<tspan x="632" dy="13">予算超過は即エラー、黙って切り詰めない</tspan></text>
+  <text x="632" y="248" font-size="10.5" fill="#2563eb">keep = {system, last_observation}</text>
 
   <path d="M773,252 L773,282" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="616" y="286" width="314" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <text x="632" y="308" font-size="12" font-weight="bold" fill="#334155">上下文窗口（38k 预算）</text>
-  <text x="632" y="326" font-size="11" fill="#475569">每轮重新拼装，不是维护一份长文本</text>
+  <text x="632" y="308" font-size="12" font-weight="bold" fill="#334155">コンテキストウィンドウ（38k 予算）</text>
+  <text x="632" y="326" font-size="11" fill="#475569">毎ターン組み立て直す。1 枚の長文を保守するのではない</text>
 
   <rect x="30" y="368" width="900" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="46" y="390" font-size="12" font-weight="bold" fill="#92400e">顺序固定：先锚定，再取新，再瘦身，最后修剪。</text>
-  <text x="46" y="408" font-size="11" fill="#b45309">反过来会出两类问题：先压缩再检索，压缩时不知道该留什么；先裁剪再压缩，删掉了归纳所需的线索。</text>
+  <text x="46" y="390" font-size="12" font-weight="bold" fill="#92400e">順序は固定：まず固定、次に取得、次にスリム化、最後にトリミング。</text>
+  <text x="46" y="408" font-size="11" fill="#b45309">逆にすると 2 種類の問題が出る：圧縮してから検索すると、圧縮時に何を残すべきか分からない。トリミングしてから圧縮すると、要約に必要な手がかりを削ってしまう。</text>
 
-  <text x="24" y="456" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="24" y="456" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

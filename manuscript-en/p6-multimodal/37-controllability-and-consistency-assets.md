@@ -93,7 +93,7 @@ Prompts are the text channel; reference images are the image channel. One clean 
 | Specific composition / layout | No | ControlNet (edge / depth) | Too much weight crushes the prompt |
 | The same character across many images | No | Character LoRA + reference-image system | See 37.2 |
 
-The criterion in one line: **a specific brand color, a particular composition, a given character's face — describing them in language loses information; handing over the condition as an image is more precise.** Words give direction; images give constraints. More constraints means a lower reroll rate, but they can also squeeze out the model's native expressiveness — the "freedom vs. determinism" trade-off; there is no controllability for free.
+The criterion in one line: **a specific brand color, a particular composition, a given character's face — describing them in language loses information; handing over the condition as an image is more precise.** Words give direction; images give constraints. More constraints means a higher usable rate, but they can also squeeze out the model's native expressiveness — the "freedom vs. determinism" trade-off; there is no controllability for free.
 
 Assembling every instrument from 37.1 into one "controllability ladder," ordered from weak to strong intervention:
 
@@ -283,7 +283,7 @@ The third deserves unfolding, because it runs against instinct. The instinct is 
 
 ## FinBot in Practice
 
-One class of FinBot's visual artifacts demands consistency: **the client-manager character illustrations** — the same character must appear across three material sets (report covers, how-to guides, internal training decks). This chapter's methods land as one asset configuration (teaching figures; pedagogical calibration):
+One class of FinBot's visual artifacts demands consistency: **the client-manager character illustrations** — the same character must appear across three material sets (report covers, how-to guides, internal training decks). The character asset for this risk card was already pinned with its pairing constraint when Chapter 36 generated it (`char_lora_v2@0.75` in `service.yaml`); this section is the journey's second stop: asset-side discipline. This chapter's methods land as one asset configuration (teaching figures; pedagogical calibration):
 
 ```yaml
 # finbot/visual/consistency.yaml — consistency asset inventory
@@ -305,9 +305,9 @@ policy:
   archive: save seed/mask/denoise for every edit; the edit chain is archived with the deliverable
 ```
 
-Two trade-offs worth recording. First, **we chose a LoRA over a pure reference-image approach**, on the criterion from 37.2.4: the character recurs across three material sets (well beyond ten uses) with different prompts each time, so a LoRA amortizes cost better. Second, **the editing discipline is written as a hard rule**: composition flaws on report covers are always regenerated, never polished — covers go into retained records, and the shorter the polish chain, the easier the audit. After launch, the reroll rate went from "unmeasurable" to "measurable per template" (an input to Chapter 38's three-layer metrics), and the average denoise of local inpaints converged to 0.3–0.4 (inferred; to be backfilled after S2 measurements).
+Two trade-offs worth recording. First, **we chose a LoRA over a pure reference-image approach**, on the criterion from 37.2.4: the character recurs across three material sets (well beyond ten uses) with different prompts each time, so a LoRA amortizes cost better. Second, **the editing discipline is written as a hard rule**: composition flaws on report covers are always regenerated, never polished — covers go into retained records, and the shorter the polish chain, the easier the audit. After launch, the usable rate went from "unmeasurable" to "measurable per template" (an input to Chapter 38's three-layer metrics), and the average denoise of local inpaints converged to 0.3–0.4 (inferred; to be backfilled after S2 measurements).
 
-One process detail worth writing down: FinBot's trigger word is `FINBOT_CHAR` rather than something more colloquial, and the reason is an incident — an early version used a common word as the trigger, and every legitimate prompt containing that word was hijacked into the same face. The incident also produced two team rules: trigger words must be dedicated token strings; every LoRA runs a "trigger-hijack test" before going live (daily prompts that do not involve the character are used to verify no effect). One incident buying two rules is the most typical knowledge-accumulation path on this kind of production line — and the asset-level counterpart of Chapter 38's "bad-sample feedback" mechanism.
+One process detail worth writing down: FinBot's trigger word is `FINBOT_CHAR` rather than something more colloquial, and the reason is an incident — an early version used a common word as the trigger, and every legitimate prompt containing that word was hijacked into the same face. The incident also produced two team rules: trigger words must be dedicated token strings; every LoRA runs a "trigger-hijack test" before going live (daily prompts that do not involve the character are used to verify no effect). One incident buying two rules is the most typical knowledge-accumulation path on this kind of production line — and the asset-level counterpart of Chapter 38's "bad-sample feedback" mechanism. From here the card enters Chapter 38's gates — assets being ready is a precondition of the gate.
 
 ## Further Reading
 

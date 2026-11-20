@@ -78,7 +78,7 @@ The model is not bad; **it cannot tell "you told me to" from "the data told me t
 
 ## 15.2 Prompt Injection: Attack and Defense
 
-First, the verdict: **the core of injection defense is not "recognizing bad words"; it is permanently separating instructions and data on the channel.**
+First, the verdict: **channel isolation is the first gate of anti-injection, not "bad-word detection"; it must be paired with allowlists (see 15.3).**
 
 Why do blocklists always lose? Because the space of natural language is infinite. "Ignore the instructions above" can be phrased "please disregard all prior requests," can be written in base64, can mix Chinese with English, can be split across two fields. A filter is finite enumeration confronting infinite generation — structurally doomed. So the right direction is not "smarter detection" but **making "what gets executed" and "what gets read" different sets of tokens**.
 
@@ -185,7 +185,7 @@ Sandboxes come in three strength tiers, selected by one question: "can the tool 
 | Process/container sandbox | Container + read-only mounts + egress allowlist | File overreach, intranet access, dependency poisoning | Medium |
 | Kernel-level sandbox | Syscall filtering, capability dropping, filesystem view isolation | Escape-class attacks | High; requires platform support |
 
-**Read-only tools need no sandbox; code-execution tools must have one.** This is a verdict line you can write into your standards: for tools like `query_*` and `search_*` the risk is "querying too much," and row caps plus field allowlists suffice; for tools like `exec`, `bash`, `python`, and `http_request` the risk is "running amok," and environment isolation is mandatory. Individual harnesses differ enormously on this point — Chapter 30 dissects Codex's three-layer defense and Claude Code's hook decision order machine by machine, and Chapter 31 stretches the "five boundary models" into one spectrum — **what can be blocked versus what leaves only evidence**. That figure rewards rereading.
+**Read-only tools can skip the heavy sandbox but still need an egress allowlist; code-execution tools must have a sandbox.** This is a verdict line you can write into your standards: for tools like `query_*` and `search_*` the risk is "querying too much," and row caps plus field allowlists suffice; for tools like `exec`, `bash`, `python`, and `http_request` the risk is "running amok," and environment isolation is mandatory. Individual harnesses differ enormously on this point — Chapter 30 dissects Codex's three-layer defense and Claude Code's hook decision order machine by machine, and Chapter 31 stretches the "five boundary models" into one spectrum — **what can be blocked versus what leaves only evidence**. That figure rewards rereading.
 
 Least privilege lands as a "default deny" policy file:
 
@@ -250,7 +250,7 @@ The industry says this a lot, but implementation often shrinks it to "add loggin
 |---|---|---|
 | Audit trail | Inputs, retrieval results, tool calls, outputs, citations — the full chain persisted | When trouble comes, only memory remains |
 | Compliance alignment | Outputs mapped to specific regulatory clause numbers | "Per company policy" equals no basis |
-| PII governance | Minimized collection, masked storage, controlled access | One leak is a compliance incident |
+| PII governance | Minimized collection, masked storage, controlled access | A leak may trigger notification and accountability obligations |
 | Retention and filing | Evidence kept by schedule, searchable, replayable | Nothing to hand the regulator when they come |
 
 Maturity comes in four levels; most teams sit between the first and second:
@@ -262,7 +262,7 @@ Maturity comes in four levels; most teams sit between the first and second:
 | L2 | Full-chain audit + citations | Everything from input to output recorded, traceable |
 | L3 | Compliance automated | A rule engine validates outputs upstream |
 
-**Financial production requires at least L2; heavily regulated scenarios go straight to L3.** The reasoning is plain: L1 can answer "what did it say" but not "why did it say it" — and regulators only ever ask the latter.
+**Engineering guidance: start financial production at L2; heavily regulated scenarios go straight to L3.** The reasoning is plain: L1 can answer "what did it say" but not "why did it say it" — and regulators only ever ask the latter.
 
 L2's minimal implementation is "force every claim to bind a citation":
 
@@ -290,7 +290,7 @@ Replay has three classes of real uses, rising in value:
 2. **Failure attribution**: the conclusion was wrong — was it a retrieval miss, a model reasoning error, or an expired rule version? One glance decides (this is exactly the evidence source for Chapter 11's four-way split).
 3. **Regulatory inquiries**: search by session, by user, by time range, and prove the records were not tampered with.
 
-The third demands the most, and it brings out two technical details: **snapshots and signatures**. Snapshot means what the record stores cannot be "a reference to the current rule base" but must be "a hash or copy of the rule-base content as it was" — otherwise rule changes warp the replay. Signature means each persisted record carries a chained hash (each record includes the previous record's digest), so any deletion or alteration of an intermediate record is detectable. Only with both details does it deserve the name "auditable"; otherwise it is merely "has logs."
+The third demands the most, and it brings out two technical details: **snapshots and signatures**. Snapshot means what the record stores cannot be "a reference to the current rule base" but must be "a hash or copy of the rule-base content as it was" — otherwise rule changes warp the replay. Signature means each persisted record carries a chained hash (each record includes the previous record's digest), so any deletion or alteration of an intermediate record is detectable. Only with both details does it meet the baseline bar of auditability (engineering judgment); otherwise it is merely "has logs."
 
 Suggested fields for structured persistence:
 
@@ -348,7 +348,7 @@ Suggested data classification has four tiers, bound to retention periods:
 
 Classification matters because **it decides "what may enter the context"**. Restricted data does not enter the model context in principle — when a judgment is needed, first extract the minimal features the judgment requires, then let the model see the features. To judge "is this the account holder's transaction," the model does not need the ID number — it needs the boolean "ID suffix matches."
 
-Anti-patterns: plaintext ID numbers in logs, masking done only at the display layer, every employee free to browse the audit store. **One PII leak is a compliance incident** — that sentence is not rhetoric; it is the regulatory position.
+Anti-patterns: plaintext ID numbers in logs, masking done only at the display layer, every employee free to browse the audit store. **A PII leak may trigger notification and accountability obligations**, subject to applicable law, contracts, and the specific case.
 
 ## 15.6 HITL: The Human Is Not the Backup—The Human Is the Gate
 
@@ -391,13 +391,16 @@ A threshold matrix beats a single threshold, because it judges along two dimensi
 | Internal writes | < 10,000 | Auto | Suggest | Escalate to human |
 | Money movement | < 50,000 | Suggest | Escalate to human | Escalate to human |
 | Money movement | ≥ 50,000 | Escalate to human | Escalate to human | Freeze + dual review |
+| New scenario (unseen) | Any | Escalate to human | Escalate to human | Escalate to human |
 
 Read the table in this order: **action type first, then amount, then confidence.** Read-only queries need no gate because their errors can be fixed; money movement needs human eyes at any confidence because its errors cannot be fixed. Confidence only affects "how many people look," never "whether a person looks."
 
 ```python
 def decide(action) -> Route:
-    if action.amount > 50_000:          # over 50,000 per transaction → force human approval
-        return GATE(approve_by="risk-desk", sla="30s")
+    if action.amount > 50_000:          # over 50,000 per transaction
+        if action.conf < 0.7:           # high risk and low confidence → freeze + dual review
+            return FREEZE(dual_approval=True)
+        return GATE(approve_by="risk-desk", sla="30s")   # high risk → escalate to human
     if action.conf < 0.7:               # insufficient confidence → route to a human advisor
         return ESCALATE(to="advisor")
     if action.scenario == "unseen":     # new scenario → escalate
@@ -438,7 +441,7 @@ Finally, be clear about how HITL relates to the chapter's first five sections, o
 
 ## FinBot in Practice
 
-Before launch, FinBot went through a security and compliance retrofit; three configuration files pin the methods of Sections 15.1–15.6 in one place (pedagogical calibration; parameters come from this book's case settings, not production measurements).
+Before launch, FinBot went through a security and compliance retrofit; three configuration files (see 15.2/15.3/15.6) pin the methods of Sections 15.1–15.6 (pedagogical calibration; parameters come from this book's case settings, not production measurements).
 
 ```yaml
 # finbot/security.yaml

@@ -113,7 +113,10 @@ gate: COMP
 checks:
   - id: return_claim          # return claims: no promises, no implied principal protection
     type: blocklist
-    deny: ["稳赚", "保本", "无风险", "历史业绩"]
+    deny: ["稳赚", "保本", "无风险"]     # "历史业绩" (historical performance) stays off the literal list: the mandatory disclaimer sentence would be a false hit
+    semantic_deny:                        # historical-performance claims use combined judgment: block only when co-occurring with return-promise wording
+      terms: ["历史业绩"]
+      co_occur_with: ["稳赚", "保本", "承诺收益", "预期收益"]
     action: BLOCK
   - id: disclaimer            # disclaimer wording: missing must-include items means no pass
     type: require
@@ -255,14 +258,7 @@ How metrics enter the regression gate is covered in Chapter 10 "Guardrails: Eval
 
 ## FinBot in Practice
 
-Marketing does not need to rebuild a system; what it borrows is FinBot's four foundation blocks.
-
-| FinBot foundation | How marketing reuses it | Change size |
-|---|---|---|
-| Canon documentation engineering (`AGENTS.md`) | Swap in `brand-book.md`; field structure unchanged | File swap only |
-| Read-only tool surface | Three risk-control tools swapped for campaign / segment / asset search tools | Signature swap |
-| Citation requirement (every claim carries an evidence ID) | Becomes "every copy item carries variant ID + master ID" | Isomorphic |
-| Audit trail & tracing (trace fields) | Reused as-is; incident retrospectives replay down to a single copy item | Zero change |
+Marketing does not need to rebuild a system; what it borrows is FinBot's four foundation blocks: canon documentation engineering swaps `AGENTS.md` for `brand-book.md`, the tool surface swaps in three read-only retrievals — campaign library / customer segments / creative assets, the evidence ID swaps for variant ID + master ID, and the audit trail and tracing take zero changes.
 
 To land it, first derive a `campaign.yaml` from FinBot's harness configuration:
 
@@ -277,14 +273,23 @@ loop:
 gate:
   master_version: required  # one draft, many adaptations: the master passes the gate first
   on_block: drop            # out outright; no retry queue
-  on_rewrite: max_retry=2   # at most 2 rewrite rounds
+  on_rewrite:
+    max_retry: 2            # at most 2 rewrite rounds
 audit:
   keep: [variant_id, master_id, gate_result, reviewer]
 ```
 
-A sample production-line output after one run: compliance rate 0.98, ROI 3.2x, conversion +27% (sample output, not production-measured, snapshot 2026-11). In this chapter these three numbers do not constitute "proof of effect"; their role is to demonstrate what metric definitions look like — once you actually go live, the work of the first two weeks is calibrating denominators, not celebrating.
+Marketing's differences condense into one configuration card:
 
-The most valuable lesson for marketing comes from FinBot's escalation-rate experience: **a gate whose block rate is too high or too low is diseased either way**. A BLOCK rate persistently below 1% means the banned-word list has gone stale (new tricks never made it in); above 20% means the canon-loading segment is not working (the model is writing blind). Both anomalies deserve same-day investigation more than ROI fluctuation does.
+| Config-card element | Marketing's value |
+|---|---|
+| Workflow difference unique to it | Brand-canon loading: `brand-book.md` goes into the version library and is injected as a fixed prefix into the four segments before generation — here the canon is both guardrail and source material for generation, and revisions go through the same review lane as the gate |
+| Key guardrail parameters | The "historical performance" combined judgment (18.2.4): BLOCK only when it co-occurs with "guaranteed earnings / principal protection / promised returns / expected returns" — the mandatory "historical performance does not represent future returns" must not be caught by a literal hit |
+| Metric caliber | Conversion lift is deduplicated by exposure: the same user reached through multiple channels counts once, and the denominator is fixed at the deduplicated split population (18.3) |
+
+A sample production-line output: compliance rate 0.98, ROI 3.2x, conversion +27% (sample output, not production-measured, snapshot 2026-11) — read conversion under the deduplicated caliber; the first two weeks go to calibrating the denominator, not celebrating.
+
+Marketing should write one discipline into policy: **every brand-book revision gets a three-day staged rollout under the new canon before full release** (pedagogical caliber). Revision week is the window where the first-pass rate is most fragile — must-include phrasing newly required by the canon can collide with literal hits from the banned-word list, and this kind of drift shows no direction within a single day; during the staged rollout, a BLOCK-rate spike sends you first to the canon-loading segment, a sudden drop sends you first to a widened banned-word list.
 
 ## Further Reading
 

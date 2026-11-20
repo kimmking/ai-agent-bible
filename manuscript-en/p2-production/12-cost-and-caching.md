@@ -113,7 +113,7 @@ The verdict: **The system prompt's tokens are billed again every turn, yet they 
 
 Think of every generation as running air conditioning: if one unit can be shared, do not install one per household. The semantic cache intercepts "the same question"; Prompt Cache intercepts "the same prefix". They are complementary, not substitutes — when the former hits, the model is not called at all; when the latter hits, the model is still called, only more cheaply. The mechanism lives on the model-serving side: the KV state generated for the input's prefix portion (system prompt, tool descriptions) can be reused, and the hit portion is billed at a steep discount. It changes no semantics; it is purely a wallet optimization.
 
-To collect this discount, the prefix must be **byte-for-byte stable**:
+To collect this discount, **the token-sequence prefix must be identical**:
 
 | Technique | Practice | Counter-example |
 |---|---|---|
@@ -128,7 +128,7 @@ The last discipline: **Prompt Cache is a discount, not a free lunch**. The hit p
 
 ### 12.3.1 When the Cache Invalidates
 
-Prefix caching has no TTL concept; its invalidation condition is "the prefix changed". All four changes below zero out the discount; when configuring, know which one you are touching:
+The prefix cache's TTL is managed server-side; invalidation covers expiry and prefix changes. All four changes below zero out the discount; when configuring, know which one you are touching:
 
 | Change | Consequence | Handling |
 |---|---|---|
@@ -146,10 +146,10 @@ The verdict: **The basis for downgrading is not "model size" but "task difficult
 Of the three kinds of optimization, the downgrade decision is the hardest to get wrong and also the easiest to get wrong: done right, it saves an order of magnitude in money; done wrong, it hands a complex task to a small model, and the rework costs more than the savings. Route the judgment to a dedicated classification step — **use a small model to grade each request's difficulty** — which is itself an application of downgrading (classification is the canonical dirty work):
 
 ```python
-# Entry of the three-tier interception: the router filters first
-route = small_model.classify(q)   # simple | standard | complex
-if semantic_cache.hit(q):         # the cache intercepts first
+# Entry of the three-tier interception: cache first, route on miss
+if semantic_cache.hit(q):
     return semantic_cache.get(q)
+route = small_model.classify(q)   # simple | standard | complex
 if route == "simple":
     return small_model.answer(q)  # answer directly
 # only standard / complex reach the large model; complex gets a reasoning budget cap
@@ -183,7 +183,7 @@ The engineering landing point is a "real-time tag table": every feature declares
 
 The verdict: **Cost optimization must be booked by separate accounting bases; blending them into one percentage is the same as not measuring at all.**
 
-After FinBot completed the three-tier interception, two numbers sound contradictory: tokens down 41%, per-request cost down about 70%. Both are right; they differ in accounting basis — the 41% is the input-token reduction from context compression (Chapter 4), the 70% is the end-to-end per-request cost (including the portion that returns directly on a cache hit). The ledger breaks down like this (pedagogical calibration; each line's source is annotated earlier in the text):
+After FinBot completed the three-tier interception, two numbers sound contradictory: tokens down 41%, per-request cost down about 70%. Both are right; they differ in accounting basis — the 41% is the input-token reduction from context compression (Chapter 4), the 70% is the end-to-end per-request cost (including the portion that returns directly on a cache hit; calibers in Appendix D F6: 41% overall, ~70% for cache-hit requests — both stand). The ledger breaks down like this (pedagogical calibration; each line's source is annotated earlier in the text):
 
 | Optimization | Mechanism | Basis and magnitude | Source |
 |---|---|---|---|

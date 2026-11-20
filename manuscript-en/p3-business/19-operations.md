@@ -53,11 +53,11 @@ Two details in this chain cannot be skipped. One: **the reply must carry citatio
 
 Confidence only governs the boundary between L0 and L1; **L2 is rule-enforced and never looks at confidence**. The discipline rests on the asymmetry of failure cost: a wrong L0 answer, the user asks again; a wrong answer on a funds-related ticket is a complaint plus a compliance incident. Where costs are asymmetric, rules outrank probabilities.
 
-### 19.1.3 How to Build the Classifier
+### 19.1.2 How to Build the Classifier
 
 Tiered routing sounds simple; what breaks most easily in engineering is stage 1 — the classification itself. Three practices pin it down:
 
-**Freeze the tag set before training.** Business tags (account opening / limits / complaint / reconciliation...) must be finalized and frozen by the operations manager first, with two or three typical tickets per tag as few-shot examples. Adding tags while running means the same ticket classifies as "account opening" today and "complaint" tomorrow; routing drifts, and metrics lose comparability.
+**Freeze the tag set before training.** Business tags (account opening / limits / complaint / reconciliation...) must be finalized and frozen by the operations manager first, with two or three typical tickets per tag as few-shot examples. Adding tags while running means the same ticket gets classified as "account opening" today and "complaint" tomorrow; routing drifts, and metrics lose comparability.
 
 **"Unclassifiable" is a legal tag.** Forcing a pick among four means one wrong ticket corrupts a whole route. Providing an "other / pending human labeling" exit that flows into L2 is far cheaper than letting it take the wrong path.
 
@@ -151,7 +151,7 @@ One judgment to be confirmed: ⚠ under what definition an automated reply const
 
 At the tool layer, "read-only" is not a boolean switch but a set of concrete constraints: the account-status API is called with dedicated read-only credentials, and those credentials carry no write permission on the business-system side — even if the model is injected and produces a write instruction, the call is rejected at the business system's permission layer. This is the departmental version of the defense-in-depth from Chapter 15: **guardrails cannot press only on model behavior; every downstream layer must keep one physical gate of its own.**
 
-The right position of sensitive-word review is also worth stating clearly: it filters not "profanity" but **promises and disclaimers**. Words like "principal-protected", "guaranteed profit", "risk-free", "exclusive" in customer-facing scripts get intercepted and rewritten no matter how harmless the context. The reviewer shares the same banned-word list as Chapter 18's marketing gate — two departments facing customers should keep one red-line list, owned by one shared service, not two teams maintaining two lists that slowly drift apart.
+The right position of sensitive-word review is also worth stating clearly: it filters not "profanity" but **promises and disclaimers**. Words like "principal-protected", "guaranteed profit", "risk-free", "exclusive" in customer-facing scripts get intercepted and rewritten no matter how harmless the context. The reviewer shares the same banned-word list as Chapter 18's marketing gate — two departments facing customers should keep one red-line list, owned by one shared service, not two teams maintaining two lists that slowly drift apart. Consistent with Chapter 18, "历史业绩" (historical performance) is not on the literal list: it goes through combined judgment (blocked only when co-occurring with return-promise wording), otherwise mandatory disclaimer sentences such as "historical performance does not represent future returns" would be falsely blocked.
 
 | Risk | Guardrail | Where it lands |
 |---|---|---|
@@ -188,14 +188,7 @@ One more launch-cadence discipline: **staged rollout by ticket type, not by perc
 
 ## FinBot in Practice
 
-Operations borrows FinBot's foundation by swapping its four components into operations semantics, without changing the control flow by a single line.
-
-| FinBot component | Operations semantics | Change |
-|---|---|---|
-| Three read-only tools | Ticket query, policy retrieval, account-status query (via MCP) | Signature swap |
-| `search_rules` + citation requirement | Policy-library retrieval; replies must carry `#POL-xx` | Isomorphic |
-| `need_human` escalation condition | Becomes operations tiering: funds / identity / complaint escalates | Predicate swap |
-| The harness's three exits | Ticket done / budget exhausted / to human — semantics map one-to-one | Zero change |
+Operations borrows FinBot's foundation with the control flow unchanged: the read-only tools swap to ticket / policy / account-status queries (via MCP), replies must carry `#POL-xx`, the `need_human` predicate swaps for operations tiering, and the three exits correspond one-to-one.
 
 The landing configuration derives directly:
 
@@ -213,7 +206,17 @@ loop:
     - need_human: "ticket.involves(money,identity,complaint) or confidence < 0.6"
 ```
 
-Sample production-line output: self-service resolution 78%, escalation 22%, satisfaction 95% (sample output, not production-measured, snapshot 2026-11). The first thing to watch after launch is not the resolution rate but the mirror of FinBot's lesson in the operations scenario: **a sudden drop in the escalation rate is more dangerous than a sudden rise** — a drop usually means the tiering gate is leaking, and funds-related tickets got auto-answered. Make this check a daily alert, not a quarterly-retrospective discovery.
+Operations' differences condense into one configuration card:
+
+| Config-card element | Operations' value |
+|---|---|
+| Workflow difference unique to it | The ticket three-stage exit tiering (19.1.1): L0 automatic / L1 confirm / L2 to human — other departments block on "can this be done"; here the block is "after the answer is drafted, who sends it" |
+| Key guardrail parameters | The to-human line: anything touching funds / identity / complaints goes L2 regardless of confidence (19.1.1) |
+| Metric caliber | The self-service resolution rate counts sessions, not messages: five follow-up questions are still one ticket; counting messages books repeated follow-ups as multiple resolutions |
+
+Sample readings: self-service resolution 78%, escalation 22%, satisfaction 95% (sample output, not production-measured, snapshot 2026-11) — read the resolution rate under the session caliber, and read it paired with the escalation rate.
+
+The lesson operations adds on its own is the knowledge base's shelf life: **after a policy revision the old clauses still hit, replies carry expired numbers, and the self-service resolution rate slides first with complaints arriving later**. The fix is a weekly caliber review plus a delisting mechanism (pedagogical caliber): expired entries are delisted first, then re-entered.
 
 ## Further Reading
 

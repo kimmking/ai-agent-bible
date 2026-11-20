@@ -40,7 +40,9 @@ On the time axis, this order is also an arrangement **from stable to volatile**:
 
 The red line in one sentence: **"Community license" carries zero information for commercial use.** Write out the thresholds (revenue / MAU), territorial restrictions, and whether redistribution is allowed, and mark each item with a snapshot date.
 
-The verification points for the four classes, expanded one by one. **Permissive licenses (Apache-2.0 / MIT)** are not "nothing to check": patent-retaliation clauses, attribution requirements, and whether the output must declare its use of the model are all obligations that belong in internal standards. **Community licenses** require three checks: the threshold numbers (how much revenue, how many MAU), the determination standard (by group or by entity, by region or globally), and the action after crossing the threshold (prohibited, or licensed retroactively). **Research / non-commercial licenses** require checking the definition of "derivative model" — many teams wrongly assume "we only fine-tune, we don't redistribute the model" keeps them safe, while a LoRA may well be deemed a derivative, and the authorization chain breaks exactly there (the third of the four questions in Section 39.2). **Closed-source APIs** have no license, only terms, and the verification focus shifts from "rights" to "data": how long it is retained, where it is stored, and whether your assets will enter the vendor's training set — these three decide whether it can enter any workflow involving client assets.
+The verification points for the four classes, expanded one by one. **Permissive licenses (Apache-2.0 / MIT)** are not "nothing to check": patent-retaliation clauses, attribution requirements, and whether the output must declare its use of the model are all obligations that belong in internal standards. **Community licenses** require three checks: the threshold numbers (how much revenue, how many MAU), the determination standard (by group or by entity, by region or globally), and the action after crossing the threshold (prohibited, or licensed retroactively).
+
+**Research / non-commercial licenses** require checking the definition of "derivative model" — many teams wrongly assume "we only fine-tune, we don't redistribute the model" keeps them safe, while a LoRA may well be deemed a derivative, and the authorization chain breaks exactly there (the third of the four questions in Section 39.2). **Closed-source APIs** have no license, only terms, and the verification focus shifts from "rights" to "data": how long it is retained, where it is stored, and whether your assets will enter the vendor's training set — these three decide whether it can enter any workflow involving client assets.
 
 In the checklist for the four classes, the second and fourth are the easiest to misjudge: for a community license, the threshold determination looks at your company's revenue basis (group or subsidiary? by region or globally?), and for a closed-source API you read the terms rather than a license — data retention, cross-border transfer, and whether data is used for training; these three decide whether it can enter an intranet workflow.
 
@@ -82,7 +84,7 @@ The decision table for four typical scenarios:
 
 Selection conclusions for generative models have the shortest half-life — a new model generation every six months, licenses changed on a whim. The countermeasure is the book-wide discipline in its final, selection-time form: **all expiring numbers go into one baseline table, and the body text only references, never restates.**
 
-```
+```text
 # baseline/models.md — one entry per line; every line must carry: version / date / source / license threshold
 Wan 2.2 A14B         | 27B total / 14B active | Apache-2.0; latest open weights in the Wan family (2.5 is API-only) | snapshot 2026-11-11
 HunyuanVideo 1.5     | 8.3B | FP8 + offload ≈14GB; not licensed for EU/UK/Korea ⚠ | snapshot 2026-11-11 · re-verified 2026-11-20
@@ -165,7 +167,7 @@ The two dimensions cross into four combinations, risk from low to high: internal
 
 Tally: **4 items confirmed (#3, #6, #8, #9), 6 items to be confirmed (#1, #2, #4, #5, #7, #10).** This table is a working draft reflecting our understanding, not legal advice; before formal use, legal / risk control must sign off item by item, and the sign-off conclusions are written back into this table and the baseline.
 
-The four "confirmed" items in the table share one trait: **the basis is solid and does not depend on discretion** — marketing claims are covered by written provisions in the Advertising Law and the new asset-management rules, institution identifiers by internal management measures, review and deployment by internal policies. The six "to be confirmed" items are stuck in two places — rules exist but the standard is not yet detailed (#1 labeling scope, #5 vicarious liability, #10 cross-border determination), or the rules are clear but the factual determination is pending (#2 whether outsourcing counts as external, #3 whether bought-out photos can be used, #7 how long to retain). The former wait for a standard, the latter for a determination, and the response in both cases is the same action: sign-off.
+The four "confirmed" items in the table share one trait: **the basis is solid and does not depend on discretion** — marketing claims are covered by written provisions in the Advertising Law and the new asset-management rules, institution identifiers by internal management measures, review and deployment by internal policies. The six "to be confirmed" items are stuck in two places — rules exist but the standard is not yet detailed (#1 labeling scope, #5 vicarious liability, #10 cross-border determination), or the rules are clear but the factual determination is pending (#2 whether outsourcing counts as external, #4 whether bought-out photos can be used, #7 how long to retain). The former wait for a standard, the latter for a determination, and the response in both cases is the same action: sign-off.
 
 Maintain this table the same way as the baseline table: one item per row, a status field, a snapshot date, a review cadence. Each item signed off is one item collected — status changes from ⚠ to "confirmed (basis: XX)" or "corrected", and the table's whole evolution is the sedimentation of the team's compliance standards.
 
@@ -173,14 +175,14 @@ Maintain this table the same way as the baseline table: one item per row, a stat
 
 The 6 to-be-confirmed items are the "take-away for sign-off" list, listed one by one; the classroom does not decide on the business side's behalf:
 
-```
+```text
 TODO · Legal / risk-control sign-off checklist
 # 1 Whether internal non-public materials require explicit labeling
 # 2 Whether opening the internal platform to outsourcing vendors counts as an external service
-# 3 Whether bought-out model photos can enter a LoRA and be used externally
-# 4 The boundary of vicarious liability for base-model training data
-# 5 Retention period for generation records (6 months / 3 years)
-# 6 Cross-border data transfer determination standard and anonymization requirements
+# 4 Whether bought-out model photos can enter a LoRA and be used externally
+# 5 The boundary of vicarious liability for base-model training data
+# 7 Retention period for generation records (6 months / 3 years)
+# 10 Cross-border data transfer determination standard and anonymization requirements
 # Output: per item, "confirm / correct / supplement the basis"; after sign-off, write back to baseline and this table
 ```
 
@@ -213,7 +215,7 @@ There is also a craft to checking the audit trail: **sample one material and wal
 
 ## 39.4 Deployment Roadmap: Draw the Red Lines First, Talk Efficiency Later
 
-The claim: **for visual production lines in financial scenarios there is exactly one correct order — draw the red lines first, then set the whitelist and deployment, and only then talk reroll rate and cost.** Do it in reverse, and all the labor saved will be paid back in a single crossing of the line.
+The claim: **for visual production lines in financial scenarios there is exactly one correct order — draw the red lines first, then set the whitelist and deployment, and only then talk usable rate and cost.** Do it in reverse, and all the labor saved will be paid back in a single crossing of the line.
 
 ### 39.4.1 The Four-Stage Route
 
@@ -222,9 +224,9 @@ The claim: **for visual production lines in financial scenarios there is exactly
 | ① Draw red lines | Send the 39.3 table to legal for sign-off and collect the 6 to-be-confirmed items | A finalized table + prohibited list |
 | ② Set the whitelist | Select per the 39.1 order, verify licenses item by item, pin versions | baseline table + model whitelist |
 | ③ Build the line | Five-layer workflow + gates + asset registry (Chapters 36–38) | A reproducible generation service |
-| ④ Talk efficiency | Reroll rate, cost formulas, queues and quotas | SLOs and the cost ledger |
+| ④ Talk efficiency | Usable rate, cost formulas, queues and quotas | SLOs and the cost ledger |
 
-One sentence each on the key action and the stop condition per stage. **Stage ①'s stop condition** is that all 6 to-be-confirmed items have conclusions — items without conclusions are executed conservatively in the meantime (for example, if the labeling question is undecided, apply dual labeling everywhere first), and the production line does not stand still waiting. **Stage ②'s stop condition** is that at least one model in the whitelist has completed the four-step determination and its license file is signed off — note that one is enough; get the line running first, and expanding the whitelist can be done incrementally. **Stage ③'s stop condition** is that the same template produces identical images on two machines (Chapter 38's environment-layer acceptance) plus a full week of the gate pipeline running all green. **Stage ④ has no stop condition** — efficiency is an ongoing operating metric; the reroll rate and the cost ledger are reviewed weekly.
+One sentence each on the key action and the stop condition per stage. **Stage ①'s stop condition** is that all 6 to-be-confirmed items have conclusions — items without conclusions are executed conservatively in the meantime (for example, if the labeling question is undecided, apply dual labeling everywhere first), and the production line does not stand still waiting. **Stage ②'s stop condition** is that at least one model in the whitelist has completed the four-step determination and its license file is signed off — note that one is enough; get the line running first, and expanding the whitelist can be done incrementally. **Stage ③'s stop condition** is that the same template produces identical images on two machines (Chapter 38's environment-layer acceptance) plus a full week of the gate pipeline running all green. **Stage ④ has no stop condition** — efficiency is an ongoing operating metric; the usable rate and the cost ledger are reviewed weekly.
 
 The four stages correspond to the order of this part's five chapters: Chapter 35 principles, Chapter 36 the production line, Chapter 37 assets, Chapter 38 gates — this chapter folds them into one governance framework. Note that efficiency comes last — not because it does not matter, but because **it is only meaningful on top of ①②③ holding**: without the red lines, the higher the efficiency, the bigger the risk; without the whitelist, efficiency optimizes the wrong models.
 
@@ -245,18 +247,18 @@ Closing out the part. As a financial risk-control assistant, FinBot's visual out
 - Review: two-person review + compliance sign-off for external materials; generation records archived with the material
 - Whitelist: run only models with clear licensing and pinned versions; client assets never leave the intranet
 
-Efficiency comes after the red lines: however good the reroll rate looks, the cost of a single non-compliant material can wipe out a quarter's savings. This sentence closes the part, and it is the multimodal resting place of the book's one criterion — **models are uncertain; the process must be certain.**
+Efficiency comes after the red lines: however good the usable rate looks, the cost of a single non-compliant material can wipe out a quarter's savings. This sentence closes the part, and it is the multimodal resting place of the book's one criterion — **models are uncertain; the process must be certain.**
 
 ## Chapter Summary
 
 - The selection order cannot be reversed: license → data → cost → quality — if any of the first three steps fails, skip step four; "community license" carries zero information for commercial use — verify thresholds, territory, and redistribution.
 - The 10-item compliance table: 4 confirmed (marketing claims, institution identifiers, review, deployment) + 6 to be confirmed (labeling scope, filing standard, model photos, training data, retention period, cross-border determination); whatever is uncertain goes to legal for sign-off.
-- Deployment order: draw the red lines first, then set the whitelist and deployment, and only then talk reroll rate and cost; cross-check against Chapter 33's selection matrix — the conclusions must not conflict.
+- Deployment order: draw the red lines first, then set the whitelist and deployment, and only then talk usable rate and cost; cross-check against Chapter 33's selection matrix — the conclusions must not conflict.
 - **Remember it in one sentence**: draw the red lines first, talk efficiency later; whatever you are unsure about, flag it and hand it to legal.
 
 ## FinBot in Practice
 
-The governance configuration for FinBot's visual production line folds this chapter's entire content into one executable file (teaching figures; pedagogical calibration):
+This section is the risk card's journey's final stop: the `artifact_ref` generated in Chapter 36 (together with the seed and model hashes) goes through the four-step determination and archive sign-off here, and `on_gate_fail`'s `human_signoff` lands on this section's legal sign-off process. The governance configuration for FinBot's visual production line folds this chapter's entire content into one executable file (teaching figures; pedagogical calibration):
 
 ```yaml
 # finbot/visual/governance.yaml — draw the red lines first, talk efficiency later
@@ -271,8 +273,10 @@ compliance:
   pending_legal:                      # in legal sign-off (matches the 39.3.3 checklist)
     - internal_explicit_label         # #1
     - vendor_access_counts_external   # #2
-    - bought_model_into_lora          # #3
-    - retention_period                # #5
+    - bought_model_into_lora          # #4
+    - training_data_liability         # #5
+    - retention_period                # #7
+    - cross_border_export_rule        # #10
   hard_rules:
     - no_real_person_likeness         # no photoreal real-person likenesses
     - no_institution_logo_external    # no real institution identifiers externally
@@ -283,7 +287,7 @@ labeling:
   implicit: png_metadata + registry   # seed / model hash / approver
 ```
 
-The before-and-after of launch (teaching figures; pedagogical calibration): before the governance file existed, the visual production line's judgments lived in three people's verbal agreements — "I think we can't do real people's faces", "the API presumably can't take client data"; the governance file turns that into four executable hard rules plus one to-do list — the rules wired into Chapter 38's gates (the automatic layer rejects detected real-person likenesses), the to-dos entering the legal sign-off process. From then on the visual production line has a governance face symmetric with FinBot's text side (the Chapter 1 harness checklist) — **one system, two kinds of outputs, one discipline.**
+The before-and-after of launch (teaching figures; pedagogical calibration): before the governance file existed, the visual production line's judgments lived in three people's verbal agreements — "I think we can't do real people's faces", "the API presumably can't take client data"; the governance file turns that into four executable hard rules plus one to-do list — the rules wired into Chapter 38's gates (the automatic layer rejects detected real-person likenesses), the to-dos entering the legal sign-off process. From then on the visual production line has a governance face symmetric with FinBot's text side (the Chapter 1 harness checklist) — **one system, two kinds of outputs, one discipline.** Risk cards are archived by task: the `task_id` in Chapter 36's tool return value is the archive's primary key, `artifact_ref` enters the file together with the seed and model hashes, and the 39.3.4 backward trace can walk the whole chain starting from here.
 
 A real decision scenario to close (teaching figures; pedagogical calibration). The risk-control team wants an illustration to accompany the monthly risk report — a "risk-contagion diagram" needing a few abstract building and arrow elements. Walk this chapter's order once: ① license — sdxl_1.0 is on the whitelist and its license file is verified (no revenue threshold, re-verified 2026-11-20); pass. ② data — the prompt contains no client information ("abstract city skyline + contagion arrows"; no names, accounts, or amounts), so the cross-border determination is not triggered; pass. ③ cost — about 4 seconds of GPU time per image, one image per month, negligible cost; pass. ④ quality — prompt adherence is sufficient and the frame contains no text (all text is typeset in post); pass. All four steps green; the material goes through the standard gates under the "internal + no sensitive elements" tier, with dual labeling added anyway. The whole chain takes 15 minutes — **once governance is in place, efficiency is a natural result, not the sacrificed party.**
 

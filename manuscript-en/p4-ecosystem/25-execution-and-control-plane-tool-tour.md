@@ -9,7 +9,7 @@ First, the verdict: **of the 18 tools in this chapter, not one is "better" — e
 
 The previous chapter gave the coordinate system; this one takes apart the tools of the L3 and L2 layers one by one. They share a chapter because the relationship between these two layers is the easiest to get wrong: some treat opencode as "another LoopX," some treat ralph as "a lightweight Claude Code," and then conclude "close enough, pick either." In fact they answer entirely different questions — one is "who does the work," the other is "what to do next, when to stop." Different questions mean different scoring dimensions; a comparison that mixes them is necessarily wrong.
 
-Every tool gets the same eight-cell card: Positioning, Minimal closed loop, Key features, Relationship to the control plane, Fit and non-fit, Pairings, Pitfalls and guardrails, One line to remember. Filling all eight cells is not for tidiness; it is so that **only content in the same cell is comparable** — read just the "Pitfalls and guardrails" row and you can sweep the risk surface of all 18 horizontally; read just the "Relationship to the control plane" row and you can decide whether it needs an L3 alongside.
+Every tool gets the same eight-cell card (a few fields may vary by layer): Positioning, Minimal closed loop, Key features, Relationship to the control plane, Fit and non-fit, Pairings, Pitfalls and guardrails, One line to remember. Filling all eight cells is not for tidiness; it is so that **only content in the same cell is comparable** — read just the "Pitfalls and guardrails" row and you can sweep the risk surface of all 18 horizontally; read just the "Relationship to the control plane" row and you can decide whether it needs an L3 alongside.
 
 A reading-order suggestion: first read the form keywords in **Positioning** to judge whether it is your kind of tool; then jump to **Relationship to the control plane** to see whether it would fight your existing L3 for the steering wheel; finally read **Pitfalls and guardrails**, which usually contains exactly the step you will trip on. The middle three cells (Minimal closed loop, Key features, Fit and non-fit) can wait until you have decided to trial it.
 
@@ -83,7 +83,7 @@ One more easily missed observation: every tool in this layer quietly defines "do
 
 Its anti-drift mechanism deserves a separate note because it is counterintuitive: **it relies not on memory but on forgetting**. Every round opens a fresh session; context starts from zero, reading only the PRD and the code's current state. This keeps the model from being led astray by the previous round's failed approach, and from treating mid-run conclusions like "I tried X and it didn't work" as facts. The price is repeated reading — every round re-understands the codebase, and tokens are spent there. The whole loop skeleton compresses into six lines of pseudocode:
 
-```
+```text
 story = the first incomplete item in the PRD
 while story exists:
     open a fresh session (reading only the PRD and the current code)
@@ -407,7 +407,7 @@ Of the table's five rows, not one is solved by "swap in a stronger execution lay
 
 **Selecting among the six execution-layer tools really comes down to three forks; walk them in order and the decision is made.**
 
-Fork one: **can the license pass.** This step ignores capability and looks only at law. Of the six: three MIT (opencode, OpenHarness, plus the unlabeled claude-code which needs separate confirmation), two Apache-2.0 (codex, goose), one NOASSERTION (crush). In finance, healthcare, and government-enterprise scenarios, step one is striking out whatever cannot pass legal — no amount of capability helps.
+Fork one: **can the license pass.** This step ignores capability and looks only at law. Of the six: MIT two (opencode, OpenHarness); claude-code's license is unlabeled and needs separate confirmation; Apache-2.0 two (codex, goose); NOASSERTION one (crush). In finance, healthcare, and government-enterprise scenarios, step one is striking out whatever cannot pass legal — no amount of capability helps.
 
 Fork two: **can the model be swapped.** Teams planning to mix domestic and foreign models should check this column first. opencode, goose, and OpenHarness are explicitly model-agnostic; claude-code binds to the Anthropic ecosystem, codex to the OpenAI ecosystem — not a defect, but one of the reasons they can read codebases deeply, and you pay a migration cost for it.
 
@@ -462,7 +462,7 @@ One thing to clarify in advance: all three sit in L2, so their relationship to t
 
 **Execution-layer positioning**. Same layer as DSH, opposite route: DSH turns everything into plugin interfaces; Pi keeps the kernel small enough to read and the extension points wide open. Three contrasts worth memorizing first: sessions are trees, not lines (`/tree` `/fork` `/clone` `/compact`, each JSONL record points at its parent); no built-in permission system; extensions hold the same rights as the process.
 
-**Minimal closed loop**. `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` (requires Node.js 22.19 or above, or use the website's install script); `pi /login` to pick a provider, `/model` to switch models; run a task, and next time `pi --continue` picks up directly. Sessions default to `~/.pi/agent/sessions/`, grouped by working directory. On first use, start with `pi --name` to name the session, then `pi --fork` to open a branch — only after actually branching do you understand what the "sessions are trees" design solves.
+**Minimal closed loop**. `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` (requires Node.js 22.19 or above, or use the website's install script; install per official docs); `pi /login` to pick a provider, `/model` to switch models; run a task, and next time `pi --continue` picks up directly. Sessions default to `~/.pi/agent/sessions/`, grouped by working directory. On first use, start with `pi --name` to name the session, then `pi --fork` to open a branch — only after actually branching do you understand what the "sessions are trees" design solves.
 
 **Key features**. One unified entry to 30 providers with automatic metering; session trees traceable and auditable; five interfaces (interactive / print / JSON / RPC / TypeScript SDK) sharing one set of agent and session semantics; extensions run local TS directly via jiti, no pre-compiling.
 
@@ -492,7 +492,7 @@ The event log is its most substantive difference from other L2 tools. It is not 
 
 **Fit and non-fit**. Fit: cross-file refactors in large repositories, long tasks that fear interruption, compressing per-task token cost, already using the Meta Model API. Non-fit: self-hosting and source control required, open license and auditable implementation required, swapping in your own or third-party models wanted, data residency (data must not leave the country) is a hard requirement.
 
-**Pitfalls and guardrails**. Four. Install source: trust only the official script — the npm package circulating online measured 404 on the registry. Data terms: the contributor tier trades "over 10x cheaper" for data authorization; zero data retention requires a separate application. Observability: 1.3 exposes no reasoning traces, so failures are harder to diagnose — you must keep your own event log and CI evidence. Boundary: beta + closed source; the official evals ran on their own harness; third-party models are not necessarily tuned the same way.
+**Pitfalls and guardrails**. Four. Install source: trust only the official script — the npm package circulating online measured 404 on the registry (measured 2026-09). Data terms: the contributor tier trades "over 10x cheaper" for data authorization; zero data retention requires a separate application. Observability: 1.3 exposes no reasoning traces, so failures are harder to diagnose — you must keep your own event log and CI evidence. Boundary: beta + closed source; the official evals ran on their own harness; third-party models are not necessarily tuned the same way.
 
 **One line to remember**: model and harness trained together, the event log makes it safe to break, and cheapness's price is your data.
 

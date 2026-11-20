@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 9-1 RAG 全链路：入库侧与查询侧双泳道</title>
-  <desc>上泳道为离线建库（文档源、切片、嵌入、向量库），下泳道为在线应答（提问、向量化、检索、重排、增强生成），右侧有评测回流虚线。</desc>
+  <title>図 9-1 RAG フルパス：取り込み側と照会側の 2 レーン</title>
+  <desc>上レーンはオフラインのライブラリ構築（ドキュメントソース、チャンク、埋め込み、ベクトル DB）、下レーンはオンライン応答（質問、ベクトル化、検索、再ランク、拡張生成）、右側に評価還流の破線。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker></defs>
   <rect x="0" y="0" width="960" height="510" fill="#ffffff"/>
-  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 9-1　RAG 全链路：入库侧 + 查询侧双泳道</text>
-  <text x="48" y="64" font-size="12" fill="#64748b">切片与嵌入离线建库，检索与重排在线应答；两端解耦，质量由两端共同决定。</text>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 9-1　RAG フルパス：取り込み側 + 照会側の 2 レーン</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">切り出しと埋め込みはオフラインでライブラリを構築し、検索と再ランクはオンラインで応答。両端は分離され、品質は両端が共同で決める。</text>
 
   <rect x="48" y="96" width="864" height="124" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
   <rect x="60" y="128" width="120" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="120" y="153" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">入库侧</text>
-  <text x="120" y="172" font-size="10.5" fill="#475569" text-anchor="middle">离线建库</text>
+  <text x="120" y="153" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">取り込み側</text>
+  <text x="120" y="172" font-size="10.5" fill="#475569" text-anchor="middle">オフライン構築</text>
   <rect x="192" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="274" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">文档源</text>
-  <text x="274" y="172" font-size="10.5" fill="#475569" text-anchor="middle">规则库 / 政策 / 判例</text>
+  <text x="274" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ドキュメントソース</text>
+  <text x="274" y="172" font-size="10.5" fill="#475569" text-anchor="middle">ルール / ポリシー / 判例</text>
   <rect x="369" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="451" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">切片 Chunk</text>
+  <text x="451" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">チャンク Chunk</text>
   <text x="451" y="172" font-size="10.5" fill="#475569" text-anchor="middle">512 tokens · overlap 64</text>
   <rect x="546" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="628" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">嵌入 Embed</text>
-  <text x="628" y="172" font-size="10.5" fill="#475569" text-anchor="middle">bge-m3 · 向量化</text>
+  <text x="628" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">埋め込み Embed</text>
+  <text x="628" y="172" font-size="10.5" fill="#475569" text-anchor="middle">bge-m3 · ベクトル化</text>
   <rect x="723" y="128" width="165" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="805" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">向量库 + 索引</text>
-  <text x="805" y="172" font-size="10.5" fill="#475569" text-anchor="middle">元数据：版本 / 权限</text>
+  <text x="805" y="153" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ベクトル DB + 索引</text>
+  <text x="805" y="172" font-size="10.5" fill="#475569" text-anchor="middle">メタデータ：バージョン・権限</text>
   <path d="M357,158 L367,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M534,158 L544,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M711,158 L721,158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
 
   <path d="M805,188 L805,250 L534,250 L534,306" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
-  <text x="672" y="244" font-size="10.5" fill="#1d4ed8" text-anchor="middle">向量 + 元数据过滤（版本 / 权限）</text>
+  <text x="672" y="244" font-size="10.5" fill="#1d4ed8" text-anchor="middle">ベクトル + メタデータフィルタ（バージョン / 権限）</text>
 
   <rect x="48" y="276" width="864" height="124" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
   <rect x="60" y="308" width="120" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="120" y="333" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">查询侧</text>
-  <text x="120" y="352" font-size="10.5" fill="#475569" text-anchor="middle">在线应答</text>
+  <text x="120" y="333" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">照会側</text>
+  <text x="120" y="352" font-size="10.5" fill="#475569" text-anchor="middle">オンライン応答</text>
   <rect x="192" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="258" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">用户提问</text>
-  <text x="258" y="352" font-size="10.5" fill="#475569" text-anchor="middle">触发哪条规则？</text>
+  <text x="258" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ユーザーの質問</text>
+  <text x="258" y="352" font-size="10.5" fill="#475569" text-anchor="middle">どの規則に該当？</text>
   <rect x="336" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="402" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">向量化</text>
-  <text x="402" y="352" font-size="10.5" fill="#475569" text-anchor="middle">问题转向量</text>
+  <text x="402" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ベクトル化</text>
+  <text x="402" y="352" font-size="10.5" fill="#475569" text-anchor="middle">質問をベクトルへ</text>
   <rect x="480" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="546" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">检索 top-K</text>
-  <text x="546" y="352" font-size="10.5" fill="#475569" text-anchor="middle">粗召回求全</text>
+  <text x="546" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">検索 top-K</text>
+  <text x="546" y="352" font-size="10.5" fill="#475569" text-anchor="middle">粗いリコールで網羅</text>
   <rect x="624" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="690" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">重排 top-3</text>
-  <text x="690" y="352" font-size="10.5" fill="#475569" text-anchor="middle">精排求准</text>
+  <text x="690" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">再ランク top-3</text>
+  <text x="690" y="352" font-size="10.5" fill="#475569" text-anchor="middle">精密ランクで精度</text>
   <rect x="768" y="308" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="834" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">增强 + 生成</text>
-  <text x="834" y="352" font-size="10.5" fill="#475569" text-anchor="middle">带引用作答</text>
+  <text x="834" y="333" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">拡張 + 生成</text>
+  <text x="834" y="352" font-size="10.5" fill="#475569" text-anchor="middle">引用付きで回答</text>
   <path d="M324,338 L334,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M468,338 L478,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M612,338 L622,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
   <path d="M756,338 L766,338" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
-  <text x="900" y="392" font-size="10.5" fill="#0d9488" text-anchor="end">输出：答案 + 引用 [#R-042]</text>
+  <text x="900" y="392" font-size="10.5" fill="#0d9488" text-anchor="end">出力：回答 + 引用 [#R-042]</text>
 
   <path d="M834,368 L834,428 L925,428 L925,158 L892,158" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ara)" fill="none"/>
-  <text x="918" y="268" font-size="10.5" fill="#b45309" text-anchor="end">评测回流：坏样本 → 改库 / 改切分（第 10 章）</text>
+  <text x="918" y="268" font-size="10.5" fill="#b45309" text-anchor="end">評価の還流：不良サンプル → ライブラリ修正 / 切り分け修正（第 10 章）</text>
 
-  <text x="48" y="468" font-size="12" fill="#0f172a">改库不用改服务，改服务不用重建库；召回率、忠实度、引用准确率三层门禁把住发布关。</text>
-  <text x="24" y="494" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="48" y="468" font-size="12" fill="#0f172a">ライブラリを直してもサービスを直す必要はなく、サービスを直してもライブラリの再構築は不要。リコール率、忠実度、引用正確率の 3 層ゲートがリリースを守る。</text>
+  <text x="24" y="494" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

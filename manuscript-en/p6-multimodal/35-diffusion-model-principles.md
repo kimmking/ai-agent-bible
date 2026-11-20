@@ -140,7 +140,7 @@ Two common confusions deserve separate mention. `denoise` is not "fineness"; it 
 
 The claim: **4-step generation is not a breakthrough; it is the sum of three trades — the solver saves steps, distillation buys time, and CFG preserves semantics.** Keep the three trades separate, or "model X does it in 4 steps" will lead you in circles.
 
-### 35.2.1 Three generations of solvers: the same road, walked differently
+### 35.2.1 Three generations of solvers and their representative models: the same road, walked differently
 
 Original DDPM sampling needs 1,000 steps. That number is not the model's requirement; it is the requirement of the **numerical method**: with the plainest Euler-style discretization, the step size must be small enough that error does not accumulate enough to ruin the picture.
 
@@ -210,7 +210,7 @@ What you can actually take away is a cost formula:
 
 Each term maps to one cost-saving lever: lower the step count (linear savings), lower the resolution (quadratic savings), swap to a smaller model (savings by parameter count). Distillation buys time in the first term; the price is recorded in the quality-ceiling column.
 
-Note that CFG is absent from this formula. CFG's cost is not in computation (one extra unconditional forward per step — a fixed multiple, usually already counted into the cost of "one step" in implementations); it is in appearance. This distinction matters, or you will draw the wrong conclusion that "lowering cfg saves money".
+Note that CFG is absent from this formula. CFG's cost is one extra unconditional forward per step (≈2× sampling compute) — manageable, and tuning `s` doesn't change it. This distinction matters, or you will draw the wrong conclusion that "lowering cfg saves money".
 
 ### 35.2.5 Negative prompts are a reuse of the same formula
 
@@ -266,7 +266,7 @@ The arithmetic is easy. Diffusing on 1024 × 1024 pixels versus on 128 × 128 la
 
 | Dimension | Pixel space | VAE latent space (8×) | Impact |
 |---|---|---|---|
-| Tensor size | 1024 × 1024 × 3 | 128 × 128 × 4 (illustrative) | Roughly 64× difference in compute |
+| Tensor size | 1024 × 1024 × 3 | 128 × 128 × 4 (illustrative) | Roughly 48× (8× spatial, channels 3→4; 64× before channels) |
 | VRAM footprint | Extremely high | Controllable | The precondition for running on a 24GB card |
 | Small text / texture fidelity | Faithful | Fragile | Text rendering needs OCR verification |
 | Decode timing | — | Once, after sampling ends | Editing is non-destructive by nature |
@@ -315,13 +315,13 @@ Three things change at once:
 |---|---|---|
 | 3D VAE | Compresses space and time simultaneously | Over-compressing time → incoherent motion |
 | Spatiotemporal attention | Models cross-frame consistency | Compute rises sharply with frame count |
-| Frame-count constraint | Often restricted to values like 8n+1 | Comes from the 3D VAE's temporal compression design |
+| Frame-count constraint | Often restricted to values like 4n+1 / 8n+1 | Comes from the 3D VAE's temporal compression design |
 
-The `8n+1` constraint deserves a sentence of explanation, because it answers every "why does 120 frames throw an error". The 3D VAE downsamples along the time dimension (say 4×); decoding must restore the time axis while aligning first and last frames, so legal frame counts land on an arithmetic sequence. This is not an arbitrary front-end validation rule; it is a lower bound imposed by the architecture.
+The `8n+1` constraint deserves a sentence of explanation, because it answers every "why does 120 frames throw an error". The 3D VAE downsamples along the time dimension: 4× downsampling → 4n+1; 8× → 8n+1 (depends on the model's VAE). Decoding must restore the time axis while aligning first and last frames, so legal frame counts land on an arithmetic sequence. This is not an arbitrary front-end validation rule; it is a lower bound imposed by the architecture.
 
 The second row is the true source of cost: attention must model "space × time" jointly, and complexity does not grow linearly with frame count. So video's VRAM ledger must be computed in five separate items: the model itself, the text encoder, the VAE, post-processing, and system headroom. The source's rule of thumb: the vendor's advertised "minimum VRAM" usually counts only the model itself; in practice add 4–8GB.
 
-Chapter 36 draws this ledger as a waterfall chart (4090 24GB versus 5090 32GB); here, emphasize one line: **video's reroll rate is one to two orders of magnitude above images'.** The corollary is heavy — gates must come first, or scaling up multiplies nothing but waste and GPU-time cost.
+Chapter 36 draws this ledger as a waterfall chart (4090 24GB versus 5090 32GB); here, emphasize one line: **video's usable rate is one to two orders of magnitude lower than images'.** The corollary is heavy — gates must come first, or scaling up multiplies nothing but waste and GPU-time cost.
 
 ### 35.3.6 The text encoder: the fourth piece, and the most easily overlooked
 
@@ -402,7 +402,7 @@ And one lesson that does not transfer: **an Agent can "stop and ask a human"; sa
 
 - Diffusion's three essentials are noising controllable, denoising learnable, iteration necessary: the forward pass has a closed form, so training is possible; the target becomes noise prediction, so training converges; generation must take multiple steps, so steps are cost.
 - 4-step generation is the sum of three trades: the solver saves steps, distillation buys time but narrows the ceiling, and CFG guards semantics but overshoots into collapse. Never conflate the three.
-- Architecture evolution is only four building blocks: latent compression buys 64× compute savings, DiT buys scalability, flow matching buys fewer steps, and video's extra time dimension is the most expensive.
+- Architecture evolution is only four building blocks: latent compression buys roughly 48× compute (channel caliber, see 35.3.2), DiT buys scalability, flow matching buys fewer steps, and video's extra time dimension is the most expensive.
 - **One sentence to remember**: not painted in one shot, but noise wiped away bit by bit — so every knob must be translatable into "which stage it changes".
 
 ## FinBot in Practice

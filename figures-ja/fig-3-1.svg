@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 3-1 Agent 循环时序图</title>
-  <desc>一拍里控制器向模型请求决策、向工具发起调用，收回结果后校验写回状态，再由闸门判断续转或停止；三个出口任一触发即停。</desc>
+  <title>図 3-1 エージェントループのシーケンス図</title>
+  <desc>1 ターンのうち、コントローラーはモデルへ判断を要求し、ツールを呼び出し、結果を受け取って検証・状態へ書き戻し、その後ゲートが継続か停止かを判断する。3 つの出口のいずれかが発火すれば停止。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
-  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 3-1　Agent 循环时序图：一拍里发生了什么</text>
-  <text x="30" y="63" font-size="12" fill="#64748b">虚线为返回。闸门在 harness 侧，不在模型侧——这是「受控循环」与「野循环」的唯一区别。</text>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 3-1　エージェントループのシーケンス図：1 ターンで何が起きるか</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">破線は戻り。ゲートはハーネス側にあり、モデル側にはない——これが「制御されたループ」と「野良ループ」の唯一の違い。</text>
 
   <rect x="95" y="86" width="150" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="170" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Agent 循环</text>
+  <text x="170" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">エージェントループ</text>
   <rect x="425" y="86" width="150" height="38" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <text x="500" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">LLM</text>
   <rect x="745" y="86" width="150" height="38" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="820" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">工具 / 环境</text>
+  <text x="820" y="110" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">ツール / 環境</text>
 
   <path d="M170,124 L170,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
   <path d="M500,124 L500,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
   <path d="M820,124 L820,400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
 
   <path d="M170,165 L496,165" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
-  <text x="333" y="157" font-size="11.5" fill="#334155" text-anchor="middle">① reason：送 ctx 与工具清单</text>
+  <text x="333" y="157" font-size="11.5" fill="#334155" text-anchor="middle">① reason：ctx とツール一覧を送る</text>
 
   <path d="M500,200 L174,200" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
-  <text x="333" y="192" font-size="11.5" fill="#334155" text-anchor="middle">② decision：调工具 / 作答</text>
+  <text x="333" y="192" font-size="11.5" fill="#334155" text-anchor="middle">② decision：ツール呼び出し / 回答</text>
 
   <path d="M170,242 L816,242" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ar)"/>
-  <text x="495" y="234" font-size="11.5" fill="#0f766e" text-anchor="middle">③ act：执行工具调用（参数先过 schema 校验）</text>
+  <text x="495" y="234" font-size="11.5" fill="#0f766e" text-anchor="middle">③ act：ツール呼び出しを実行（パラメータは先に schema 検証）</text>
 
   <path d="M820,284 L174,284" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>
-  <text x="495" y="276" font-size="11.5" fill="#0f766e" text-anchor="middle">④ observation：原始结果（未校验）</text>
+  <text x="495" y="276" font-size="11.5" fill="#0f766e" text-anchor="middle">④ observation：生の結果（未検証）</text>
 
   <path d="M170,312 L204,312 L204,326 L174,326" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
-  <text x="216" y="324" font-size="11.5" fill="#1e40af">⑤ observe：校验 / 裁剪 / 写回 state</text>
+  <text x="216" y="324" font-size="11.5" fill="#1e40af">⑤ observe：検証 / トリム / state へ書き戻し</text>
 
   <path d="M170,352 L204,352 L204,366 L174,366" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
-  <text x="216" y="364" font-size="11.5" fill="#1e40af">⑥ gate：done / 预算 / 需人介入</text>
+  <text x="216" y="364" font-size="11.5" fill="#1e40af">⑥ gate：done / 予算 / 人間へのエスカレーション</text>
 
   <path d="M170,388 L110,388 L110,152 L164,152" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arb)"/>
-  <text x="104" y="376" font-size="11" fill="#2563eb" text-anchor="end">未终止 → 下一拍</text>
+  <text x="104" y="376" font-size="11" fill="#2563eb" text-anchor="end">未終了→次ターン</text>
 
   <path d="M170,400 L170,414" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
 
   <rect x="30" y="420" width="900" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="46" y="442" font-size="12" font-weight="bold" fill="#92400e">三个出口，任一触发即停：任务达成（验收谓词为真） · 预算耗尽（步数 / token / 时长 / 金额） · 需要人介入</text>
-  <text x="46" y="462" font-size="11" fill="#b45309">优先级：任务达成 &gt; 需要人介入 &gt; 预算耗尽。完成判定读 state 的断言，不读模型的措辞。</text>
+  <text x="46" y="442" font-size="12" font-weight="bold" fill="#92400e">3 つの出口、どれか 1 つでも発火すれば停止：タスク達成（検収述語が真）· 予算枯渇（ステップ数 / token / 時間 / 金額）· 人間へのエスカレーション</text>
+  <text x="46" y="462" font-size="11" fill="#b45309">優先順位：タスク達成 &gt; 人間へのエスカレーション &gt; 予算枯渇。完了判定は state のアサーションを読み、モデルの言い回しは読まない。</text>
 
-  <text x="24" y="516" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="24" y="516" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

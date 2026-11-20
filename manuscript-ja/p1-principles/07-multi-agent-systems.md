@@ -56,7 +56,7 @@
 # orchestrate.py —— マネージャー・ワーカー最小スケルトン
 def run(task):
     plan = manager.decompose(task)          # 分解：検収可能なサブタスクのリスト
-    results = [worker.run(p, timeout=8000)  # 並行：独立サブタスクを同時に走らせる
+    results = [worker.run(p, timeout=8000)  # 示意：逐次実行。実運用の並行は asyncio.gather / スレッドプール（第 8 章参照）
                for p in plan]
     report = manager.aggregate(results)     # 集約：成果物をまとめる
     return reviewer.check(report)           # 審査：複査してから交付

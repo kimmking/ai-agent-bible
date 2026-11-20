@@ -90,7 +90,7 @@ The red line to write into team standards is one sentence: **if a skill can solv
 
 Use the three lines as "check each one; miss one and send it back", not as scoring. Because the risk of climbing is asymmetric: the correct cost of staying a tier lower is, at worst, this requirement not finished; the wrong cost of jumping a tier up is a year of upgrades dragging you along. When risk is asymmetric, default to the conservative side.
 
-### 32.1.4 Where Each of the Five Lands
+### 32.1.4 Five Harnesses, plus OpenCode: Where Each Lands
 
 Put the five from Chapter 29, plus OpenCode, back on this ladder and each vendor's trade-offs become visible (Grade B: pedagogical calibration, not official positions):
 
@@ -134,24 +134,23 @@ The course's in-house skeleton (pseudocode, not a runnable implementation):
 
 ```python
 # minimal_harness.py — skeleton
-while turns < max_turns:
+for turns in range(max_turns):
     msg = model(messages, tools)
-
-    if msg.tool_calls:
-        for call in msg.tool_calls:
-            gate = permission(call)          # ③ permissions
-            if gate == deny:
-                continue
-            result = execute(call)           # ①② tools / editing primitive
-            log.append(call, result)         # ⑤⑦ state / observability
-            messages = fit(messages + result)  # ④ context
-    else:
+    messages.append(msg)                            # ⑤ state
+    if not msg.tool_calls:
         return msg.text
+    for call in msg.tool_calls:
+        if permission(call) == "deny":              # ③ permissions
+            continue
+        result = execute(call)                      # ①② tools / editing primitive
+        messages.append(tool_result(call, result))  # feed the tool result back
+        log.append(event(call, result))             # ⑤⑦ state / observability
+    messages = fit(messages)                        # ④ context
 ```
 
 Three conclusions:
 
-1. **The eight decision points are not bolt-on modules; they are eight slots in these twelve lines.** Behind each of `tools`, `execute`, `permission`, `fit`, `log`, `max_turns` hides a default that must be filled.
+1. **The eight decision points are not bolt-on modules; they are eight slots in these twelve lines.** Behind each of `tools`, `execute`, `permission`, `tool_result`, `fit`, `log`, `event`, `max_turns` hides a default that must be filled.
 2. **Design hides in the ordering.** `permission` before `execute`; `log` before `fit`. Swap the order and the semantics of audit and context change: put `log` after `fit` and you record the trimmed result, unable to reconstruct what the model actually saw when something breaks.
 3. **Write the event stream first, tools second.** Fix `log`'s structure before the tools and every tool added later carries observability automatically; do it the other way around and you end up hand-instrumenting each tool one by one.
 

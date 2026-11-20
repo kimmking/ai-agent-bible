@@ -5,7 +5,7 @@
 > **Original lectures**: Part 4-02 ~ 4-06 (Codex three-layer defense / Claude Code hooks / WorkBuddy governance surface / Pi frozen kernel / DeepSeek Harness revocability)
 > **Core takeaway**: **The five harnesses are five kernel contracts — can change behavior, can roll back, can be governed, can be read as a whole, can block — each pushing its defaults to self-consistency. Before you copy, decide which one you want.**
 
-Baseline snapshot for the whole chapter: 2026-11-11. The five are ordered from strictest to loosest by boundary strength; each section ends with two conclusions: "worth copying / do not copy blindly."
+Baseline snapshot for the whole chapter: snapshot 2026-11-11 (source forensics; per-conclusion commits are not logged in this manuscript — re-verify against each repo's official releases/tags and the file paths / config keys given in the text). The five are ordered from strictest to loosest by boundary strength; each section ends with two conclusions: "worth copying / do not copy blindly."
 
 ## 30.1 Codex: Permissions as Three-Layer Defense
 
@@ -209,7 +209,7 @@ Using files for state restoration in sessions has a hidden benefit: the restorat
 
 ### 30.2.6 Forensics Checklist and Migration Conclusions
 
-Files worth opening: in `anthropics/claude-agent-sdk-python` (MIT), `_internal/query.py`, `_internal/transport/subprocess_cli.py`, `types.py` (PermissionResult / HookMatcher); the TypeScript SDK's hooks and modes definitions. License terms need attention: the Python SDK and the TypeScript SDK terms differ; for how to reference them, defer to each repo's LICENSE and the official docs.
+Files worth opening: in `anthropics/claude-agent-sdk-python` (MIT), `_internal/query.py`, `_internal/transport/subprocess_cli.py`, `types.py` (PermissionResult / HookMatcher); the TypeScript SDK's hooks and modes definitions. License terms need attention: licensing and distribution terms of the two SDKs must be checked separately (this lecture forensics only the Python SDK).
 
 One focus suggestion for reading these sources: first read the two types PermissionResult and HookMatcher in types.py, then read the call sequence of permission verdicts in query.py. Two types plus one call sequence pin down "what a hook receives, what it returns, and who goes first" — far more efficient than reading the entire implementation. **Dissecting an open-source repo does not require exhaustiveness; finding the "source text of each decision point" counts as done**: the permission decision point's source text is in the verdict order, the extension decision point's is in the hooks table — gather evidence point by point.
 
@@ -259,14 +259,14 @@ Local directory tree (Grade B evidence, sanitized, structural summary only):
 ├── mcp.json                # MCP connection surface
 ├── mcp-approvals.json      # tool-level approvals
 ├── settings.json           # sandbox / enabledPlugins
-└── security/               # threat library and static encryption state
+└── security/               # threat library and static encryption state (inferred)
 ```
 
 A suggested order for reading this tree: first look at the top-level partition (the five groups of capabilities, sessions, audit, memory, configuration), then the file names group by group. The top-level partition answers "what does this product treat as independent state categories"; the file names answer "what is the smallest controllable unit within each category." After these two steps, the product's governance model basically takes shape — **a directory structure is a product design document written to disk, provided you read it as a "taxonomy" rather than as "where files are stored"**.
 
 Three inferences:
 
-- **"Append-only, split by day" is first-class design.** audit-log appends JSONL per day — naturally tamper-resistant, easy to archive, easy to hook into audit systems. This is the plainest audit-trail form in Chapter 11's observability.
+- **"Append-only, split by day" is first-class design.** audit-log appends JSONL per day — append-only makes silent tampering hard (engineering judgment; holds only with read-only directory permissions), easy to archive, easy to hook into audit systems. This is the plainest audit-trail form in Chapter 11's observability.
 - **Capabilities exist as "packages," not features.** Only when the four tiers of skills / plugins / connectors / experts can be independently enabled and disabled does governance become possible — a capability that cannot be disabled cannot be audited.
 
 The division of labor among the four package tiers reads out of the directory names: skills are documentation that "teaches the model how to do a class of things" (progressive loading); plugins are functional extensions entering the cache (enable/disable); connectors are the connection surface to external systems (declared via mcp.json, approved via mcp-approvals); experts are role-flavored capability packages (domain-specific professional behavior). **The key commonality across the four tiers is the "package" form itself**: each package has a boundary, an on/off switch, and an enumerable manifest. Enumerability is the precondition of governance — you cannot govern a system that cannot say what it has installed. Even building only two tiers yourself (skill + connector), as long as each tier is enumerable and toggleable, the governance surface has a skeleton.
@@ -280,7 +280,7 @@ Different scopes mean different write policies and lifecycles. Knead them into o
 
 | Tier | Scope | Write policy | Lifecycle | On disk |
 |---|---|---|---|---|
-| Cloud profile | across projects and sessions | generated server-side, read-only locally | long-term preferences and habits | no local file |
+| Cloud profile | across projects and sessions | generated server-side, read-only locally (inferred) | long-term preferences and habits | no local file |
 | User tier | across projects, same account | only explicit memories are written | global conventions and technical preferences | MEMORY.md |
 | Workspace tier | current project only | logs appended by day | project conventions / decisions / delivery records | .workbuddy/memory/ |
 
@@ -361,7 +361,9 @@ Pi supports "swapping models mid-task" with a session tree plus cross-provider c
 - **Cross-provider rewriting:** unified message representation, tool results rewritten per target model — swapping models does not replay history, controlling cost and avoiding lock-in.
 - **Short prompt:** a system prompt under 1,000 tokens leaves no room for long rule books; it relies on model self-discipline plus skills loaded on demand.
 
-The short prompt is a stance worth reviewing separately. The mainstream approach piles rules into the system prompt: output formats, safety clauses, tool usage guidelines — thousands of tokens at a stroke. Pi does the opposite: rules are delegated to two places — to the model itself (trusting modern models' default grasp of general coding conventions) and to skills (scenarios needing specific conventions become on-demand capability packages). The benefit: low fixed overhead, and rules never compete with the task for the window. The risk: behavioral consistency depends on model self-discipline, and the same short prompt varies more across models. **The short prompt suits the positioning of "transparent kernel, behavior predictably evolving with the model"; long rule books suit the positioning of "behavior must stay stable across models."** For scenarios like FinBot that need stable output, the latter fits better.
+The short prompt is a stance worth reviewing separately. The mainstream approach piles rules into the system prompt: output formats, safety clauses, tool usage guidelines — thousands of tokens at a stroke. Pi does the opposite: rules are delegated to two places — to the model itself (trusting modern models' default grasp of general coding conventions) and to skills (scenarios needing specific conventions become on-demand capability packages). The benefit: low fixed overhead, and rules never compete with the task for the window. The risk: behavioral consistency depends on model self-discipline, and the same short prompt varies more across models.
+
+**The short prompt suits the positioning of "transparent kernel, behavior predictably evolving with the model"; long rule books suit the positioning of "behavior must stay stable across models."** For scenarios like FinBot that need stable output, the latter fits better.
 
 Echoing Section 31.3: the session tree is one of the four "keep the context alive" strategies, at the cost of **no compaction** — the older the history, the more retrieval and branch management matter.
 
@@ -382,7 +384,9 @@ Pi hands isolation to containers and the deployment environment: the process is 
 
 **"Unguarded" holds only after the deployment layer completes the isolation**; copying this policy into a resident environment without containers is an incident.
 
-Test whether the contract is self-consistent with one scenario. A code review task runs in CI: the container is spun up per task and destroyed after the run, file writes are confined to the mounted workspace, and the network opens only the package registry egress — of the four boundaries, three are filled by the deployment layer and the remaining "extensions changing the kernel" is handled by pinning dependencies at image build time. The chain holds, and Pi's minimalism is the optimal solution in this scenario: lowest startup overhead, thriftiest prompts, transparent kernel. Put the same Pi into a developer's resident terminal — the container is gone, the mounts are gone, the network is wide open — and "unguarded" turns from policy into exposed surface. **Same set of defaults, changed preconditions, changed conclusion.** This is the sharpest case for Chapter 29's criterion, "the preconditions it assumes — does my deployment environment satisfy them?"
+Test whether the contract is self-consistent with one scenario. A code review task runs in CI: the container is spun up per task and destroyed after the run, file writes are confined to the mounted workspace, and the network opens only the package registry egress — of the four boundaries, three are filled by the deployment layer and the remaining "extensions changing the kernel" is handled by pinning dependencies at image build time. The chain holds, and Pi's minimalism is the optimal solution in this scenario: lowest startup overhead, thriftiest prompts, transparent kernel.
+
+Put the same Pi into a developer's resident terminal — the container is gone, the mounts are gone, the network is wide open — and "unguarded" turns from policy into exposed surface. **Same set of defaults, changed preconditions, changed conclusion.** This is the sharpest case for Chapter 29's criterion, "the preconditions it assumes — does my deployment environment satisfy them?"
 
 ### 30.4.5 Migration Conclusions
 
@@ -479,7 +483,7 @@ Trajectory's "look back by source" is the last puzzle piece of the ledger design
 
 | Harness | Extension mechanism | Revocation semantics | Strong at |
 |---|---|---|---|
-| Claude Code | hook lifecycle callbacks | no symmetric revocation after registration | changing behavior |
+| Claude Code | hook lifecycle callbacks | no symmetric revoke entry observed during the observation window (Grade B · behavioral observation; no implementation extrapolation) | changing behavior |
 | DeepSeek Harness | paired plugin mount / unmount | side effects registered; unload as rollback | reversibility |
 | Pi | same-process extensions, directly changing the kernel | constrained by versions and review | controllable and readable |
 

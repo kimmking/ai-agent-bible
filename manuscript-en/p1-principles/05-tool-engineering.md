@@ -106,9 +106,9 @@ In code it is one tag:
 
 ```python
 TOOLS = [
-    Tool("query_balance", read=True),
-    Tool("request_otp",   write=True),
-    Tool("transfer",      dangerous=True),   # must be human-in-the-loop
+    Tool("query_balance", level="read"),
+    Tool("request_otp",   level="write"),
+    Tool("transfer",      level="dangerous"),   # must be human-in-the-loop
 ]
 ```
 
@@ -167,14 +167,14 @@ The verdict: **description quality equals correct-selection rate; the most under
 
 Start with the incident. FinBot had two tools whose descriptions were nearly identical; the model kept picking wrong and also hallucinated parameters:
 
-```
+```yaml
 desc: "get user money"        # vague; the model mis-selects
 param: amount=??              # hallucinates a field that does not exist
 ```
 
 The fix is three things at once: state the purpose explicitly, list the parameters clearly, spell out the constraints. A good description looks roughly like this:
 
-```
+```yaml
 query_balance:
   Purpose: look up the balance of a specified account (read-only)
   Parameters: account_id (required, string)
@@ -278,7 +278,7 @@ One line on the relation to MCP: MCP is the standardized protocol for tool acces
 
 Function Calling is, in substance, a few rounds of message splicing. Spread the sequence out and much of the mysticism disappears:
 
-```
+```text
 assistant → tool_call: {"name": "query_balance",
                         "arguments": {"account_id": "A8821"}}
 tool      → tool_result: {"amount": 1280.00, "unit": "CNY"}
@@ -329,7 +329,7 @@ The right approach is tiered: reversible writes get "after-the-fact spot checks,
 
 The three states flow in directions; they do not jump at random:
 
-```
+```text
 Automatic ──confidence drops / red-line hit──▶ Suggestive ──human confirms──▶ Automatic
   └──irreversible action──▶ Escalated ──human approves──▶ Automatic
                             └──human rejects──▶ Terminate (with reason)
@@ -394,7 +394,7 @@ The last row deserves its own note. Parameter hallucinations went to zero not be
 
 The tool ledger looks like this, and every line replays to a specific beat:
 
-```
+```text
 [tool] query_balance      OK    412ms   # read
 [tool] request_otp        OK     88ms   # write
 [tool] transfer           HOLD          # dangerous → HITL

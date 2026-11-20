@@ -38,7 +38,7 @@ Third, **inpainting holds by nature**. Leave everything outside the mask untouch
 
 From submission to retrieving the output, a request passes through five steps:
 
-```
+```text
 1  POST /prompt        submit the API JSON
 2  PromptQueue         enqueue and assign a sequence number
 3  DynamicPrompt       expand dynamic graphs (nodes may generate subgraphs at runtime)
@@ -91,7 +91,9 @@ There is also a patch layer called `IS_CHANGED`: a node can declare itself "dirt
 
 This mechanism explains the most frictionless experience in daily use: change only the prompt and the model-loading nodes hit cache directly; change only the seed and everything upstream is reused, with only sampling and downstream rerun. **"Run only the changed subgraph" is not a product feature; it is the direct corollary of input-fingerprint caching.**
 
-A complete example is worth walking through, because it demonstrates three caching properties at once. Suppose a canvas has five nodes: load base, encode positive, encode negative, sample, decode-and-save. Run one executes everything and caches the outputs. Run two changes only the seed: the base loader's inputs (model file + hash) are unchanged, same fingerprint, hit; the two encoders' inputs (text + encoder) are unchanged, hit; the sampler's inputs include the seed, which changed — different fingerprint, recompute; decode-and-save follows the sampler, recompute. Run three changes the negative word list: encode-negative recomputes, but note — its only downstream is the sampler, so encode-positive still hits. Run four swaps an external reference-image file while text and parameters stay the same: input fingerprints cannot detect that the file's contents changed, which is exactly why `IS_CHANGED` exists — the node declares "an external resource I depend on was updated", forcing itself and its downstream dirty.
+A complete example is worth walking through, because it demonstrates three caching properties at once. Suppose a canvas has five nodes: load base, encode positive, encode negative, sample, decode-and-save. Run one executes everything and caches the outputs. Run two changes only the seed: the base loader's inputs (model file + hash) are unchanged, same fingerprint, hit; the two encoders' inputs (text + encoder) are unchanged, hit; the sampler's inputs include the seed, which changed — different fingerprint, recompute; decode-and-save follows the sampler, recompute.
+
+Run three changes the negative word list: encode-negative recomputes, but note — its only downstream is the sampler, so encode-positive still hits. Run four swaps an external reference-image file while text and parameters stay the same: input fingerprints cannot detect that the file's contents changed, which is exactly why `IS_CHANGED` exists — the node declares "an external resource I depend on was updated", forcing itself and its downstream dirty.
 
 After the four scenarios, the boundary of caching is clear: **fingerprints cover "input values", IS_CHANGED covers "dependencies beyond inputs", NullCache is the fallback for "trust nothing".** If you suspect the cache swallowed a change while debugging, the first move is to switch to NullCache and rerun.
 
@@ -189,7 +191,7 @@ The four conditioning controls get their positions here — all sit in the condi
 | Inpainting | Change one region only | mask + denoise | Edge blending; denoise too high |
 | Upscaling | Resolution and detail | Upscaler model / second sampling pass | VRAM spikes; detail repainting drifts |
 
-When to use a reference image instead of words? The source gives one criterion: **a specific brand color, a particular composition, a certain character's face — describing these in language loses information; giving the condition directly as an image is more accurate.** Words give direction, images give constraints; the more constraints, the lower the reroll rate — but you may also crush the model's native expressiveness.
+When to use a reference image instead of words? The source gives one criterion: **a specific brand color, a particular composition, a certain character's face — describing these in language loses information; giving the condition directly as an image is more accurate.** Words give direction, images give constraints; the more constraints, the higher the usable rate — but you may also crush the model's native expressiveness.
 
 One overarching principle governs conflicts when stacking the four: **add one at a time, run an acceptance check after each addition.** ControlNet at 0.8, IPAdapter at 0.9, and a character LoRA at 0.75 all at once — when the image collapses, attribution is impossible. The correct order: introduce one by one from zero, each with a fixed-seed acceptance check. This matches the multi-LoRA stacking discipline (Chapter 37, 37.2 expands it into "lower the weight, add one by one, verify one by one"); in essence both degrade a "combinatorial problem" into a "serialized single-variable problem".
 
@@ -216,7 +218,7 @@ operator: zhang              # operator (for compliance audit trail; see Chapter
 
 The external service exposes exactly one chain with four endpoints:
 
-```
+```text
 1  Export (API) JSON     serves as the template, with placeholders at parameter slots
 2  POST /prompt          submit, receive a prompt_id
 3  GET /ws               live progress (optional); GET /history/{id} polls for completion
@@ -226,6 +228,22 @@ The external service exposes exactly one chain with four endpoints:
 Failure handling — retry factors, timeouts, queue priorities — lives in the client. That sentence looks bland but sits at the crossing point of "experience" and "cost": how long a timeout and how many retries directly set the per-item cost (Chapter 12's cost structure, transposed onto the visual production line), and video is the extreme case (36.3).
 
 Servicing also hides an easily skipped design decision: **should the canvas be exposed to the business side?** The answer is no; the reasoning unfolds in Chapter 38's platformization section. The conclusion here: exposing the node graph turns internal implementation into an external contract, after which every node change requires coordinating all callers. The correct shape is ComfyUI hidden behind a gateway, with the business side seeing only the "generation task" abstraction — submit a template_id and parameters, receive a task_id, wait for output references. Swap models, cards, or nodes internally; as long as template_id stays the same, the business side feels nothing. This descends from the same design thinking as Chapter 5's tool surface: **the smaller the externally exposed surface, the freer the internal evolution.**
+
+This abstraction lands on the Agent side as one callable tool — **here is where Part 6's interface with the book's main line closes** (illustrative DSL, not an existing SDK; the current version's documentation governs):
+
+```yaml
+# finbot/visual/tool.yaml — the Agent tool contract for calling the visual production line (illustrative)
+tool: generate_risk_card              # the "act" of Chapter 3's six-step ReAct loop
+idempotency:
+  key: "prompt_id = hash(template_id + vars + seed_policy)"   # same parameters, same output; retries are not billed twice
+request:  { template_id, vars, priority }
+return:   { task_id, artifact_ref, gate_verdict, seed, model_hash }
+timeout:  { image: 120s, retry: 1 }   # images have a low retry factor; video tasks get their own convention (36.3.5)
+on_gate_fail: [reprompt, human_signoff]   # below the bar → the Agent re-prompts and reruns; still below → escalate for sign-off (Chapter 15)
+on_error: fallback_to_last_approved      # failure → fall back to the last approved output; the reporting pipeline never stalls
+```
+
+Each call lands strictly on Chapter 3's six ReAct steps: **perceive** (the user wants a risk illustration) → **reason** (pick a template, fill in vars) → **act** (call `generate_risk_card`) → **observe** — and the observation is not pixels; it is `gate_verdict`: the gate verdict returns to the loop as a structured observation. Below the bar, go back to the reasoning step, reword, and rerun (retry factor in Appendix D F17); repeatedly below the bar, escalate to human sign-off. Passing means the output enters the reporting flow, and `artifact_ref` is archived together with the seed and model hash — Chapter 39's audit trail already begins inside the tool's return value. **Gate verdicts feeding back into the loop is the closing point between Part 6 and the first three parts**: Chapter 38's three-tier metrics produce the verdict for this call, Chapter 39's four-step determination decides whether it can leave the library, and what chains them together is exactly this tool's return value. Part 6's FinBot column follows the same risk card through its full journey — "generation (36) → assets (37) → gating (38) → archive and sign-off (39)".
 
 ### 36.2.5 Four preflight questions from canvas to service
 
@@ -276,7 +294,7 @@ Every "runs / does not run / how long" depends on the card. Pin the hardware fir
 
 The real gap is not the extra 8GB of VRAM but precision capability: **FP4 is supported only on Blackwell (5090); the 4090 can only run FP8.** This hard dividing line is the first of the three cross-card traps ahead.
 
-The frame-count constraint also deserves its own explanation, because it is the number-one source of video task errors. Frame counts are often restricted to values like 8n+1, stemming from the 3D VAE's temporal compression design: encoding downsamples the time axis at a fixed ratio, and decoding must restore it while aligning first and last frames, so legal frame counts land on an arithmetic sequence. This is not an arbitrary front-end validation rule; it is a lower bound imposed by the architecture — enter 121 frames and it errors, change to 129 and it passes; that is exactly where this comes from. The cost of a wrong frame count is not "slightly off" — the whole task fails outright, so the frame count in video templates should be a required validated field, not a free number box.
+The frame-count constraint also deserves its own explanation, because it is the number-one source of video task errors. Frame counts are often restricted to values like 4n+1 / 8n+1 (4× temporal downsampling → 4n+1; 8× → 8n+1, depending on the model's VAE), stemming from the 3D VAE's temporal compression design: encoding downsamples the time axis at a fixed ratio, and decoding must restore it while aligning first and last frames, so legal frame counts land on an arithmetic sequence. This is not an arbitrary front-end validation rule; it is a lower bound imposed by the architecture — enter 120 frames and it errors; change to 121 (or 129) and it passes; that is exactly where this comes from. The cost of a wrong frame count is not "slightly off" — the whole task fails outright, so the frame count in video templates should be a required validated field, not a free number box.
 
 ### 36.3.2 The VRAM ledger: five items counted separately
 
@@ -314,7 +332,7 @@ Moving a 5090 workflow to a 4090, there are three traps you will hit, each faili
 
 Per-clip cost = **seconds per clip × GPU-hour rate × retry factor**.
 
-The easiest term to ignore is the retry factor, and it is precisely the largest image-video difference — video's reroll rate runs one to two orders of magnitude above images' (Chapter 35, 35.3.4); each clip's failure probability decides how many runs it takes on average to yield one finished piece. A cost estimate that ignores the retry factor underestimates video by an order of magnitude.
+The easiest term to ignore is the retry factor, and it is precisely the largest image-video difference — video's usable rate is one to two orders of magnitude lower than images' (Chapter 35, 35.3.4); each clip's failure probability decides how many runs it takes on average to yield one finished piece. A cost estimate that ignores the retry factor underestimates video by an order of magnitude.
 
 The formula has another use: **back out the budget ceiling**. Given a budget and the GPU-hour rate, divide by seconds-per-clip and the retry factor to get this month's deliverable output; divide further by business demand to get the capacity gap. Turning the formula from "accounting after the fact" into "scheduling before the fact" is where it truly pays.
 
@@ -339,7 +357,7 @@ One person on one card has no queue problem; five people sharing one card make t
 
 **Count failures into capacity.** Video has one more failure class than images: temporal-consistency collapse and motion collapse. An image failure usually looks like "this one is not pretty"; a video failure can be "great for the first two seconds, flickering from the third" — you learn it is ruined halfway through production, with the GPU time already spent. So video's capacity formula must carry a retry factor, and that factor can only come from local measurement, never guesswork.
 
-This closes the loop on "why gates must come first": **scaling amplifies not just capacity but the defect rate.** A production line with a 30% reroll rate scaled tenfold also scales its waste tenfold, and every waste piece spent real GPU time and electricity. The economic motivation for Chapter 38's three-tier evaluation gates is written in this section.
+This closes the loop on "why gates must come first": **scaling amplifies not just capacity but the defect rate.** A production line with a usable rate of 0.30 (retry factor ≈ 3.3) scaled tenfold also scales its waste tenfold, and every waste piece spent real GPU time and electricity. The economic motivation for Chapter 38's three-tier evaluation gates is written in this section.
 
 ## Chapter Summary
 
@@ -354,6 +372,7 @@ FinBot's visual outputs must run through the service chain; this chapter's metho
 
 ```yaml
 # finbot/visual/service.yaml — three conventions turning a canvas into a service
+entry: generate_risk_card       # Agent tool contract in 36.2.4; this file is the service pact behind it
 template: card_v3_api.json      # API JSON template with placeholders at parameter slots; workflow JSON stays in git
 models:
   base: sdxl_1.0                # whitelisted model, hash pinned
@@ -364,7 +383,7 @@ policy:
   gate: ocr_and_safety          # outputs return to the front end only after passing the gate (see Chapter 38)
 ```
 
-The three conventions map to three sections of this chapter: **template and output separation** (36.1.5 — only the API JSON can enter the service); **the metadata trio** (36.2.3 — workflow version / model hashes / seed land in PNG info chunks, ready for compliance audit trail); **gates up front** (36.3.5 — substandard outputs never return to the front end, keeping defects out of reports). Before versus after launch: previously officers each ran canvases on their own machines, three versions of the same template coexisted, and outputs could not be reproduced; after servicing, every output can be looked up by prompt_id for seed, model hashes, and parameters — rework time shifts from "reroll" to "table lookup and rerun".
+The three conventions map to three sections of this chapter: **template and output separation** (36.1.5 — only the API JSON can enter the service); **the metadata trio** (36.2.3 — workflow version / model hashes / seed land in PNG info chunks, ready for compliance audit trail); **gates up front** (36.3.5 — substandard outputs never return to the front end, keeping defects out of reports). Before versus after launch: previously officers each ran canvases on their own machines, three versions of the same template coexisted, and outputs could not be reproduced; after servicing, every output can be looked up by prompt_id for seed, model hashes, and parameters — rework time shifts from "reroll" to "table lookup and rerun". This risk card starts its journey here, at `generate_risk_card`: Chapter 37 handles its character-asset pairing, Chapter 38 produces its `gate_verdict`, and Chapter 39 decides whether it can be archived and released — the four FinBot columns are four stages of the same card.
 
 Now an explicit account of the savings (teaching calibration, figures illustrative): an officer's image run reruns 3.2 times on average (rerolling), about 4 seconds of GPU time each — seemingly little. But the maintenance cost of self-installed environments — wrong node versions, wrong model files, driver conflicts — consumed on average half a workday per month of debugging time for each of two engineers. After servicing, that debugging drops to zero; the price is one-time template engineering and whitelist upkeep. The benefit structure is "concentrating scattered hidden costs into an explicit one-time cost", matching Chapter 12's thinking on making hidden costs explicit.
 

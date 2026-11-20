@@ -35,7 +35,7 @@ LoopX の位置づけはここから来ます：それは既存のエージェ�
 
 これは本章全体で最も覚えておくべき 1 枚の図です。
 
-```
+```text
 実行パス：Agent ──▶ Capability ──▶ Provider
 制御パス：Provider readback ──▶ Capability transition ──▶ Kernel
 ```
@@ -152,7 +152,7 @@ $ loopx quota spend-slot    # ⑤ 検証済みスライスを計上する
 
 上のものを組み合わせると、1 本の tick の形はこうなります：
 
-```
+```text
 [決定的] should-run ──▶ deny ──▶ 静かに退出する（金を焼かず、画面を汚さない）
                     └─ allow ─▶ claim（lease: owner + ttl を書き込む）
                                   └─▶ [モデル] 有界なスライスを実行する（Agent → Capability → Provider）
@@ -185,7 +185,7 @@ $ loopx quota spend-slot    # ⑤ 検証済みスライスを計上する
 
 これは 3 状態の中で最もできそこないやすい箇所であり、投入産出比が最も高い箇所でもあります。
 
-```
+```text
 ✗ BAD  状態：担当者を待つ
         → 誰もどう処理すべきかわからず、永久のブロックになる
 
@@ -253,7 +253,7 @@ status: running
 
 マルチエージェントの第 2 種の事故は互いに踏み合うことです。LoopX のやり方は、各 agent に独立した lane（レーン）を与え、ロールの分業は proposer → executor → evaluator とします：
 
-```
+```text
 proposer  仮説を提出する      ──▶ evidence + 引き継ぎ説明を書き戻す
 executor  有界なスライスを走る    ──▶ evidence + 次の todo を書き戻す
 evaluator 検証 + 昇格   ──▶ ユーザー gate が不要なら自動で前進する

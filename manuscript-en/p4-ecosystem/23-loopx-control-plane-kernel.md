@@ -34,7 +34,7 @@ One concrete judgment: **many people mistake "memory" for the Kernel.** It is no
 
 This is the one diagram in the whole chapter that must be remembered.
 
-```
+```text
 Execution path: Agent ──▶ Capability ──▶ Provider
 Control path: Provider readback ──▶ Capability transition ──▶ Kernel
 ```
@@ -151,7 +151,7 @@ The cost must also be stated plainly: five commands mean five process startups a
 
 Assembling the pieces above, one tick looks like this:
 
-```
+```text
 [deterministic] should-run ──▶ deny ──▶ exit quietly (no money burned, no log spam)
                     └─ allow ─▶ claim (writes lease: owner + ttl)
                                   └─▶ [model] execute a bounded slice (Agent → Capability → Provider)
@@ -184,7 +184,7 @@ The third state is the chapter's stance sentence: **the machine rules on "pass";
 
 This is the part of the three states most often done badly, and the one with the highest return on investment.
 
-```
+```text
 ✗ BAD  Status: waiting for the person in charge
         → nobody knows how to handle it; it becomes a dead block
 
@@ -252,7 +252,7 @@ The value of these four is that they are all **testable**. In a test, you can si
 
 The second class of Multi-Agent incident is stepping on each other. LoopX's approach gives each agent its own lane, with the role division proposer → executor → evaluator:
 
-```
+```text
 proposer  proposes hypotheses      ──▶ writes back evidence + handoff notes
 executor  runs a bounded slice     ──▶ writes back evidence + the next todo
 evaluator verifies + promotes      ──▶ advances automatically unless a user gate is required

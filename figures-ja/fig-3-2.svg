@@ -1,54 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 3-2 三种循环范式对比</title>
-  <desc>ReAct 把思考放在每一拍，Plan-Execute 把思考前置，Reflexion 把思考后置；三者可嵌套使用。</desc>
+  <title>図 3-2 3 つのループパラダイムの比較</title>
+  <desc>ReAct は思考を毎ターンに置き、Plan-Execute は思考を前置き、Reflexion は思考を後置きする。3 者はネストして使える。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="550" fill="#ffffff"/>
-  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">图 3-2　三种循环范式：思考放在哪一拍</text>
-  <text x="30" y="63" font-size="12" fill="#64748b">同一套四齿轮，只是把「想」放在每拍、前置或后置；生产系统常三层嵌套。</text>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#0f172a">図 3-2　3 つのループパラダイム：思考をどのターンに置くか</text>
+  <text x="30" y="63" font-size="12" fill="#64748b">同じ 4 つのギアで、「考える」を毎ターン・前置き・後置きのどこに置くかだけが違う。本番システムでは 3 層のネストがよく使われる。</text>
 
   <rect x="30" y="88" width="290" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="175" y="110" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">ReAct</text>
-  <text x="175" y="127" font-size="11" fill="#2563eb" text-anchor="middle">想一步，做一步</text>
+  <text x="175" y="127" font-size="11" fill="#2563eb" text-anchor="middle">一歩考えて、一歩動く</text>
   <rect x="335" y="88" width="290" height="46" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
   <text x="480" y="110" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">Plan-Execute</text>
-  <text x="480" y="127" font-size="11" fill="#0d9488" text-anchor="middle">先规划全套，再分步执行</text>
+  <text x="480" y="127" font-size="11" fill="#0d9488" text-anchor="middle">まず全体を計画し、段階的に実行</text>
   <rect x="640" y="88" width="290" height="46" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
   <text x="785" y="110" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">Reflexion</text>
-  <text x="785" y="127" font-size="11" fill="#b45309" text-anchor="middle">失败之后，重写策略</text>
+  <text x="785" y="127" font-size="11" fill="#b45309" text-anchor="middle">失敗のあと、戦略を書き直す</text>
 
-  <text x="45" y="160" font-size="11" fill="#64748b">↺ 每拍交错，出口在 gate</text>
-  <text x="350" y="160" font-size="11" fill="#64748b">↺ 偏差超阈值则重规划</text>
-  <text x="655" y="160" font-size="11" fill="#64748b">↺ 反思后带策略重试</text>
+  <text x="45" y="160" font-size="11" fill="#64748b">↺ 毎ターン交互、出口は gate</text>
+  <text x="350" y="160" font-size="11" fill="#64748b">↺ 偏差が閾値を超えたら再計画</text>
+  <text x="655" y="160" font-size="11" fill="#64748b">↺ 振り返り後、戦略付きで再試行</text>
 
   <rect x="40" y="172" width="250" height="52" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Thought 想一步</text>
-  <text x="56" y="213" font-size="11" fill="#475569">只决定下一拍做什么</text>
+  <text x="56" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Thought 1 歩考える</text>
+  <text x="56" y="213" font-size="11" fill="#475569">次のターンで何をするかだけ決める</text>
   <rect x="40" y="240" width="250" height="52" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Action 调一个工具</text>
-  <text x="56" y="281" font-size="11" fill="#475569">参数从上下文来，不猜</text>
+  <text x="56" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Action ツールを 1 個呼ぶ</text>
+  <text x="56" y="281" font-size="11" fill="#475569">パラメータはコンテキスト由来、推測しない</text>
   <rect x="40" y="308" width="250" height="52" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="56" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">Observation 回填</text>
-  <text x="56" y="349" font-size="11" fill="#475569">结果进 state，下一拍可见</text>
+  <text x="56" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">Observation 書き戻し</text>
+  <text x="56" y="349" font-size="11" fill="#475569">結果は state へ、次のターンで参照可</text>
 
   <path d="M165,224 L165,236" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M165,292 L165,304" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M290,334 L306,334 L306,198 L294,198" stroke="#94a3b8" stroke-width="1.4" fill="none" stroke-dasharray="5 3" marker-end="url(#arr)"/>
 
   <rect x="345" y="172" width="250" height="52" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="361" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Plan 一次规划</text>
-  <text x="361" y="213" font-size="11" fill="#475569">3–7 步，写全再动手</text>
+  <text x="361" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Plan 一括で計画</text>
+  <text x="361" y="213" font-size="11" fill="#475569">3–7 ステップ、書き切ってから着手</text>
   <rect x="345" y="240" width="250" height="52" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="361" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Execute 逐步执行</text>
-  <text x="361" y="281" font-size="11" fill="#475569">每步内部可再嵌 ReAct</text>
+  <text x="361" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Execute 1 ステップずつ実行</text>
+  <text x="361" y="281" font-size="11" fill="#475569">各ステップ内で ReAct をさらにネスト可</text>
   <rect x="345" y="308" width="250" height="52" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="361" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">偏差检测</text>
-  <text x="361" y="349" font-size="11" fill="#475569">空结果 / 缺字段 / 超步数</text>
+  <text x="361" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">偏差検出</text>
+  <text x="361" y="349" font-size="11" fill="#475569">空の結果 / 欠損フィールド / ステップ超過</text>
   <rect x="345" y="376" width="250" height="52" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="361" y="398" font-size="12.5" font-weight="bold" fill="#0f172a">Replan 重写计划</text>
-  <text x="361" y="417" font-size="11" fill="#475569">只改受影响的那一段</text>
+  <text x="361" y="398" font-size="12.5" font-weight="bold" fill="#0f172a">Replan 計画を書き直す</text>
+  <text x="361" y="417" font-size="11" fill="#475569">影響を受ける区間だけ修正</text>
 
   <path d="M470,224 L470,236" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M470,292 L470,304" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
@@ -56,22 +56,22 @@
   <path d="M595,402 L611,402 L611,266 L599,266" stroke="#94a3b8" stroke-width="1.4" fill="none" stroke-dasharray="5 3" marker-end="url(#arr)"/>
 
   <rect x="650" y="172" width="250" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="666" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Act 执行尝试</text>
-  <text x="666" y="213" font-size="11" fill="#475569">失败必须可判定</text>
+  <text x="666" y="194" font-size="12.5" font-weight="bold" fill="#0f172a">Act 実行の試み</text>
+  <text x="666" y="213" font-size="11" fill="#475569">失敗は判定可能でなければならない</text>
   <rect x="650" y="240" width="250" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="666" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Reflect 写一段反思</text>
-  <text x="666" y="281" font-size="11" fill="#475569">现象 / 归因 / 策略变更</text>
+  <text x="666" y="262" font-size="12.5" font-weight="bold" fill="#0f172a">Reflect 省察を 1 段落書く</text>
+  <text x="666" y="281" font-size="11" fill="#475569">現象 / 原因 / 戦略変更</text>
   <rect x="650" y="308" width="250" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="666" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">Retry 换策略再跑</text>
-  <text x="666" y="349" font-size="11" fill="#475569">不是原样重试一次</text>
+  <text x="666" y="330" font-size="12.5" font-weight="bold" fill="#0f172a">Retry 戦略を変えて再実行</text>
+  <text x="666" y="349" font-size="11" fill="#475569">そのままの再試行ではない</text>
 
   <path d="M775,224 L775,236" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M775,292 L775,304" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
   <path d="M900,334 L916,334 L916,198 L904,198" stroke="#94a3b8" stroke-width="1.4" fill="none" stroke-dasharray="5 3" marker-end="url(#arr)"/>
 
   <rect x="30" y="446" width="900" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="46" y="466" font-size="12" fill="#334155">选型：路径要探索 → ReAct；路径已知但很长 → Plan-Execute；失败可判定且可重来 → 加 Reflexion。三条都不满足就不必用 Agent。</text>
-  <text x="46" y="486" font-size="11" fill="#64748b">常见组合：外层 Plan-Execute 定三步走，内层 ReAct 自由探索，某段连续失败则 Reflexion 只重写那一段。</text>
+  <text x="46" y="466" font-size="10.5" fill="#334155">選定：経路を探索したい → ReAct。経路は既知だが長い → Plan-Execute。失敗が判定可能でやり直せる → Reflexion を足す。3 つとも当てはまらなければエージェントは不要。</text>
+  <text x="46" y="486" font-size="11" fill="#64748b">よくある組合せ：外層の Plan-Execute が 3 ステップの方針を決め、内層の ReAct が自由に探索し、どこかが連続失敗したら Reflexion がその区間だけ書き直す。</text>
 
-  <text x="24" y="526" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="24" y="526" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

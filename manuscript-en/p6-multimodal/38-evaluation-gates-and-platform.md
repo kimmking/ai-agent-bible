@@ -2,7 +2,7 @@
 
 # Chapter 38: Evaluation Gates and the Engineering Platform
 
-> **Chapter guide**: After this chapter, you should be able to replace "does this one look good" with three numbers that can go into an SLO (reroll rate, Elo, OCR pass rate), hang gates onto the generation pipeline so substandard artifacts never enter the asset library, and — once the team grows past one person — upgrade the canvas into a service: compute, queues, four asset classes, multi-tenancy.
+> **Chapter guide**: After this chapter, you should be able to replace "does this one look good" with three measurable numbers (usable rate and Elo go into the SLO; OCR-detection blocking is a hard gate, not in the SLO), hang gates onto the generation pipeline so substandard artifacts never enter the asset library, and — once the team grows past one person — upgrade the canvas into a service: compute, queues, four asset classes, multi-tenancy.
 > **Source lectures**: Part 5-11 Evaluation and Quality Gates / Part 5-13 The Engineering Platform (elective)
 > **Core takeaway**: **Do not ask "how many points does this one score"; ask "how many images for one usable one." Hard gates intercept individual images automatically; soft metrics are statistics read as trends; anything below the bar never enters the asset library — gates must come before scale.**
 
@@ -14,7 +14,7 @@ The claim: **"Does this one look good" cannot be accepted or rejected, because a
 
 | Layer | Metric | How it is computed | Gate usage |
 |---|---|---|---|
-| Output | Reroll rate | How many images per usable one (usable count / total count) | Stop when above threshold; check model / parameters first |
+| Output | Usable rate | usable rate = usable count ÷ total count, higher is better | Below the threshold (≥0.25 gate line) triggers stop-and-fix |
 | Output | Usable rate / rework rate | One-pass ratio / share needing manual edits | Written into the SLO |
 | Preference | Pairwise comparison + Elo | Accumulate win rates over head-to-head pairs; output a ranking | A/B for model / LoRA versions |
 | Automated | OCR text check | Whether text in the image matches the target | Fail means no entry to the asset library |
@@ -23,9 +23,9 @@ The claim: **"Does this one look good" cannot be accepted or rejected, because a
 
 The division of labor across the three layers must be spelled out, because mixing them is the most common evaluation mistake:
 
-**The output layer answers business questions.** Reroll rate, usable rate, and rework rate map directly to cost and throughput (the retry coefficient in Chapter 36's per-image cost formula is just the reroll rate turned into its reciprocal). Business stakeholders understand these three numbers, and these are the numbers that belong in the SLO.
+**The output layer answers business questions.** Usable rate and rework rate map directly to cost and throughput (the retry coefficient in Chapter 36's per-image cost formula is just the usable rate converted to its reciprocal). Business stakeholders understand these two numbers, and these are the numbers that belong in the SLO.
 
-The statistical definition of the reroll rate must be nailed down, or the numbers are incomparable: is the denominator "tasks entering evaluation" or "images generated," and who adjudicates "usable" in the numerator (human review or automated-layer pass) — both must be hard-coded in the evaluation configuration. The source material's definition is "usable count / total count," and the gate process adds the implicit qualifier — **usable means both the automated layer and human review passed.** Once set, the definition does not move; if it must move, go through the suite version-change process.
+The statistical definition of the usable rate must be nailed down, or the numbers are incomparable: is the denominator "tasks entering evaluation" or "images generated," and who adjudicates "usable" in the numerator (human review or automated-layer pass) — both must be hard-coded in the evaluation configuration. The source material's definition is "usable count / total count," and the gate process adds the implicit qualifier — **usable means both the automated layer and human review passed.** Once set, the definition does not move; if it must move, go through the suite version-change process.
 
 **The preference layer answers "which is better."** Pairwise comparison asks only "A or B, which is better," never "how many points is A." This is relative judgment substituting for absolute judgment: absolute scores drift with the reviewer's state that day and whatever was just seen; pairwise win rates are far more stable. Elo converts accumulated win rates into a score comparable across time, suited to A/B testing model and LoRA versions — after an upgrade, run the same suite, and Elo's movement against the baseline is the regression verdict.
 
@@ -59,15 +59,17 @@ ocr_text_match: true
 safety_class: pass
 face_hand_anomaly: false
 # Soft metrics (into the SLO; never block a single image)
-pick_rate:  ">= 0.25"     # reroll-rate threshold
+pick_rate:  ">= 0.25"     # usable-rate threshold (lower bound)
 rework_rate: "<= 0.40"    # rework-rate threshold
 elo_vs_baseline: "> 0"
 # Fixed: seed set / prompt suite / model version
 ```
 
-Why separate hard gates from soft metrics? Because they are two kinds of judgment. **Safety and text errors block individual images** — a deliverable with a wrong character has no "generally fine" to speak of. **The reroll rate is a statistical metric — read the trend, do not block individuals** — a high reroll rate on one day might be a prompt problem or just a hard batch; blocking single images is meaningless, watch the weekly trend. The classic incident from mixing them: making the reroll rate a per-image gate, so every image needs human review, and evaluation cost eats the gains of automation.
+Why separate hard gates from soft metrics? Because they are two kinds of judgment. **Safety and text errors block individual images** — a deliverable with a wrong character has no "generally fine" to speak of. **The usable rate is a statistical metric — read the trend, do not block individuals** — a low usable rate on one day might be a prompt problem or just a hard batch; blocking single images is meaningless, watch the weekly trend. The classic incident from mixing them: making the usable rate a per-image gate, so every image needs human review, and evaluation cost eats the gains of automation.
 
-How do you set soft-metric thresholds? The source material's note reads "thresholds are illustrative and must be calibrated to the business" — a sentence worth expanding into a calibration procedure, because off-the-cuff thresholds are either decorative or permanently unreachable. Calibration has three steps: **measure the status quo first** (run the existing templates and models on the suite for two weeks and record the real distribution of reroll and rework rates); **then set tiers** (two or three tiers between the current value and the ideal, each tier a quarterly target rather than one leap); **finally price the cost** (raising the reroll-rate threshold to a given tier means a certain number of tasks get rejected and rerun — do the rerun GPU-hours fit the budget?). Thresholds are business decisions, not technical parameters — they bind to rework cost and delivery deadlines; engineering supplies the data, the business side signs the numbers.
+How do you set soft-metric thresholds? The source material's note reads "thresholds are illustrative and must be calibrated to the business" — a sentence worth expanding into a calibration procedure, because off-the-cuff thresholds are either decorative or permanently unreachable.
+
+Calibration has three steps: **measure the status quo first** (run the existing templates and models on the suite for two weeks and record the real distribution of usable and rework rates); **then set tiers** (two or three tiers between the current value and the ideal, each tier a quarterly target rather than one leap); **finally price the cost** (raising the usable-rate threshold to a given tier means a certain number of tasks get rejected and rerun — do the rerun GPU-hours fit the budget?). Thresholds are business decisions, not technical parameters — they bind to rework cost and delivery deadlines; engineering supplies the data, the business side signs the numbers.
 
 One iron rule for suite management: **the suite must be fixed and versioned; changing the suite is changing the ruler, and all historical data is void.** Every discipline of golden-set construction from Chapter 10 (sampling real questions, difficulty stratification, leakage prevention) applies here unchanged — only the samples change, from text Q&A to prompts.
 
@@ -77,7 +79,7 @@ The claim: **A gate is not a report; it is a valve on the pipeline — four step
 
 ### 38.2.1 The Four-Step Pipeline
 
-```
+```text
 1  Generation     with seed / parameters (reproduction evidence, Chapter 36)
 2  Automated      OCR / face-hand detection / safety classification — deterministic checks
 3  Human review   pairwise comparison / sign-off — preference and compliance judgments
@@ -86,7 +88,7 @@ The claim: **A gate is not a report; it is a valve on the pipeline — four step
 
 The order cannot be swapped. The automated layer sits before humans because it is cheap and deterministic — intercept the certainly-bad first, and humans only see what the automated layer lets through, cutting review workload from "everything" to "the survivors." This triage typically crushes human review volume by an order of magnitude — the highest-leverage decision in the whole design.
 
-On the video side this valve is even more rigid: video reroll rates run one to two orders of magnitude above images (Chapter 35, Section 35.3.4; Chapter 36, Section 36.3); the gate must exist before scaling, or scale multiplies nothing but dead output and GPU-hour costs.
+On the video side this valve is even more rigid: video's usable rate is one to two orders of magnitude lower than images' (Chapter 35, Section 35.3.4; Chapter 36, Section 36.3); the gate must exist before scaling, or scale multiplies nothing but dead output and GPU-hour costs.
 
 ### 38.2.2 The Single-Variable Comparison Protocol
 
@@ -104,7 +106,7 @@ The layering between automated evaluation and human review:
 
 The economics behind this layering are simple: program judgment has zero marginal cost and human judgment is expensive, so queue judgments by "can it be programmed," programs first. **Any judgment that can be written as a rule or a detector should never remain in human eyes** — the evaluation edition of Chapter 1's "whatever can be written as a spec should never remain in the prompt."
 
-A worked example of the protocol running (teaching figures; pedagogical calibration): to answer "does raising cfg from 5.5 to 6.5 make this card template better or worse," the standard moves are — suite `card_suite_v3` untouched, seed set `[1001..1005]` untouched, model and LoRA untouched, change only cfg; run 5 images per arm, filter through the automated layer, then 10 human pairwise comparisons, verdict: "cfg 6.5 wins in 4 pairs, Elo +8, adopt." One afternoon in total, and the conclusion goes into the baseline. A comparison that ignores the protocol (three parameters tweaked on the fly, a few cases swapped) produces conclusions that are not merely unusable — they contaminate the team's understanding of the template.
+A worked example of the protocol running (teaching figures; pedagogical calibration): to answer "does raising cfg from 5.5 to 6.5 make this card template better or worse," the standard moves are — suite `card_suite_v3` untouched, seed set `[1001..1005]` untouched, model and LoRA untouched, change only cfg; run 5 images per arm, filter through the automated layer, then 10 human pairwise comparisons, verdict: "cfg 6.5 wins 7 of 10 pairs, Elo +12, passes the bar." One afternoon in total, and the conclusion goes into the baseline. A comparison that ignores the protocol (three parameters tweaked on the fly, a few cases swapped) produces conclusions that are not merely unusable — they contaminate the team's understanding of the template.
 
 ### 38.2.3 Bad-Sample Feedback: The Gate's Second Function
 
@@ -112,7 +114,7 @@ The rejects a gate intercepts are not garbage; they are free training signal. Is
 
 **Fixable ones go to the edit queue.** Composition and style pass and only local flaws remain → route to inpaint repair (Chapter 37, Section 37.3), then back through the gate.
 
-**Attributable ones go into the parameter baseline.** When the same kind of reject clusters in one parameter range (say, every high-saturation scene overshoots), adjust the defaults in the parameter baseline — this is where the reroll-rate metric actually closes its loop.
+**Attributable ones go into the parameter baseline.** When the same kind of reject clusters in one parameter range (say, every high-saturation scene overshoots), adjust the defaults in the parameter baseline — this is where the usable-rate metric actually closes its loop.
 
 **Systemic defects go into the suite.** A prompt family that keeps producing rejects joins the suite as a permanent exam question, and it automatically reappears in acceptance the next time you switch models or LoRAs.
 
@@ -145,7 +147,7 @@ A few operational notes on the compute and environment layers, because they deci
 
 The key design decision across the four layers is a single one: **the business side should not know ComfyUI is back there.** Exposing the node graph turns internal implementation into an external contract; from then on, every node change requires coordinating with every caller. Everything behind the gateway — GPU selection (4090 / 5090), injecting model hash / seed / allowlist, rendering the API JSON, POST /prompt, passing the gate, archiving the audit trail — is invisible to the business; what the business gets is a task_id and an artifact reference.
 
-```
+```text
 # Business-side submission (external interface)
 POST /v1/generations { template_id, vars, priority }
 # Platform internals (invisible to the business)
@@ -181,7 +183,7 @@ The four asset classes appeared once in 37.2.5, where the point was "hard-wiring
 
 One more sentence on the isolation row, the only one of the four touching compliance: unlicensed LoRAs (incomplete training-data credentials) and brand assets that never passed sign-off must never appear in namespaces visible across departments. The multi-tenant permission model must control along two axes, "asset × department" — which also means the library's permissions must be designed in when the library is built; bolting on a permission model afterwards amounts to rebuilding the asset catalog.
 
-The "retry coefficient" in the billing row echoes 36.3: video's retry coefficient is significantly higher than images', and per-image billing hides the video department's real cost on someone else's ledger. **The essence of quotas and billing is not collecting money; it is making costs explicit** — only when a department sees its own GPU-hour bill does it start caring about the reroll rate; once the reroll rate is in the department's field of view, the three-layer metrics of 38.1 finally get read. Evaluation metrics moving from "the quality team's report" to "a department's business numbers" is the sign that gates have actually taken root in the organization.
+The "retry coefficient" in the billing row echoes 36.3: video's retry coefficient is significantly higher than images', and per-image billing hides the video department's real cost on someone else's ledger. **The essence of quotas and billing is not collecting money; it is making costs explicit** — only when a department sees its own GPU-hour bill does it start caring about the usable rate; once the usable rate is in the department's field of view, the three-layer metrics of 38.1 finally get read. Evaluation metrics moving from "the quality team's report" to "a department's business numbers" is the sign that gates have actually taken root in the organization.
 
 ### 38.3.4 The Interface to Organizational Rollout
 
@@ -189,18 +191,22 @@ This section is really the visual edition of department-level adoption, sharing 
 
 One more judgment echoing Chapter 33: **do not build shared infrastructure in-house.** For common capabilities like permissions, package distribution, and audit, integrate off-the-shelf components first and spend the budget on business differences — gates, suites, and the asset registry are where the visual production line's real business differences live.
 
-One final platform anti-pattern to close the section: **platform-first.** Two people, one template, a few dozen outputs a week — and the team rushes to build a four-layer platform. A platform's value comes from scale: scheduling and queues earn their value from task volume, the library from asset count, multi-tenancy from tenant count. Below the threshold, a platform just locks two people into ops work, and output falls. A rule-of-thumb line for timing: **platform investment only turns positive when "environment inconsistency" and "GPU contention" start burning more than half a person-day per week** — the same judgment as the "small team scenario" in Chapter 33's six-scenario matrix; before the platform, bridge with conventions and an allowlist.
+One final platform anti-pattern to close the section: **platform-first.** Two people, one template, a few dozen outputs a week — and the team rushes to build a four-layer platform. A platform's value comes from scale: scheduling and queues earn their value from task volume, the library from asset count, multi-tenancy from tenant count. Below the threshold, a platform just locks two people into ops work, and output falls.
+
+A rule-of-thumb line for timing: **platform investment only turns positive when "environment inconsistency" and "GPU contention" start burning more than half a person-day per week** — the same judgment as the "small team scenario" in Chapter 33's six-scenario matrix; before the platform, bridge with conventions and an allowlist.
+
+One more junction between the gate and the Agent loop deserves to be named: **gate verdicts (pass / rejection reason) are written back to the task record; the Agent side re-prompts or escalates for sign-off accordingly** — the feedback point where the Part 6 pipeline meets the Chapter 3 ReAct loop.
 
 ## Chapter Summary
 
-- The three metric layers each own one thing: the output layer (reroll rate / usable rate) goes into the SLO, the preference layer (pairwise + Elo) runs version A/Bs, the automated layer (OCR / detection / safety) runs the hard gates; FID and CLIP score never gate.
+- The three metric layers each own one thing: the output layer (usable rate / rework rate) goes into the SLO, the preference layer (pairwise + Elo) runs version A/Bs, the automated layer (OCR / detection / safety) runs the hard gates; FID and CLIP score never gate.
 - The gate is a valve on the pipeline: the automated layer intercepts first and humans see only survivors; hard gates block individual images, soft metrics read trends; suites are versioned — changing the suite is changing the ruler.
 - Four platform layers: compute, environment, assets, interface; the business sees only "generation tasks," and the library's value is "admission implies passing."
 - **Remember it in one sentence**: nothing below the bar enters the asset library — gates must precede scale, or scale multiplies nothing but dead output and GPU-hours.
 
 ## FinBot in Practice
 
-Before FinBot's visual artifacts enter archived reports, they pass a three-layer gate. This chapter's methods land as one gate configuration and one set of operating numbers (teaching figures; pedagogical calibration; thresholds pending business calibration):
+Before FinBot's visual artifacts enter archived reports, they pass a three-layer gate. The `gate_verdict` in Chapter 36's tool contract is produced by exactly this section's three-layer metrics: the gate verdict is written back to the task record, and the Agent re-prompts (`reprompt`) or escalates for sign-off (`human_signoff`) accordingly — the 38.3.4 feedback point lands, on FinBot, on this very card. This chapter's methods land as one gate configuration and one set of operating numbers (teaching figures; pedagogical calibration; thresholds pending business calibration):
 
 ```yaml
 # finbot/visual/gate.yaml — three-layer gate wired into the pipeline
@@ -218,9 +224,11 @@ protocol:
 flow: generation → automated layer → compliance sign-off (external deliverables) → asset library
 ```
 
-The before/after comparison after three months of operation (illustrative figures, to show how the gate changes the way work happens): before the gate, "usable or not" was judged by whoever generated the image; illustrations with text errors occasionally slipped into reports, and rework happened downstream when a reviewer caught it — expensive, and by then already archived. After launch, text-class rejects are intercepted by OCR within 10 seconds of generation, rework converges back to the generation step, and the reroll rate, now counted per template, becomes a standing number in the weekly team meeting. More important is the **attribution chain**: when the reroll rate rises, first check whether the suite version changed, then whether the model or LoRA changed versions (the pairings live in the 37.2.5 registry), and only then touch parameters — for the first time, evaluation data can be attributed, not just felt.
+The before/after comparison after three months of operation (illustrative figures, to show how the gate changes the way work happens): before the gate, "usable or not" was judged by whoever generated the image; illustrations with text errors occasionally slipped into reports, and rework happened downstream when a reviewer caught it — expensive, and by then already archived. After launch, text-class rejects are intercepted by OCR within 10 seconds of generation, rework converges back to the generation step, and the usable rate, now counted per template, becomes a standing number in the weekly team meeting.
 
-One lesson is also worth recording: in the gate's first week the interception rate was abnormally high (illustration: roughly forty percent of artifacts caught by OCR). The investigation found no model regression — a newly added template made the model draw text, violating the standing discipline from Chapter 35's FinBot section: "text is always typeset in post." The episode ended with one more template-level check in the gate configuration: templates containing text-rendering nodes are barred from the pipeline. It demonstrates the gate's second value: **it does not just intercept rejects; it turns the team's existing discipline into executable checks** — for the first time, a clause in a spec document grew teeth.
+More important is the **attribution chain**: when the usable rate drops, first check whether the suite version changed, then whether the model or LoRA changed versions (the pairings live in the 37.2.5 registry), and only then touch parameters — for the first time, evaluation data can be attributed, not just felt.
+
+One lesson is also worth recording: in the gate's first week the interception rate was abnormally high (illustration: roughly forty percent of artifacts caught by OCR). The investigation found no model regression — a newly added template made the model draw text, violating the standing discipline from Chapter 35's FinBot section: "text is always typeset in post." The episode ended with one more template-level check in the gate configuration: templates containing text-rendering nodes are barred from the pipeline. It demonstrates the gate's second value: **it does not just intercept rejects; it turns the team's existing discipline into executable checks** — for the first time, a clause in a spec document grew teeth. Cards that pass carry the gate's mark and enter Chapter 39's release determination.
 
 ## Further Reading
 

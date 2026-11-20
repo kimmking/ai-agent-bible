@@ -55,7 +55,7 @@ A full manager-worker round is seven beats: decompose → dispatch → execute (
 # orchestrate.py — minimal manager-worker skeleton
 def run(task):
     plan = manager.decompose(task)          # split: a list of acceptance-testable subtasks
-    results = [worker.run(p, timeout=8000)  # concurrency: independent subtasks run at once
+    results = [worker.run(p, timeout=8000)  # illustrative: sequential; real concurrency uses asyncio.gather / a thread pool (see Chapter 8)
                for p in plan]
     report = manager.aggregate(results)     # aggregate: merge artifacts
     return reviewer.check(report)           # review: check, then deliver

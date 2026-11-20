@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="100%" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
-  <title>图 7-1 四种多体拓扑对照</title>
-  <desc>主管-工人、流水线、辩论、群聊四种拓扑的同页四宫格对照，各标注适用面与主要风险。</desc>
+  <title>図 7-1 4 種のマルチエージェントトポロジの比較</title>
+  <desc>オーケストレータ–ワーカー、パイプライン、ディベート、グループチャットの 4 種トポロジを同一ページの 4 枚で比較し、それぞれの適用場面と主なリスクを注記。</desc>
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
   <rect x="0" y="0" width="960" height="552" fill="#ffffff"/>
-  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">图 7-1　四种多体拓扑：同页对照</text>
-  <text x="48" y="64" font-size="12" fill="#64748b">选拓扑＝选沟通成本与故障模式的组合；每个 Agent 本身仍是一个会转的 Loop，拓扑管的是握手。</text>
+  <text x="48" y="42" font-size="20" font-weight="bold" fill="#0f172a">図 7-1　4 種のマルチエージェントトポロジ：同一ページで比較</text>
+  <text x="48" y="64" font-size="12" fill="#64748b">トポロジ選び＝通信コストと故障モードの組合せ。各エージェント自体は 1 つのループのまま、トポロジが管轄するのはハンドシェイク。</text>
 
   <rect x="48" y="96" width="432" height="186" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="64" y="122" font-size="14" font-weight="bold" fill="#1d4ed8">① 主管-工人（默认首选）</text>
-  <text x="64" y="140" font-size="11" fill="#64748b">主管薄、工人专；星形通信，失败隔离</text>
+  <text x="64" y="122" font-size="14" font-weight="bold" fill="#1d4ed8">① オーケストレータ–ワーカー（デフォルトの第一候補）</text>
+  <text x="64" y="140" font-size="11" fill="#64748b">マネージャは薄く、ワーカーは専門特化。スター型通信、故障は分離</text>
   <rect x="204" y="154" width="120" height="30" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="264" y="174" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">Manager 主管</text>
+  <text x="264" y="174" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">Manager マネージャ</text>
   <path d="M264,184 L264,198" stroke="#64748b" stroke-width="1.3"/>
   <path d="M143,198 L385,198" stroke="#64748b" stroke-width="1.3"/>
   <path d="M143,198 L143,212" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <path d="M264,198 L264,212" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <path d="M385,198 L385,212" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <rect x="88" y="214" width="110" height="30" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="143" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker 路由</text>
+  <text x="143" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker ルーティング</text>
   <rect x="209" y="214" width="110" height="30" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="264" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker 查证</text>
+  <text x="264" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker 検証</text>
   <rect x="330" y="214" width="110" height="30" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
-  <text x="385" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker 合规</text>
-  <text x="264" y="266" font-size="11" fill="#475569" text-anchor="middle">子任务并发 · 单工人失败不殃及 · 工人可单独升级</text>
+  <text x="385" y="234" font-size="11" fill="#0f172a" text-anchor="middle">Worker コンプラ</text>
+  <text x="264" y="266" font-size="11" fill="#475569" text-anchor="middle">サブタスク並列 · 1 ワーカーの失敗は波及せず · 個別にエスカレーション可</text>
 
   <rect x="480" y="96" width="432" height="186" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="496" y="122" font-size="14" font-weight="bold" fill="#0d9488">② 流水线（强保序）</text>
-  <text x="496" y="140" font-size="11" fill="#64748b">逐段质检，接缝用 schema 钉死</text>
+  <text x="496" y="122" font-size="14" font-weight="bold" fill="#0d9488">② パイプライン（強い順序保証）</text>
+  <text x="496" y="140" font-size="11" fill="#64748b">区間ごとに品質検査、継ぎ目は schema で固定</text>
   <rect x="510" y="186" width="110" height="34" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="565" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">草拟 Agent</text>
+  <text x="565" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">起草 Agent</text>
   <rect x="641" y="186" width="110" height="34" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="696" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">校验 Agent</text>
+  <text x="696" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">検証 Agent</text>
   <rect x="772" y="186" width="110" height="34" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="827" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">定稿 Agent</text>
+  <text x="827" y="208" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">確定 Agent</text>
   <path d="M620,203 L637,203" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <path d="M751,203 L768,203" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
-  <text x="630" y="238" font-size="10" fill="#475569" text-anchor="middle">工件+schema</text>
-  <text x="760" y="238" font-size="10" fill="#475569" text-anchor="middle">工件+schema</text>
-  <text x="696" y="266" font-size="11" fill="#475569" text-anchor="middle">fix 退回上一段 · 吞吐取决于最慢一段</text>
+  <text x="630" y="238" font-size="10" fill="#475569" text-anchor="middle">成果物+schema</text>
+  <text x="760" y="238" font-size="10" fill="#475569" text-anchor="middle">成果物+schema</text>
+  <text x="696" y="266" font-size="11" fill="#475569" text-anchor="middle">fix は前区間へ差し戻し · スループットは最も遅い区間が律速</text>
 
   <rect x="48" y="300" width="432" height="186" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="64" y="326" font-size="14" font-weight="bold" fill="#7c3aed">③ 辩论（高风险定性）</text>
-  <text x="64" y="344" font-size="11" fill="#64748b">正反各找证据，裁判逐条核对引用</text>
+  <text x="64" y="326" font-size="14" font-weight="bold" fill="#7c3aed">③ ディベート（高リスクの定性判断）</text>
+  <text x="64" y="344" font-size="11" fill="#64748b">賛成・反対が各自で証拠を集め、審判が引用を 1 条ずつ照合</text>
   <rect x="78" y="362" width="110" height="32" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="133" y="383" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">正方</text>
+  <text x="133" y="383" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">賛成側</text>
   <rect x="340" y="362" width="110" height="32" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="395" y="383" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">反方</text>
+  <text x="395" y="383" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">反対側</text>
   <path d="M190,378 L338,378" stroke="#64748b" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)" fill="none"/>
-  <text x="264" y="370" font-size="10" fill="#475569" text-anchor="middle">互挑错</text>
+  <text x="264" y="370" font-size="10" fill="#475569" text-anchor="middle">互いに誤りを指摘</text>
   <path d="M133,394 L133,406 L232,406 L232,416" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <path d="M395,394 L395,406 L258,406 L258,416" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" fill="none"/>
   <rect x="209" y="418" width="110" height="32" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
-  <text x="264" y="439" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">裁判 / 主管</text>
-  <text x="264" y="470" font-size="11" fill="#475569" text-anchor="middle">轮数封顶 1–2 · 成本按参与方倍增</text>
+  <text x="264" y="439" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">審判 / マネージャ</text>
+  <text x="264" y="470" font-size="11" fill="#475569" text-anchor="middle">ターン数は 1–2 で上限 · コストは参加者数に比例して増加</text>
 
   <rect x="480" y="300" width="432" height="186" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="496" y="326" font-size="14" font-weight="bold" fill="#d97706">④ 群聊（需强治理）</text>
-  <text x="496" y="344" font-size="11" fill="#64748b">对等发言，消息量随人数平方增长</text>
+  <text x="496" y="326" font-size="14" font-weight="bold" fill="#d97706">④ グループチャット（強いガバナンスが必要）</text>
+  <text x="496" y="344" font-size="11" fill="#64748b">対等に発言、メッセージ量は人数の 2 乗で増加</text>
   <rect x="510" y="358" width="110" height="30" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
   <text x="565" y="378" font-size="11" fill="#0f172a" text-anchor="middle">Agent A</text>
   <rect x="772" y="358" width="110" height="30" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
@@ -66,13 +66,13 @@
   <rect x="772" y="420" width="110" height="30" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
   <text x="827" y="440" font-size="11" fill="#0f172a" text-anchor="middle">Agent D</text>
   <rect x="636" y="384" width="120" height="30" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="696" y="404" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">共享通道</text>
+  <text x="696" y="404" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">共有チャネル</text>
   <path d="M620,373 L676,373 L676,382" stroke="#64748b" stroke-width="1.1" marker-end="url(#ar)" fill="none"/>
   <path d="M772,373 L716,373 L716,382" stroke="#64748b" stroke-width="1.1" marker-end="url(#ar)" fill="none"/>
   <path d="M620,435 L676,435 L676,416" stroke="#64748b" stroke-width="1.1" marker-end="url(#ar)" fill="none"/>
   <path d="M772,435 L716,435 L716,416" stroke="#64748b" stroke-width="1.1" marker-end="url(#ar)" fill="none"/>
-  <text x="696" y="470" font-size="11" fill="#475569" text-anchor="middle">发言预算 + 轮次上限，缺了就是事故</text>
+  <text x="696" y="470" font-size="11" fill="#475569" text-anchor="middle">発言予算 + ターン数上限、なければ事故になる</text>
 
-  <text x="48" y="516" font-size="12" fill="#0f172a">选拓扑＝选故障模式：默认主管-工人；强保序用流水线；高风险定性用辩论；纯群聊不上生产。</text>
-  <text x="24" y="540" font-size="11" fill="#94a3b8">来源：本书第 1 篇 · 快照 2026-11</text>
+  <text x="48" y="516" font-size="10.5" fill="#0f172a">トポロジ選び＝故障モード選び：デフォルトはオーケストレータ–ワーカー。強い順序保証はパイプライン。高リスクの定性判断はディベート。素のグループチャットは本番に載せない。</text>
+  <text x="24" y="540" font-size="11" fill="#94a3b8">出典：本書 第 1 部 · スナップショット 2026-11</text>
 </svg>

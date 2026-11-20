@@ -91,7 +91,7 @@
 
 3 つの判断ラインの使い方は「1 条ずつチェックし、1 条でも欠ければ差し戻す」のであって、採点ではありません。段階を上げるリスクは非対称だからです。1 段低いところに止まるという正しい選択の代償は、最悪でもこの要件が完成しなかったこと。1 段高いところへ跳ぶという誤った選択の代償は、今後 1 年のアップグレードがすべてあなたを引きずっていくことです。リスクが非対称なときは、デフォルトで保守的な側を選びます。
 
-### 32.1.4 5 社がそれぞれどの段階に落ちるか
+### 32.1.4 5 台のハーネス + OpenCode：それぞれどの段階に落ちるか
 
 第 29 章の 5 台に OpenCode を加えてこの階梯に戻すと、各社の取捨が見えてきます（B 級：教学用の帰納であり、公式の見解ではありません）。
 
@@ -135,24 +135,23 @@ Pi の行はもう 1 つの極端です。カーネルを直接読めるほど�
 
 ```python
 # minimal_harness.py —— 骨格
-while turns < max_turns:
+for turns in range(max_turns):
     msg = model(messages, tools)
-
-    if msg.tool_calls:
-        for call in msg.tool_calls:
-            gate = permission(call)          # ③ 権限
-            if gate == deny:
-                continue
-            result = execute(call)           # ①② ツール / 編集プリミティブ
-            log.append(call, result)         # ⑤⑦ 状態 / オブザーバビリティ
-            messages = fit(messages + result)  # ④ コンテキスト
-    else:
+    messages.append(msg)                            # ⑤ 状態
+    if not msg.tool_calls:
         return msg.text
+    for call in msg.tool_calls:
+        if permission(call) == "deny":              # ③ 権限
+            continue
+        result = execute(call)                      # ①② ツール / 編集プリミティブ
+        messages.append(tool_result(call, result))  # ツール結果の押し戻し
+        log.append(event(call, result))             # ⑤⑦ 状態 / オブザーバビリティ
+    messages = fit(messages)                        # ④ コンテキスト
 ```
 
 3 つの結論：
 
-1. **8 つの決定ポイントは外付けのモジュールではなく、この 12 行の中の 8 つの空きスロットです。** `tools`、`execute`、`permission`、`fit`、`log`、`max_turns` のそれぞれの背後に、埋めなければならないデフォルト値が 1 つあります。
+1. **8 つの決定ポイントは外付けのモジュールではなく、この 12 行の中の 8 つの空きスロットです。** `tools`、`execute`、`permission`、`tool_result`、`fit`、`log`、`event`、`max_turns` のそれぞれの背後に、埋めなければならないデフォルト値が 1 つあります。
 2. **順序の中に設計が隠れています。** まず `permission` で、次に `execute`。まず `log` で、次に `fit`。順序を替えると、監査とコンテキストのセマンティクスが変わります。`log` を `fit` の後へ置くと、記録するのは裁かれた後の結果であり、問題時にモデルが当時本当に見ていたものを復元できません。
 3. **先にイベントストリームを書き、後にツールを書く。** `log` の構造をツールの前に決めておけば、この後ツールを 1 個足すたびに自動でオブザーバビリティが付いてきます。逆に先にツールを書いて後からログを足すと、ツール 1 個 1 個への手作業の計測埋め込みになります。
 

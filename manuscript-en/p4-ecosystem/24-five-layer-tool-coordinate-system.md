@@ -11,7 +11,7 @@ First, the verdict: **the root of selection anxiety is not too many tools; it is
 
 The selection scene in the source material has played out on almost every team:
 
-```
+```text
 engineer › "LoopX only has 5,583 stars — isn't that too niche?"
 engineer › "opencode is at 200k already — should we switch?"
 engineer › "claude-flow doesn't turn up in search... is it gone?"
@@ -68,7 +68,7 @@ Every star count in this chapter is a snapshot of 43 repositories **measured thr
 
 **First, this is a sample, not the full population.** The 43 repositories are a sample of "LoopX-related" projects, not the whole ecosystem. **Second, only static comparison and placement analysis was done** — no per-tool install-and-load testing. To actually adopt one, defer to the official README and run a minimal closed loop in your own repository. **Third, stars change.** Re-verify live data before citing.
 
-The measurement also surfaced three kinds of "roster distortion," which are worth more than the star numbers: **3 repositories have been renamed** (`claude-flow` → `ruflo`, `steveyegge/beads` → `gastownhall/beads`, `block/goose` → `aaif-goose/goose`), **2 now return 404**, and the `ghuntley/ralph` repository does not exist (its original form is a gist), while `microsoft/autogen` has entered maintenance mode, last updated 2026-04. **The old roster cannot be trusted — that is the first finding of the measurement.**
+The measurement also surfaced three kinds of "roster distortion," which are worth more than the star numbers: **3 repositories have been renamed** (`claude-flow` → `ruflo`, `steveyegge/beads` → `gastownhall/beads`, `block/goose` → `aaif-goose/goose`), **2 now return 404** (not named here to avoid sending traffic to dead repos; see the sampling table in this chapter), and the `ghuntley/ralph` repository does not exist (its original form is a gist), while `microsoft/autogen` has entered maintenance mode, last updated 2026-04. **The old roster cannot be trusted — that is the first finding of the measurement.**
 
 ### 24.1.5 The Three-Step Layering Method
 
@@ -315,7 +315,7 @@ FinBot's tool list was not chosen in one pass; it was "cut" into shape. The firs
 
 The final selection record is only four lines:
 
-```
+```text
 Constraints  › Finance scenario · every step auditable · cost is capped · the engine cannot be swapped
 L3 pick      › LoopX (governance / quota / handoff / recovery; highest same-layer strength-to-fit match)
 L2 pick      › Keep the existing harnesses (Claude Code / Codex both in use; no migration for selection's sake)

@@ -41,6 +41,7 @@ The discipline of each of the six steps:
 
 1. **Understand and retrieve**: translate the business question into metrics and dimensions, and retrieve related tables and definition records from the vector store. This step decides all downstream quality — retrieve the wrong table and the SQL is wrong no matter how pretty. The output of translation is a structured query intent (metrics, dimensions, time window, filters), not a jump straight to SQL text: having the business confirm the intent structure's time window and definition first is far cheaper than regenerating after the fact.
 2. **Generate SQL**: generate read-only queries only; the time window, dimensions, and filters must appear explicitly in the SQL — implicit defaults are not allowed.
+
 3. **Static validation**: table whitelist, forbidden-column checks, syntax and definition assertions — all decidable rules, no model opinion involved. The validator does not depend on model judgment; it only accepts rules — which guarantees that the same SQL validated at any time yields the same conclusion.
 4. **Sandbox trial execution**: read-only credentials, add LIMIT, EXPLAIN first to see the execution plan, timeout circuit-breaker — this protects not only security but the warehouse itself. A full-table scan with no time boundary harms the warehouse no less than a security incident.
 5. **Fetch and chart**: first pass the data-quality gate (Section 21.2), then generate charts automatically.
@@ -56,9 +57,14 @@ The most dangerous one-line summary of NL2SQL is "generated ≠ released". That 
 
 ```python
 # sql-guard — after SQL generation, pass the safety gate first (echoes Chapter 15)
-allow_tables = ["dwd_channel_uv", "dim_user"]     # authorized datasets
-deny_tables = ["user_pii", "credit_score"]        # sensitive tables, forbidden
-assert "FORBID_COLUMN" not in generated_sql       # forbidden-column check
+allow_tables = ["dwd_channel_uv", "dim_user"]     # table whitelist: authorized datasets
+deny_tables  = ["user_pii", "credit_score"]       # table blacklist: sensitive tables, forbidden
+deny_columns = ["id_card", "phone", "salary"]     # column blacklist: sensitive fields, forbidden
+sql = parse(generated_sql)                        # parse into an AST first; no string matching
+assert sql.statement_type == "SELECT"             # statement-type assertion: SELECT only
+assert _tables(sql) <= set(allow_tables)          # table whitelist: every table touched sits in the authorized set
+assert not (_tables(sql) & set(deny_tables))      # table blacklist: not one may appear
+assert not (_columns(sql) & set(deny_columns))    # column blacklist: not one may appear
 # Over-privileged queries are intercepted before execution, return "no permission", and are written to the audit log
 ```
 
@@ -197,9 +203,17 @@ audit:
   sql_log: full                          # full SQL audit trail
 ```
 
-In the first month after launch, watch three numbers (sample figures, not production-measured, snapshot 2026-11): SQL executability 98%, the data team's ticket volume down an order of magnitude, and the business adoption rate starting to climb once the definition registry was completed. The most valuable feedback came from a definition dispute: two departments argued over "conversion rate", and finally opened the source markers on the conclusion to find each had been reading a different registered definition — **the argument shifted from "whose number is right" to "which definition should we use", which is exactly what registering definitions into the system is for.**
+The data-analysis department's differences condense into one configuration card:
 
-The metric the data-analysis department must guard most is the mirror of FinBot's escalation-rate lesson: **an over-privileged query count of 0 does not mean safety** — it may just mean the gate is so loose nobody has tried; what to do is regularly probe the gate with attack samples (over-privileged requests disguised as business questions) and confirm it is blocking, not believe it is blocking.
+| Config-card element | The data-analysis department's value |
+|---|---|
+| Workflow difference unique to it | The NL2SQL three-gate chain plus number drill-back (21.1.2 / 21.3): statement-type assertion permitting only SELECT → table whitelist → column blacklist, all judged in the validator before execution, and every number can drill back to its definition record |
+| Key guardrail parameters | `deny_columns = ["id_card", "phone", "salary"]` and `allow_tables = ["dwd_channel_uv", "dim_user"]` — the defense line is the validator before execution, not the prompt |
+| Metric caliber | SQL executability ≠ conclusion correctness: the former is the share passing validation and trial execution (start at ≥ 0.95), the latter relies on golden-set regression; report the two metrics separately (21.5) |
+
+In the first month after launch, watch three numbers (sample figures, not production-measured, snapshot 2026-11): SQL executability 98%, the data team's ticket volume down an order of magnitude, and the business adoption rate starting to climb once the definition registry was completed.
+
+The most valuable feedback left by that first-month definition dispute: two departments argued over "conversion rate", each opened the metric ID on their conclusion, and found they had been computing two different registered definitions — **the argument converged from "whose number is right" to "which metric ID to use"**, then went through the definition-change review to settle the master definition, rather than each computing their own (pedagogical caliber).
 
 ## Further Reading
 

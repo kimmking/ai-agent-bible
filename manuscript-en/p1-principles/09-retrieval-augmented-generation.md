@@ -172,6 +172,7 @@ bot › The refund policy is 3 days [#POL-11]
 Every conclusion clicks back to its source. To get there, the generation side adds three hard constraints, one by one:
 
 1. **Prompt enforcement**: answering is allowed only from the provided materials; when they are insufficient, the model must output "insufficient evidence" and is forbidden from filling the gaps. This passage belongs in the strong-constraint position (end of the system prompt + a restatement right before generation), and you must provide an output template for "insufficient evidence"—if you do not tell the model how to refuse, it will invent its own way of refusing, and often even the refusal is fabricated.
+
 2. **Citation validation**: after the model outputs citation numbers, the program side verifies that each number actually exists in this query's retrieval results—fabricated citation numbers are a common LLM hallucination and must be caught at the code layer. On validation failure, do not silently strip the citation; mark the whole answer "invalid citation" and regenerate, otherwise you get the uglier error of "body text citing a deleted number."
 3. **Confidence propagation**: retrieved passages enter context carrying their provenance (document ID, version, time); at generation time citations follow the provenance, and every conclusion in the answer inherits the passage's confidence. Even if an old-version passage gets recalled (a filtering leak), the version number is recognized at the generation layer and handled with a downgrade.
 
