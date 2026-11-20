@@ -147,7 +147,7 @@ This document is written differently from human-facing API docs: it states expli
 
 This document must be versioned together with the server — separating docs from implementation is the direct cause of "Agents working from stale docs" (Chapter 2's documentation rot appears here for the fourth time).
 
-**④ Registry: make reuse the default path.**
+**④ Registry: make reuse the default path.** (`mcpctl` is an illustrative CLI, not an existing tool, showing the registry's product shape.)
 
 ```text
 $ mcpctl registry list --domain finance
@@ -364,7 +364,7 @@ tools:
 
 Results: onboarding a new Agent drops from 3 days to half a day (reuse the existing server; add one line of mcp.json configuration); a middle-platform field rename changes one place in the server; `tools/list` stably returns 12 tools, 178 ms per call.
 
-**Retrieval track: the clause store becomes a three-stage pipeline.**
+**Retrieval track: the clause store becomes a three-stage pipeline.** (`vdbkit` is an illustrative CLI, not an existing tool; defer to current-version docs.)
 
 ```bash
 # build store + semantic chunking + hybrid index

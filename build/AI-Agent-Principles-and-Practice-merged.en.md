@@ -774,7 +774,7 @@ Before/after comparison (teaching figures, same batch of 1,842 calls as Chapter 
 
 Of the four, the last deserves the spotlight. Steps dropped from 14.2 to 9.6 not because the model got smarter but because **the loop finally knows when it may stop** — that is the direct payoff of the task contract.
 
-The accompanying CI checks (the courseware uses docskit; commands below):
+The accompanying CI checks (the courseware uses docskit — an illustrative CLI, not an existing tool; defer to current-version docs; commands below):
 
 ```bash
 docskit init CLAUDE.md --stack python
@@ -1200,7 +1200,7 @@ Four concrete disciplines:
 | Unit-tested | Few-shots converted to cases, plus golden-set sampling (Chapter 10) |
 | Gated | Merge blocked when hit rate or format-compliance rate is under threshold |
 
-At the tool level (the courseware uses promptkit):
+At the tool level (the courseware uses promptkit — an illustrative CLI, not an existing tool; commands below):
 
 ```bash
 promptkit init system.md --role finbot
@@ -6118,7 +6118,7 @@ This document is written differently from human-facing API docs: it states expli
 
 This document must be versioned together with the server — separating docs from implementation is the direct cause of "Agents working from stale docs" (Chapter 2's documentation rot appears here for the fourth time).
 
-**④ Registry: make reuse the default path.**
+**④ Registry: make reuse the default path.** (`mcpctl` is an illustrative CLI, not an existing tool, showing the registry's product shape.)
 
 ```text
 $ mcpctl registry list --domain finance
@@ -6335,7 +6335,7 @@ tools:
 
 Results: onboarding a new Agent drops from 3 days to half a day (reuse the existing server; add one line of mcp.json configuration); a middle-platform field rename changes one place in the server; `tools/list` stably returns 12 tools, 178 ms per call.
 
-**Retrieval track: the clause store becomes a three-stage pipeline.**
+**Retrieval track: the clause store becomes a three-stage pipeline.** (`vdbkit` is an illustrative CLI, not an existing tool; defer to current-version docs.)
 
 ```bash
 # build store + semantic chunking + hybrid index
@@ -7646,7 +7646,7 @@ Four symptoms map to three root causes: **context pollution** (requirements, imp
 
 Note the last one: it is not the same class of problem as the first three. The first three can be solved by "splitting"; the last one must be solved by "a different pair of eyes." This also explains why review in the pipeline must be an independent role, not a second round by the same subagent.
 
-### 22.2.2 Fourteen Skills, Four Groups
+### 22.2.2 Skill Census: 14 → 15, Four Groups
 
 Superpowers ships 14 skills measured on 2026-09-14, 15 from v6.3.0 (09-21); re-checked 2026-11: latest v7.0.2 (Appendix D) — not the 20 circulating online (that number confuses it with a Chinese fork). Four groups, four jobs:
 
@@ -11635,6 +11635,8 @@ Reading this matrix requires three disciplines: **read each row horizontally** �
 
 There is another commonly ignored reading: **the matrix holds by row, not by column.** Looking at a single column in isolation ("can every row just install langgraph?") is meaningless, because a layer's value depends on what sits upstream and downstream of it — the L1 durable-execution base has value only in rows where "tasks run long enough to die mid-flight," and L5 orchestration frameworks have value only in rows where "the flow has branches and parallelism." Before evaluating any tool, first confirm which row you are in.
 
+The matrix figure and the table below are a "panorama vs. verdict" pair: Figure 33-1 gives the six-scenario × five-layer panorama (how to complete a row), while this table gives only each row's first choice and rationale (for making the call directly) — do not read the table as another arrangement of the matrix; it deliberately has no layer columns.
+
 Next, how to choose the execution-layer cell. The first choice and rationale for each of the six scenarios (evidence grading follows the Part 5 convention):
 
 | Scenario | First choice | Rationale | Avoid | Evidence |
@@ -12390,7 +12392,7 @@ The second row is the true source of cost: attention must model "space × time" 
 
 Chapter 36 draws this ledger as a waterfall chart (4090 24GB versus 5090 32GB); here, emphasize one line: **video's usable rate is one to two orders of magnitude lower than images'.** The corollary is heavy — gates must come first, or scaling up multiplies nothing but waste and GPU-time cost.
 
-### 35.3.6 The text encoder: the fourth piece, and the most easily overlooked
+### 35.3.5 The text encoder: the fourth piece, and the most easily overlooked
 
 The easiest building block to miss is the text encoder, yet it directly decides two things: **the ceiling of prompt adherence, and the permanently resident block of the VRAM ledger.**
 
@@ -12404,7 +12406,7 @@ Two practical consequences. First, **swapping the encoder equals swapping the mo
 
 On a 24GB card this bites hardest: model 11GB plus encoder 4GB, and 15GB is gone before sampling begins; what remains is the room for the VAE, activations, and post-processing. Chapter 36's VRAM waterfall chart is laid out along exactly these five items.
 
-### 35.3.7 The baseline table: why the main text does not restate numbers
+### 35.3.6 The baseline table: why the main text does not restate numbers
 
 The three theory lectures deliberately bind to no model version. The reason is in the source: **models turn over every six months; scattering numbers across thirteen lectures means hard-coding thirteen spots of expiring knowledge.**
 
@@ -12420,7 +12422,7 @@ So every model name in this chapter carries its version, every number carries th
 
 Two red lines: **never write just "Wan", "Hunyuan", or "FLUX"** — the version number is the precondition for any conclusion to hold; **this chapter draws no conclusions about licenses** — all of that is left to Chapter 39 and the appendix baseline table for item-by-item verification.
 
-### 35.3.8 Four building blocks plus one: why MoE appears in video models
+### 35.3.7 Four building blocks plus one: why MoE appears in video models
 
 A new structure appeared in 2026's video models: MoE (mixture of experts) with two experts dividing labor by noise level — one expert for the high-noise segment (fixing large structure and motion), one for the low-noise segment (fixing detail and texture).
 

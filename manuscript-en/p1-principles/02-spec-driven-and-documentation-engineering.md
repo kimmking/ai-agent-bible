@@ -463,7 +463,7 @@ Before/after comparison (teaching figures, same batch of 1,842 calls as Chapter 
 
 Of the four, the last deserves the spotlight. Steps dropped from 14.2 to 9.6 not because the model got smarter but because **the loop finally knows when it may stop** — that is the direct payoff of the task contract.
 
-The accompanying CI checks (the courseware uses docskit; commands below):
+The accompanying CI checks (the courseware uses docskit — an illustrative CLI, not an existing tool; defer to current-version docs; commands below):
 
 ```bash
 docskit init CLAUDE.md --stack python

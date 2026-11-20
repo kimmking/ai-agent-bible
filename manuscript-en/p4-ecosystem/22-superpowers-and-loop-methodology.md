@@ -196,7 +196,7 @@ Four symptoms map to three root causes: **context pollution** (requirements, imp
 
 Note the last one: it is not the same class of problem as the first three. The first three can be solved by "splitting"; the last one must be solved by "a different pair of eyes." This also explains why review in the pipeline must be an independent role, not a second round by the same subagent.
 
-### 22.2.2 Fourteen Skills, Four Groups
+### 22.2.2 Skill Census: 14 → 15, Four Groups
 
 Superpowers ships 14 skills measured on 2026-09-14, 15 from v6.3.0 (09-21); re-checked 2026-11: latest v7.0.2 (Appendix D) — not the 20 circulating online (that number confuses it with a Chinese fork). Four groups, four jobs:
 

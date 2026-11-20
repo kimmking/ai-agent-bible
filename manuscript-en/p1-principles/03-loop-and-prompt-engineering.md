@@ -404,7 +404,7 @@ Four concrete disciplines:
 | Unit-tested | Few-shots converted to cases, plus golden-set sampling (Chapter 10) |
 | Gated | Merge blocked when hit rate or format-compliance rate is under threshold |
 
-At the tool level (the courseware uses promptkit):
+At the tool level (the courseware uses promptkit — an illustrative CLI, not an existing tool; commands below):
 
 ```bash
 promptkit init system.md --role finbot

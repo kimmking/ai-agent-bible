@@ -323,7 +323,7 @@ The second row is the true source of cost: attention must model "space × time" 
 
 Chapter 36 draws this ledger as a waterfall chart (4090 24GB versus 5090 32GB); here, emphasize one line: **video's usable rate is one to two orders of magnitude lower than images'.** The corollary is heavy — gates must come first, or scaling up multiplies nothing but waste and GPU-time cost.
 
-### 35.3.6 The text encoder: the fourth piece, and the most easily overlooked
+### 35.3.5 The text encoder: the fourth piece, and the most easily overlooked
 
 The easiest building block to miss is the text encoder, yet it directly decides two things: **the ceiling of prompt adherence, and the permanently resident block of the VRAM ledger.**
 
@@ -337,7 +337,7 @@ Two practical consequences. First, **swapping the encoder equals swapping the mo
 
 On a 24GB card this bites hardest: model 11GB plus encoder 4GB, and 15GB is gone before sampling begins; what remains is the room for the VAE, activations, and post-processing. Chapter 36's VRAM waterfall chart is laid out along exactly these five items.
 
-### 35.3.7 The baseline table: why the main text does not restate numbers
+### 35.3.6 The baseline table: why the main text does not restate numbers
 
 The three theory lectures deliberately bind to no model version. The reason is in the source: **models turn over every six months; scattering numbers across thirteen lectures means hard-coding thirteen spots of expiring knowledge.**
 
@@ -353,7 +353,7 @@ So every model name in this chapter carries its version, every number carries th
 
 Two red lines: **never write just "Wan", "Hunyuan", or "FLUX"** — the version number is the precondition for any conclusion to hold; **this chapter draws no conclusions about licenses** — all of that is left to Chapter 39 and the appendix baseline table for item-by-item verification.
 
-### 35.3.8 Four building blocks plus one: why MoE appears in video models
+### 35.3.7 Four building blocks plus one: why MoE appears in video models
 
 A new structure appeared in 2026's video models: MoE (mixture of experts) with two experts dividing labor by noise level — one expert for the high-noise segment (fixing large structure and motion), one for the low-noise segment (fixing detail and texture).
 

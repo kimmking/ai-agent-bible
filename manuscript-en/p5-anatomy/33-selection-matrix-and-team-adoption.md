@@ -21,6 +21,8 @@ Reading this matrix requires three disciplines: **read each row horizontally** �
 
 There is another commonly ignored reading: **the matrix holds by row, not by column.** Looking at a single column in isolation ("can every row just install langgraph?") is meaningless, because a layer's value depends on what sits upstream and downstream of it — the L1 durable-execution base has value only in rows where "tasks run long enough to die mid-flight," and L5 orchestration frameworks have value only in rows where "the flow has branches and parallelism." Before evaluating any tool, first confirm which row you are in.
 
+The matrix figure and the table below are a "panorama vs. verdict" pair: Figure 33-1 gives the six-scenario × five-layer panorama (how to complete a row), while this table gives only each row's first choice and rationale (for making the call directly) — do not read the table as another arrangement of the matrix; it deliberately has no layer columns.
+
 Next, how to choose the execution-layer cell. The first choice and rationale for each of the six scenarios (evidence grading follows the Part 5 convention):
 
 | Scenario | First choice | Rationale | Avoid | Evidence |

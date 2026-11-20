@@ -860,7 +860,7 @@ figure.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-ra
 <li><a href="#sec-0384">22.2 The Pipeline: Turning One Delivery into a Regression-Testable Production Line</a>
 <ul>
 <li><a href="#sec-0385">22.2.1 The Single-Session Ceiling</a></li>
-<li><a href="#sec-0386">22.2.2 Fourteen Skills, Four Groups</a></li>
+<li><a href="#sec-0386">22.2.2 Skill Census: 14 → 15, Four Groups</a></li>
 <li><a href="#sec-0387">22.2.3 The SDD Dispatch Loop and the Status Protocol</a></li>
 <li><a href="#sec-0388">22.2.4 Three Must-Set Parameters</a></li>
 <li><a href="#sec-0389">22.2.5 Three Tiers and &quot;When Not to Turn It On&quot;</a></li>
@@ -1348,9 +1348,9 @@ figure.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-ra
 <li><a href="#sec-0665">35.3.2 UNet → DiT → MMDiT: the backbone changed, and so did condition injection</a></li>
 <li><a href="#sec-0666">35.3.3 Flow matching: straighten the path to take fewer steps</a></li>
 <li><a href="#sec-0667">35.3.4 Video: the extra dimension is the most expensive</a></li>
-<li><a href="#sec-0668">35.3.6 The text encoder: the fourth piece, and the most easily overlooked</a></li>
-<li><a href="#sec-0669">35.3.7 The baseline table: why the main text does not restate numbers</a></li>
-<li><a href="#sec-0670">35.3.8 Four building blocks plus one: why MoE appears in video models</a></li>
+<li><a href="#sec-0668">35.3.5 The text encoder: the fourth piece, and the most easily overlooked</a></li>
+<li><a href="#sec-0669">35.3.6 The baseline table: why the main text does not restate numbers</a></li>
+<li><a href="#sec-0670">35.3.7 Four building blocks plus one: why MoE appears in video models</a></li>
 </ul>
 </li>
 <li><a href="#sec-0671">35.4 Isomorphism with the Agent loop: why the two are one skeleton</a>
@@ -2750,7 +2750,7 @@ Then  the three fields abnormal_list / counts / risk_level must have a missing r
 </tbody>
 </table>
 <p>Of the four, the last deserves the spotlight. Steps dropped from 14.2 to 9.6 not because the model got smarter but because <strong>the loop finally knows when it may stop</strong> — that is the direct payoff of the task contract.</p>
-<p>The accompanying CI checks (the courseware uses docskit; commands below):</p>
+<p>The accompanying CI checks (the courseware uses docskit — an illustrative CLI, not an existing tool; defer to current-version docs; commands below):</p>
 <pre><code class="language-bash">docskit init CLAUDE.md --stack python
 docskit add guardrails docs/guardrails.md
 docskit ci --check-links --check-schema
@@ -3355,7 +3355,7 @@ Strict JSON: {&quot;action&quot;: &quot;...&quot;, &quot;arg&quot;: {...}, &quot
 </tr>
 </tbody>
 </table>
-<p>At the tool level (the courseware uses promptkit):</p>
+<p>At the tool level (the courseware uses promptkit — an illustrative CLI, not an existing tool; commands below):</p>
 <pre><code class="language-bash">promptkit init system.md --role finbot
 promptkit add example few_shot.json
 promptkit validate --schema out.json   # contract compliant, 12 guardrails in effect
@@ -10233,7 +10233,7 @@ Customer positions / product fee rates / placing orders. Do **not** use it for h
 </code></pre>
 <p>This document is written differently from human-facing API docs: it states explicitly "when not to use it", "do not retry", "what the unit is". The mistakes models make most often are not "cannot call" but "wrong scenario" and "wrong retry". A one-line docstring like <code>"""place an order"""</code> leaves the model guessing parameters, guessing units, guessing retry policy — wrong in every imaginable way.</p>
 <p>This document must be versioned together with the server — separating docs from implementation is the direct cause of "Agents working from stale docs" (Chapter 2's documentation rot appears here for the fourth time).</p>
-<p><strong>④ Registry: make reuse the default path.</strong></p>
+<p><strong>④ Registry: make reuse the default path.</strong> (<code>mcpctl</code> is an illustrative CLI, not an existing tool, showing the registry's product shape.)</p>
 <pre><code class="language-text">$ mcpctl registry list --domain finance
 NAME           VER     OWNER          SCOPE   HEALTH
 finbot-core    1.2.0   wealth-platform  r/w     99.9%
@@ -10509,7 +10509,7 @@ tools:
   refund_transfer: { scope: write, approval: dual,  limit: 10k }
 </code></pre>
 <p>Results: onboarding a new Agent drops from 3 days to half a day (reuse the existing server; add one line of mcp.json configuration); a middle-platform field rename changes one place in the server; <code>tools/list</code> stably returns 12 tools, 178 ms per call.</p>
-<p><strong>Retrieval track: the clause store becomes a three-stage pipeline.</strong></p>
+<p><strong>Retrieval track: the clause store becomes a three-stage pipeline.</strong> (<code>vdbkit</code> is an illustrative CLI, not an existing tool; defer to current-version docs.)</p>
 <pre><code class="language-bash"># build store + semantic chunking + hybrid index
 vdbkit index ./regulations --chunk semantic --hybrid
 # add reranking + daily rebuild (clauses carry effective/repeal dates)
@@ -12289,7 +12289,7 @@ review › Author reviews own work; only the freshly written section is visible
 </code></pre>
 <p>Four symptoms map to three root causes: <strong>context pollution</strong> (requirements, implementation, and rework mixed together; early decisions diluted by later details), <strong>serial-only</strong> (no parallelism, and no independent acceptance points), and <strong>grading your own homework</strong> (unable to see your own just-made implicit assumptions).</p>
 <p>Note the last one: it is not the same class of problem as the first three. The first three can be solved by "splitting"; the last one must be solved by "a different pair of eyes." This also explains why review in the pipeline must be an independent role, not a second round by the same subagent.</p>
-<h3 id="sec-0386">22.2.2 Fourteen Skills, Four Groups</h3>
+<h3 id="sec-0386">22.2.2 Skill Census: 14 → 15, Four Groups</h3>
 <p>Superpowers ships 14 skills measured on 2026-09-14, 15 from v6.3.0 (09-21); re-checked 2026-11: latest v7.0.2 (Appendix D) — not the 20 circulating online (that number confuses it with a Chinese fork). Four groups, four jobs:</p>
 <table>
 <thead>
@@ -17927,6 +17927,7 @@ distribution: pinned-version
 
 <p>Reading this matrix requires three disciplines: <strong>read each row horizontally</strong> — a scenario is only deliverable when its five layers are complete; <strong>an empty cell is also a decision</strong> — a cell marked "do not adopt" means the scenario does not need that layer, and forcing it in is over-engineering; <strong>pick only one per layer</strong> — the reason is in Section 33.2.</p>
 <p>There is another commonly ignored reading: <strong>the matrix holds by row, not by column.</strong> Looking at a single column in isolation ("can every row just install langgraph?") is meaningless, because a layer's value depends on what sits upstream and downstream of it — the L1 durable-execution base has value only in rows where "tasks run long enough to die mid-flight," and L5 orchestration frameworks have value only in rows where "the flow has branches and parallelism." Before evaluating any tool, first confirm which row you are in.</p>
+<p>The matrix figure and the table below are a "panorama vs. verdict" pair: Figure 33-1 gives the six-scenario × five-layer panorama (how to complete a row), while this table gives only each row's first choice and rationale (for making the call directly) — do not read the table as another arrangement of the matrix; it deliberately has no layer columns.</p>
 <p>Next, how to choose the execution-layer cell. The first choice and rationale for each of the six scenarios (evidence grading follows the Part 5 convention):</p>
 <table>
 <thead>
@@ -19032,7 +19033,7 @@ return xt                                  # then a VAE decode lands it as pixel
 <p>The <code>8n+1</code> constraint deserves a sentence of explanation, because it answers every "why does 120 frames throw an error". The 3D VAE downsamples along the time dimension: 4× downsampling → 4n+1; 8× → 8n+1 (depends on the model's VAE). Decoding must restore the time axis while aligning first and last frames, so legal frame counts land on an arithmetic sequence. This is not an arbitrary front-end validation rule; it is a lower bound imposed by the architecture.</p>
 <p>The second row is the true source of cost: attention must model "space × time" jointly, and complexity does not grow linearly with frame count. So video's VRAM ledger must be computed in five separate items: the model itself, the text encoder, the VAE, post-processing, and system headroom. The source's rule of thumb: the vendor's advertised "minimum VRAM" usually counts only the model itself; in practice add 4–8GB.</p>
 <p>Chapter 36 draws this ledger as a waterfall chart (4090 24GB versus 5090 32GB); here, emphasize one line: <strong>video's usable rate is one to two orders of magnitude lower than images'.</strong> The corollary is heavy — gates must come first, or scaling up multiplies nothing but waste and GPU-time cost.</p>
-<h3 id="sec-0668">35.3.6 The text encoder: the fourth piece, and the most easily overlooked</h3>
+<h3 id="sec-0668">35.3.5 The text encoder: the fourth piece, and the most easily overlooked</h3>
 <p>The easiest building block to miss is the text encoder, yet it directly decides two things: <strong>the ceiling of prompt adherence, and the permanently resident block of the VRAM ledger.</strong></p>
 <table>
 <thead>
@@ -19062,7 +19063,7 @@ return xt                                  # then a VAE decode lands it as pixel
 </table>
 <p>Two practical consequences. First, <strong>swapping the encoder equals swapping the model</strong>: change the text encoder in the same workflow and the prompt's effective range, the optimal CFG, even whether negative prompts work — all change; every historical parameter is void. Second, <strong>the encoder computes nothing during sampling but stays resident in VRAM</strong> — it is called once at the start, then occupies memory waiting for the next call. That is why it is a separate line in the VRAM ledger rather than being folded into the model itself.</p>
 <p>On a 24GB card this bites hardest: model 11GB plus encoder 4GB, and 15GB is gone before sampling begins; what remains is the room for the VAE, activations, and post-processing. Chapter 36's VRAM waterfall chart is laid out along exactly these five items.</p>
-<h3 id="sec-0669">35.3.7 The baseline table: why the main text does not restate numbers</h3>
+<h3 id="sec-0669">35.3.6 The baseline table: why the main text does not restate numbers</h3>
 <p>The three theory lectures deliberately bind to no model version. The reason is in the source: <strong>models turn over every six months; scattering numbers across thirteen lectures means hard-coding thirteen spots of expiring knowledge.</strong></p>
 <p>So every model name in this chapter carries its version, every number carries the snapshot date 2026-11-11, and all serve only as "baseline snapshots" — no cross-model comparison:</p>
 <table>
@@ -19108,7 +19109,7 @@ return xt                                  # then a VAE decode lands it as pixel
 </tbody>
 </table>
 <p>Two red lines: <strong>never write just "Wan", "Hunyuan", or "FLUX"</strong> — the version number is the precondition for any conclusion to hold; <strong>this chapter draws no conclusions about licenses</strong> — all of that is left to Chapter 39 and the appendix baseline table for item-by-item verification.</p>
-<h3 id="sec-0670">35.3.8 Four building blocks plus one: why MoE appears in video models</h3>
+<h3 id="sec-0670">35.3.7 Four building blocks plus one: why MoE appears in video models</h3>
 <p>A new structure appeared in 2026's video models: MoE (mixture of experts) with two experts dividing labor by noise level — one expert for the high-noise segment (fixing large structure and motion), one for the low-noise segment (fixing detail and texture).</p>
 <p>It is in fact the extreme solution to the question of 35.1.4. As discussed, the same weights behave differently at different $t$ thanks to timestep embedding; MoE simply makes this <strong>two physically separate models</strong>: route to expert A at high noise, expert B at low noise. The benefit: each segment gets full capacity. The drawback: total parameters split from active parameters — which is why the baseline table writes "27B total / 14B active".</p>
 <p>This distinction carries two layers of engineering meaning. <strong>First, size VRAM by active parameters, not total.</strong> Total parameters decide the weight file's size; active parameters decide the compute and VRAM spike of a single forward pass. They are not the same thing, and conflating them yields wrong "can it run" conclusions. <strong>Second, the two experts fail differently.</strong> High-noise expert failures show up as structural collapse (skewed composition, wrong motion direction); low-noise expert failures show up as texture blur (flat detail, soft edges). When debugging, back-infer which expert from "which segment collapsed" — far faster than blindly swapping parameters.</p>
