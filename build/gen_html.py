@@ -256,15 +256,15 @@ def main():
         open(os.path.join(FIG, "fig-cover.svg"), "rb").read()).decode("ascii")
     doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="kimmking"><meta name="date" content="2026-11-16"><meta name="version" content="v0.1">
-<title>AI Agent 原理与实践</title><style>%s</style></head><body>
+<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v0.3">
+<title>企业级 Harness 工程实践</title><style>%s</style></head><body>
 <div id="progress"></div><button class="print-btn" id="printBtn">打印 / 存为 PDF</button>
 <nav id="sidebar"><h2>目录</h2><input id="search" placeholder="搜索章节…" autocomplete="off">
 %s</nav><main>
-<section class="cover"><img class="cover-art" alt="AI Agent 原理与实践封面：作者 kimmking，2026-11-16，v0.1"
+<section class="cover"><img class="cover-art" alt="企业级 Harness 工程实践封面：作者 kimmking，2026-12-17，v0.3"
  src="data:image/svg+xml;base64,%s">
-<h1 class="sr-only">AI Agent 原理与实践</h1>
-<p class="sr-only">作者 kimmking · 2026-11-16 · v0.1 · 39 章 · 273,564 汉字 · 59 张图</p></section>
+<h1 class="sr-only">企业级 Harness 工程实践</h1>
+<p class="sr-only">作者 kimmking · 2026-12-17 · v0.3 · 39 章 · 273,564 汉字 · 59 张图</p></section>
 %s
 </main><script>%s</script></body></html>""" % (CSS, toc_html(toc_parts), cover_b64, "\n".join(body), JS)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

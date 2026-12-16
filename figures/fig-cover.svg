@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">AI Agent 原理与实践 — 封面 v0.2</title>
-  <desc id="cover-desc">A4 竖版科技风封面：深空导航蓝底、发光 Agent 循环轨道图、金属渐变标题，作者 kimmking · 2026-11-20 · v0.2。</desc>
+  <title id="cover-title">企业级 Harness 工程实践 — 封面 v0.3</title>
+  <desc id="cover-desc">A4 竖版科技风封面：深空导航蓝底、发光 Agent 循环轨道图、金属渐变标题，作者 kimmking · 2026-12-17 · v0.3。</desc>
 
   <defs>
     <!-- 背景与氛围 -->
@@ -193,10 +193,10 @@
           font-size="17" letter-spacing="14" fill="#38BDF8" opacity="0.95">HARNESS ENGINEERING</text>
     <line x1="255" y1="872" x2="645" y2="872" stroke="url(#accentLine)" stroke-width="1.6"/>
 
-    <text x="450" y="946" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,&quot;PingFang SC&quot;,sans-serif"
-          font-size="92" font-weight="800" letter-spacing="2" fill="url(#metal)">AI Agent</text>
-    <text x="450" y="1030" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif"
-          font-size="52" font-weight="700" letter-spacing="18" fill="#F1F5F9">原理与实践</text>
+    <text x="450" y="938" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,&quot;PingFang SC&quot;,sans-serif"
+          font-size="62" font-weight="800" letter-spacing="2" fill="#E6F1FF">企业级 Harness</text>
+    <text x="450" y="1024" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif"
+          font-size="62" font-weight="700" letter-spacing="14" fill="#F1F5F9">工程实践</text>
 
     <text x="450" y="1078" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif"
           font-size="17.5" letter-spacing="2" fill="#94A3B8">从原理、生产、工具到源码解剖与多模态产线</text>
@@ -221,7 +221,7 @@
       </g>
     </g>
     <text x="450" y="1212" font-family="&quot;SF Mono&quot;,Menlo,Consolas,&quot;PingFang SC&quot;,monospace"
-          font-size="14" letter-spacing="3" fill="#64748B">作者 kimmking · 2026-11-20 · v0.2</text>
+          font-size="14" letter-spacing="3" fill="#64748B">作者 kimmking · 2026-12-17 · v0.3</text>
   </g>
 
   <!-- 底部光带 -->

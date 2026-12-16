@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">AI Agent: Principles &amp; Practice — Cover v0.2</title>
-  <desc id="cover-desc">A4 tech-style cover: deep-space navy, glowing agent-loop orbit, metallic gradient title. Author kimmking · 2026-11-20 · v0.2.</desc>
+  <title id="cover-title">Enterprise Harness Engineering in Practice — Cover v0.3</title>
+  <desc id="cover-desc">A4 tech-style cover: deep-space navy, glowing agent-loop orbit, metallic gradient title. Author kimmking · 2026-12-17 · v0.3.</desc>
 
   <defs>
     <!-- 背景与氛围 -->
@@ -193,10 +193,10 @@
           font-size="17" letter-spacing="14" fill="#38BDF8" opacity="0.95">HARNESS ENGINEERING</text>
     <line x1="255" y1="872" x2="645" y2="872" stroke="url(#accentLine)" stroke-width="1.6"/>
 
-    <text x="450" y="946" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,&quot;PingFang SC&quot;,sans-serif"
-          font-size="92" font-weight="800" letter-spacing="2" fill="url(#metal)">AI Agent</text>
-    <text x="450" y="1030" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,sans-serif"
-          font-size="46" font-weight="800" letter-spacing="7" fill="#F1F5F9">PRINCIPLES &amp; PRACTICE</text>
+    <text x="450" y="934" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,&quot;PingFang SC&quot;,sans-serif"
+          font-size="58" font-weight="800" letter-spacing="2" fill="#E6F1FF">Enterprise-Grade Harness</text>
+    <text x="450" y="1018" font-family="-apple-system,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,sans-serif"
+          font-size="46" font-weight="800" letter-spacing="5" fill="#F1F5F9">Engineering in Practice</text>
 
     <text x="450" y="1078" font-family="-apple-system,&quot;Helvetica Neue&quot;,sans-serif"
           font-size="16" letter-spacing="1" fill="#94A3B8">From principles, production, and tooling to source anatomy and multimodal pipelines</text>
@@ -221,7 +221,7 @@
       </g>
     </g>
     <text x="450" y="1212" font-family="&quot;SF Mono&quot;,Menlo,Consolas,monospace"
-          font-size="14" letter-spacing="3" fill="#64748B">Author kimmking · 2026-11-20 · v0.2</text>
+          font-size="14" letter-spacing="3" fill="#64748B">Author kimmking · 2026-12-17 · v0.3</text>
   </g>
 
   <!-- 底部光带 -->

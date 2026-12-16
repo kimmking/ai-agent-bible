@@ -18,7 +18,7 @@ import markdown
 LANGS = {
     "en": {
         "ms": "manuscript-en", "fig": "figures-en",
-        "title": "AI Agent: Principles & Practice",
+        "title": "Enterprise Harness Engineering in Practice",
         "html_out": "build/AI-Agent-Principles-and-Practice.en.html",
         "pdf_out": "build/AI-Agent-Principles-and-Practice.en.pdf",
         "merged_out": "build/AI-Agent-Principles-and-Practice-merged.en.md",
@@ -41,7 +41,7 @@ LANGS = {
     },
     "ja": {
         "ms": "manuscript-ja", "fig": "figures-ja",
-        "title": "AI Agent 原理と実践",
+        "title": "エンタープライズ Harness エンジニアリング実践",
         "html_out": "build/AI-Agent-Principles-and-Practice.ja.html",
         "pdf_out": "build/AI-Agent-Principles-and-Practice.ja.pdf",
         "merged_out": "build/AI-Agent-Principles-and-Practice-merged.ja.md",
@@ -186,7 +186,7 @@ def main_build(cfg):
     css = css.replace('-apple-system,"PingFang SC",sans-serif', cfg["ui_font"])
     doc = """<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="kimmking"><meta name="date" content="2026-11-20"><meta name="version" content="v0.2">
+<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v0.3">
 <title>%(title)s</title><style>%(css)s</style></head><body>
 <div id="progress"></div><button class="print-btn" id="printBtn">Print / Save as PDF</button>
 <nav id="sidebar"><h2>TOC</h2><input id="search" placeholder="Filter chapters…" autocomplete="off">
@@ -194,7 +194,7 @@ def main_build(cfg):
 <section class="cover"><img class="cover-art" alt="%(title)s cover"
  src="data:image/svg+xml;base64,%(cover)s">
 <h1 class="sr-only">%(title)s</h1>
-<p class="sr-only">Author kimmking · 2026-11-20 · v0.2</p></section>
+<p class="sr-only">Author kimmking · 2026-12-17 · v0.3</p></section>
 %(body)s
 </main><script>%(js)s</script></body></html>""" % dict(
         lang=cfg["lang_attr"], title=html.escape(cfg["title"]), css=css, toc=toc_html(toc_parts),
@@ -210,7 +210,14 @@ def main_build(cfg):
 
 
 def add_bookmarks(cfg, pdf_path):
-    text = subprocess.run(["pdftotext", "-layout", pdf_path, "-"], capture_output=True).stdout.decode("utf-8", "ignore")
+    pdftotext = "pdftotext"
+    import shutil as _shutil
+    if not _shutil.which(pdftotext):
+        for _cand in ("/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext"):
+            if os.path.exists(_cand):
+                pdftotext = _cand
+                break
+    text = subprocess.run([pdftotext, "-layout", pdf_path, "-"], capture_output=True).stdout.decode("utf-8", "ignore")
     pages = text.split("\f")
     from pypdf import PdfWriter
     part_names_ns = {re.sub(r"\s+", "", name).replace(" ", "") for name, _ in cfg["parts"]}
@@ -263,9 +270,10 @@ def main():
     out_html = main_build(cfg)
     if args.pdf:
         pdf_path = os.path.join(ROOT, cfg["pdf_out"])
-        subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless",
-                        "--disable-gpu", "--no-pdf-header-footer",
-                        "--print-to-pdf=" + pdf_path, out_html], check=True, capture_output=True)
+        subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new",
+                        "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+                        "--no-pdf-header-footer",
+                        "--print-to-pdf=" + pdf_path, "file://" + out_html], check=True, capture_output=True)
         print("PDF →", pdf_path)
         add_bookmarks(cfg, pdf_path)
 
