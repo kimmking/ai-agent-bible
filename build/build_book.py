@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """build_book.py — 全书校验与统计
 用法：python3 build/build_book.py            # 校验 + 统计，输出 build/BOOK-STATS.md
-      python3 build/build_book.py --merge    # 额外生成 build/AI-Agent-原理与实践-合并版.md
+      python3 build/build_book.py --merge    # 额外生成 build/output/企业级Harness工程实践-v1-合并版.md
 """
 import os, re, sys, glob
 
@@ -88,7 +88,7 @@ def main(merge=False):
                 # 合并版位于 build/ 下，图统一引用 ../figures/
                 t = re.sub(r"\]\((\.\/|\.\./)*(figures/fig-[\w\-\.]+\.svg)\)", r"](../\2)", t)
                 parts.append(t)
-        mo = os.path.join(ROOT, "build", "output", "AI-Agent-原理与实践-合并版.md")
+        mo = os.path.join(ROOT, "build", "output", "企业级Harness工程实践-v1-合并版.md")
         open(mo, "w", encoding="utf-8").write(cover + "".join(parts))
         print(f"合并版 → {mo}")
 

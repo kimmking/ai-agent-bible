@@ -6,7 +6,7 @@ import os, re, subprocess
 from pypdf import PdfReader, PdfWriter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PDF = os.path.join(ROOT, "build", "output", "AI-Agent-原理与实践.pdf")
+PDF = os.path.join(ROOT, "build", "output", "企业级Harness工程实践-v1.pdf")
 TMP = PDF + ".tmp"
 
 text = subprocess.run(["pdftotext", "-layout", PDF, "-"], capture_output=True).stdout.decode("utf-8", "ignore")

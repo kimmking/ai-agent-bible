@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """gen_html.py — 全书 Markdown → 单文件 HTML（图内嵌 base64）
-输出：build/AI-Agent-原理与实践.html
+输出：build/output/企业级Harness工程实践-v1.html
 用法：python3 build/gen_html.py
 """
 import os, re, html, base64, glob
@@ -8,7 +8,7 @@ import os, re, html, base64, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS = os.path.join(ROOT, "manuscript")
 FIG = os.path.join(ROOT, "figures")
-OUT = os.path.join(ROOT, "build", "output", "AI-Agent-原理与实践.html")
+OUT = os.path.join(ROOT, "build", "output", "企业级Harness工程实践-v1.html")
 
 ORDER = [
     ("前言", [os.path.join(ROOT, "manuscript", "00-前言.md")]),

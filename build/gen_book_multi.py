@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """gen_book_multi.py — 多语言全书构建（EN / JA）
 输出：
-  build/AI-Agent-Principles-and-Practice.en.html / .ja.html   （单文件 HTML，图内嵌 base64）
-  build/AI-Agent-Principles-and-Practice.en.pdf  / .ja.pdf    （Chrome 打印 + 书签）
-  build/AI-Agent-...-{en,ja}-merged.md                        （合并版 + 统计）
+  build/output/Enterprise-Harness-Engineering-in-Practice-v1.html / エンタープライズHarnessエンジニアリング実践-v1.html   （单文件 HTML，图内嵌 base64）
+  build/output/Enterprise-Harness-Engineering-in-Practice-v1.pdf  / エンタープライズHarnessエンジニアリング実践-v1.pdf    （Chrome 打印 + 书签）
+  build/output/{en,ja} merged md                        （合并版 + 统计）
 用法：
   python3 build/gen_book_multi.py --lang en [--pdf]
   python3 build/gen_book_multi.py --lang ja [--pdf]
@@ -19,9 +19,9 @@ LANGS = {
     "en": {
         "ms": "manuscript-en", "fig": "figures-en",
         "title": "Enterprise Harness Engineering in Practice",
-        "html_out": "build/output/AI-Agent-Principles-and-Practice.en.html",
-        "pdf_out": "build/output/AI-Agent-Principles-and-Practice.en.pdf",
-        "merged_out": "build/output/AI-Agent-Principles-and-Practice-merged.en.md",
+        "html_out": "build/output/Enterprise-Harness-Engineering-in-Practice-v1.html",
+        "pdf_out": "build/output/Enterprise-Harness-Engineering-in-Practice-v1.pdf",
+        "merged_out": "build/output/Enterprise-Harness-Engineering-in-Practice-v1-merged.en.md",
         "lang_attr": "en",
         "body_font": 'Georgia,"Times New Roman",serif',
         "ui_font": '-apple-system,"Helvetica Neue",Arial,sans-serif',
@@ -42,9 +42,9 @@ LANGS = {
     "ja": {
         "ms": "manuscript-ja", "fig": "figures-ja",
         "title": "エンタープライズ Harness エンジニアリング実践",
-        "html_out": "build/output/AI-Agent-Principles-and-Practice.ja.html",
-        "pdf_out": "build/output/AI-Agent-Principles-and-Practice.ja.pdf",
-        "merged_out": "build/output/AI-Agent-Principles-and-Practice-merged.ja.md",
+        "html_out": "build/output/エンタープライズHarnessエンジニアリング実践-v1.html",
+        "pdf_out": "build/output/エンタープライズHarnessエンジニアリング実践-v1.pdf",
+        "merged_out": "build/output/エンタープライズHarnessエンジニアリング実践-v1-merged.ja.md",
         "lang_attr": "ja",
         "body_font": '"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif',
         "ui_font": '"Hiragino Sans","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif',

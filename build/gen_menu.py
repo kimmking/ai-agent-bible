@@ -7,10 +7,10 @@ import os, re, html as H, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build")
-SRC = os.path.join(BUILD, "output", "AI-Agent-原理与实践.html")
-PDF = os.path.join(BUILD, "output", "AI-Agent-原理与实践.pdf")
+SRC = os.path.join(BUILD, "output", "企业级Harness工程实践-v1.html")
+PDF = os.path.join(BUILD, "output", "企业级Harness工程实践-v1.pdf")
 OUT = os.path.join(BUILD, "output", "menu.html")
-BOOK = "AI-Agent-原理与实践.html"
+BOOK = "企业级Harness工程实践-v1.html"
 
 # ---- 1. 从 HTML 解析篇 / 章 / 节 ----
 raw = open(SRC, encoding="utf-8").read()
