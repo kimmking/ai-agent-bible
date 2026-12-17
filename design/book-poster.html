@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#04070F; --cyan:#38BDF8; --cyan2:#67E8F9; --violet:#818CF8;
+  --ink:#F1F5F9; --muted:#93A0C0; --dim:#5E6A8C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;background:#04070F;overflow:hidden}
+.poster{position:relative;width:1600px;height:900px;overflow:hidden;color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 520px at 82% -12%, rgba(56,189,248,.20), transparent 60%),
+    radial-gradient(700px 500px at 12% 118%, rgba(129,140,248,.16), transparent 60%),
+    linear-gradient(135deg,#04070F 0%,#0A1226 55%,#060B18 100%);
+}
+.grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(59,130,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.06) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.orbit{position:absolute;right:-120px;top:50%;width:620px;height:620px;transform:translateY(-50%);
+  border:1px solid rgba(56,189,248,.18);border-radius:50%;
+  box-shadow:0 0 0 70px rgba(56,189,248,.03),0 0 0 140px rgba(129,140,248,.025),inset 0 0 90px rgba(56,189,248,.08)}
+.orbit::before{content:"";position:absolute;inset:90px;border:1px dashed rgba(129,140,248,.22);border-radius:50%}
+.orbit::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;
+  background:var(--cyan2);box-shadow:0 0 28px 10px rgba(56,189,248,.6)}
+.content{position:relative;z-index:2;height:100%;padding:64px 92px 104px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;gap:18px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.22em;font-size:19px;color:var(--cyan)}
+.top .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px 4px rgba(56,189,248,.7)}
+.top .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(56,189,248,.5),transparent);max-width:360px}
+.mid{}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.3em;color:var(--violet);margin-bottom:22px}
+h1{font-size:82px;font-weight:800;letter-spacing:4px;line-height:1.12;
+  background:linear-gradient(180deg,#F8FAFC,#DBEAFE 45%,#93C5FD 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:31px;font-weight:500;letter-spacing:2px;color:#B9C8E4;margin-top:24px}
+h2 em{font-style:normal;color:var(--cyan2)}
+.tagline{margin-top:30px;font-size:24px;color:var(--muted);line-height:1.6;max-width:930px}
+.tagline b{color:#CBD5E1;font-weight:600}
+.stats{display:flex;gap:0;margin-top:38px;width:930px;border-top:1px solid rgba(140,170,255,.18);padding-top:26px}
+.stat{flex:1;border-right:1px solid rgba(140,170,255,.12);padding-left:26px}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:none}
+.stat .n{font-size:44px;font-weight:800;color:var(--cyan2);font-family:ui-monospace,Menlo,monospace}
+.stat .l{font-size:17px;color:var(--dim);letter-spacing:.12em;margin-top:6px}
+.parts{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;width:960px}
+.part{padding:12px 18px;border:1px solid rgba(56,189,248,.28);border-radius:8px;font-size:19px;color:#CBD5E1;
+  background:rgba(56,189,248,.05)}
+.part span{font-family:ui-monospace,Menlo,monospace;color:var(--cyan);margin-right:8px}
+.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(140,170,255,.16);padding-top:26px}
+.author{font-size:23px;color:#CBD5E1}
+.author b{font-weight:700;color:#fff}
+.meta{font-family:ui-monospace,Menlo,monospace;font-size:17px;color:var(--dim);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="grid"></div>
+  <div class="orbit"></div>
+  <div class="content">
+    <div class="top"><span class="dot"></span>HARNESS ENGINEERING<span class="rule"></span><span>VOL. I — III</span></div>
+    <div class="mid">
+      <div class="kicker">ENTERPRISE AGENT · 工程实战</div>
+      <h1>企业级 Harness 工程实践</h1>
+      <h2>从原理、生产、工具到<em>源码解剖</em>与<em>多模态产线</em></h2>
+      <div class="tagline">把 Agent 当系统来设计——<b>模型是不确定的，流程必须是确定的。</b>六篇递进，从解剖学出发，一路走到敢上生产、工具选型、内核剖析与视觉产线。</div>
+      <div class="stats">
+        <div class="stat"><div class="n">6</div><div class="l">篇 · PART</div></div>
+        <div class="stat"><div class="n">39</div><div class="l">章 · CHAPTER</div></div>
+        <div class="stat"><div class="n">27.9万</div><div class="l">字 · 汉字</div></div>
+        <div class="stat"><div class="n">60</div><div class="l">图 · SVG</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">语 · 中/英/日</div></div>
+      </div>
+      <div class="parts">
+        <div class="part"><span>01</span>原理篇</div>
+        <div class="part"><span>02</span>生产篇</div>
+        <div class="part"><span>03</span>业务落地</div>
+        <div class="part"><span>04</span>生态与工具</div>
+        <div class="part"><span>05</span>源码解剖</div>
+        <div class="part"><span>06</span>多模态</div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="author">作者 <b>kimmking</b> · 从 92 讲课件重组而成</div>
+      <div class="meta">AI-AGENT-BIBLE · v1 · 2026-12-17</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

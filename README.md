@@ -1,24 +1,77 @@
-# 企业级 Harness 工程实践（ai-agent-bible）
+<div align="center">
 
-把 agent-series 五个系列（Part 1–5，共 92 讲）重组成一本体系化的书。（主标题：企业级 Harness 工程实践；副标题：从原理、生产、工具到源码解剖与多模态产线）
+# 企业级 Harness 工程实践
 
-## 状态
+**从原理、生产、工具到源码解剖与多模态产线**
 
-- [x] `design/00-全书结构设计.md` —— 整书结构设计（v1.0）
-- [x] 正文生成（6 篇 39 章 + 前言 + 附录 A–D，约 27.4 万汉字 / 59 张正文 SVG，校验通过）
-- [x] 2026-11-20 复审与修订：`design/03-复审报告与工具更新-2026-11-20.md`（旧评审 P0 存量核验 + 60+ 新发现清单 + 工具时效性联网核实与 13 个文件的修订：MCP 2026-07-28 规范、OpenCode v2.3.2 / anomalyco、goose→aaif-goose、DSH 开源 MIT、AutoGen 归档、SDXL 许可纠错、HunyuanVideo 地域限制、LTX-2.5 等）
-- [x] 2026-11-21 修订轮执行（三轮路线图第 1+2 轮全部落地、第 3 轮核心项完成：36 章工具闭环 generate_risk_card + 六篇风险卡主线、18/19/21 FinBot 差异化、规范 v1.1、长段拆分；，详见 `design/03` 末尾「执行记录」）：57 处图路径修复（真实路径校验 0 坏点）、51 个代码块补语言标注、**附录 D FinBot 基线表（F1–F18，全书数字唯一真源）**、91 项内容修复（第 1 篇 29 / 第 2+3 篇 23 / 第 4 篇 16 / 第 5 篇 11 / 第 6 篇 12）、「抽卡率→可用率」术语统一、附录 A 反查表 / B 许可列 32 行 / C 术语补齐与八决策点修正；EN/JA 全量同步 + 附录重译
-- 封面 v0.3：`figures/fig-cover.svg`（深空科技风 · 主标题「企业级 Harness 工程实践」· 作者 kimmking · 2026-12-17；旧版备份 `fig-cover-v0.1.svg.bak`）
-- **中文版**：HTML `build/AI-Agent-原理与实践.html` · PDF `build/AI-Agent-原理与实践.pdf`（516 页 / 53 书签）· 目录 `build/menu.html` / `menu.pdf`（17 页 / 8 书签）· 合并版 + 统计 `build/BOOK-STATS.md`
-- **英文版**：`manuscript-en/`（44 文件）+ `figures-en/`（60 SVG）→ `build/AI-Agent-Principles-and-Practice.en.html` · `.en.pdf`（648 页 / 8+51 书签）· 合并版 `-merged.en.md`（`python3 build/gen_book_multi.py --lang en [--pdf]` 可重建）
-- **日文版**：`manuscript-ja/`（44 文件）+ `figures-ja/`（60 SVG）→ `build/AI-Agent-Principles-and-Practice.ja.html` · `.ja.pdf`（631 页 / 7+48 书签）· 合并版 `-merged.ja.md`（`python3 build/gen_book_multi.py --lang ja [--pdf]` 可重建）
-- 翻译术语表：`build/translation-glossary-en.md` / `-ja.md`
-- **全书内容结构图**：完整版 `build/map.html`（每章一张 h2/h3 结构图 + 全书总图 + 三条阅读路线）· 概括版 `build/map-brief.html`（一屏六篇 · 每章一句核心结论）· 生成器 `build/gen_map.py`（标题结构自动提取，重跑 `python3 build/gen_map.py`）
+作者 [kimmking](https://github.com/kimmking) · v1 · 2026-12-17
+
+![企业级 Harness 工程实践 海报](design/book-poster.png)
+
+[在线阅读](https://kimmking.cn/ai-agent-bible/) · [PDF 下载](https://kimmking.cn/ai-agent-bible/) · [全书结构图](https://kimmking.cn/ai-agent-bible/map.html)
+
+</div>
+
+---
+
+## 这本书讲什么
+
+大模型能力以季度为单位跃升，但一线团队的交付质量并没有同步提升。原因不在模型，而在**围绕模型的工程系统**还太即兴、太口头、没有护栏。
+
+本书的核心主张只有一句：**把 Agent 当系统来设计，而不是把模型当工具来使唤。** 展开成三条可操作的判断：
+
+- **模型是引擎，Agent 是整车**——多数项目失败在刹车、传动与油路，而非引擎功率。
+- **凡是能写成规格、配置、测试的，都不要留在提示词里**——留在提示词里会漂移，写进版本库才会被评审与回归。
+- **不确定的是模型，确定的必须是流程**——这是贯穿全书六篇的唯一判据。
+
+全书以一条主线贯穿：**Agent = 套在模型外的循环 + 一份接口契约**。从 Agent 的解剖学出发，一路走到敢上生产、工具选型、内核剖析，再到多模态产线，形成"会造 → 敢上生产 → 装什么 → 为什么长这样 → 另一半（多模态）"的完整工程闭环。金融风控助手 **FinBot** 作为贯穿案例，在每章末尾给出「实战」小节。
+
+## 数字一览
+
+| 指标 | 数量 | 说明 |
+|---|---:|---|
+| 篇 / 章 | **6 篇 · 39 章** | 另含前言与附录 A–D，共 44 篇文档 |
+| 正文体量 | **约 27.9 万字** | 成稿统计 279,203 汉字 |
+| 配图 | **60 张 SVG** | 三语各一套，正文内嵌 |
+| 阅读路线 | **3 条** | 管理者 / 产研通读 / 部门岗 |
+| 语言版本 | **3 种** | 中文、英文、日文 |
+| PDF 页数 | **516 / 648 / 632** | 中 / 英 / 日 |
+
+## 内容要点
+
+| 篇 | 主题 | 章 | 要点 |
+|---|---|---|---|
+| 第一篇 | **原理篇 · Agent 的解剖学** | Ch1–10 | 规格驱动与文档工程、循环工程与提示词、上下文 / 记忆 / 工具 / 多体四大支柱、图编排、护栏与评测闭环 |
+| 第二篇 | **生产篇 · 敢上生产** | Ch11–17 | 可观测、成本、流式、线上评测、安全合规、HITL、模型路由与推理、MCP 与向量库 |
+| 第三篇 | **业务落地篇 · 一套底座四个部门** | Ch18–21 | 市场 / 运营 / 风控 / 数据分析的落地范式，FinBot 差异化实践 |
+| 第四篇 | **生态与工具篇 · 五层坐标系** | Ch22–28 | 25 个工具的小节卡片，运行时内核与选型矩阵，"市面上有什么、怎么选" |
+| 第五篇 | **源码解剖篇 · 五台 harness** | Ch29–34 | 八决策点坐标系、五台 harness 纵深、横切三刀、最小内核、OpenCode 案例 |
+| 第六篇 | **多模态篇 · 从噪声到产线** | Ch35–39 | 扩散模型原理、采样引导、架构演化、ComfyUI、落地六讲与选型合规 |
+
+附录 A–D 分别是全书映射总表、工具速查卡、术语表和快照基线（含 FinBot 基线表 F1–F18，为全书数字的唯一真源）。
+
+## 三条阅读路线
+
+- **管理者**：Ch1 → Ch24 → Ch33，建立判断框架（约 1 小时）。
+- **产研骨干**：Ch1–10 → Ch11–17 → Ch22–34，通读原理、生产与内核。
+- **部门岗**：第三篇（Ch18–21）+ 第二篇选读，直接看自己部门的落地范式。
+
+## 版本与构建
+
+三种语言均提供单文件 HTML（配图 base64 内嵌）与 A4 PDF：
+
+| 语言 | 书稿源 | 构建命令 |
+|---|---|---|
+| 中文 | `manuscript/` · `figures/` | `python3 build/gen_html.py --pdf` |
+| 英文 | `manuscript-en/` · `figures-en/` | `python3 build/gen_book_multi.py --lang en --pdf` |
+| 日文 | `manuscript-ja/` · `figures-ja/` | `python3 build/gen_book_multi.py --lang ja --pdf` |
+
+构建产物统一输出到 `build/output/`（已加入 `.gitignore`，不入库）。目录页用 `python3 build/gen_menu.py`，结构图用 `python3 build/gen_map.py`；重建后统计见 `build/output/BOOK-STATS.md`，写作期设计基线见 [`design/`](design/)。
 
 ## 材料来源
 
-`/Users/kimmking/git/kkai/agent-series/` —— Part1（11 讲·原理）/ Part2（16 讲·生产与部门）/ Part3（38 讲·工具巡礼）/ Part4（14 讲·源码解剖）/ Part5（13 讲·扩散与 ComfyUI）。
+由 `agent-series` 五个系列（Part 1–5，共 92 讲）重组而成——**内容重组而非搬运**：幻灯片的短句展开为叙事段落，代码与配置证据保留并加解说。原课件的证据分级（A 直接证据 / B 行为观察 / C 二手分析）与"数字带快照日期"约定全书沿用。
 
-## 目录
+---
 
-见 `design/00-全书结构设计.md`（六篇 39 章 + 附录 A–D）。
+> 本站与 GitHub 仓库由 kimmking 维护，欢迎 issue 交流与指正。
