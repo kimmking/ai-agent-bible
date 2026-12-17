@@ -224,9 +224,9 @@ def build_html():
 
     doc = ("<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-           "<title>AI Agent 原理与实践 · 全书内容结构图</title><style>%s</style></head><body><main>"
+           "<title>企业级 Harness 工程实践 · 全书内容结构图</title><style>%s</style></head><body><main>"
            "<div class='hero'><div class='kick'>HARNESS ENGINEERING · BOOK MAP</div>"
-           "<h1>AI Agent 原理与实践</h1><div class='sub'>全书内容结构图 —— 由 manuscript 标题结构自动生成（build/gen_map.py）</div>"
+           "<h1>企业级 Harness 工程实践</h1><div class='sub'>全书内容结构图 —— 由 manuscript 标题结构自动生成（build/gen_map.py）</div>"
            "<div class='line'></div>"
            "<div class='meta'><span>六篇 · 39 章 + 前言 + 附录 A–D</span><span>约 27.9 万字</span>"
            "<span>59 幅图解</span><span>%d 个小节</span></div></div>"
@@ -239,7 +239,7 @@ def build_html():
            "</main></body></html>") % (
         CSS, total_h3, "".join(bands), finbot, routes, layers,
         nav, "".join(part_sections))
-    out = os.path.join(ROOT, "build", "map.html")
+    out = os.path.join(ROOT, "build", "output", "map.html")
     open(out, "w", encoding="utf-8").write(doc)
     print("map →", out, "%.1f KB" % (os.path.getsize(out) / 1024))
 
@@ -267,9 +267,9 @@ def build_brief():
 
     doc = ("<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-           "<title>AI Agent 原理与实践 · 概括版结构图</title><style>%s</style></head><body class='brief'><main>"
+           "<title>企业级 Harness 工程实践 · 概括版结构图</title><style>%s</style></head><body class='brief'><main>"
            "<div class='hero' style='padding:40px 0 12px'><div class='kick'>BOOK MAP · BRIEF</div>"
-           "<h1 style='font-size:34px'>AI Agent 原理与实践 —— 一屏概括</h1>"
+           "<h1 style='font-size:34px'>企业级 Harness 工程实践 —— 一屏概括</h1>"
            "<div class='sub'>六篇 39 章 · 每章一句核心结论 · 金框为决策链站点</div><div class='line'></div></div>"
            "<div class='motto' style='font-size:16px'>模型是<b>不确定</b>的，<b>流程</b>必须是<b>确定</b>的</div>"
            "<div style='height:18px'></div><div class='bgrid'>%s</div>"
@@ -278,7 +278,7 @@ def build_brief():
            "<span><b>FinBot 卡片全程</b>：36 生成 → 37 资产 → 38 门禁 → 39 归档</span></div>"
            "<p class='secd' style='margin-top:26px'>完整版（每章一张内容结构图）见 build/map.html · 生成于 build/gen_map.py</p>"
            "</main></body></html>") % (CSS, "".join(cols), ROUTE_DEV, ROUTE_BIZ)
-    out = os.path.join(ROOT, "build", "map-brief.html")
+    out = os.path.join(ROOT, "build", "output", "map-brief.html")
     open(out, "w", encoding="utf-8").write(doc)
     print("brief →", out, "%.1f KB" % (os.path.getsize(out) / 1024))
 

@@ -60,22 +60,22 @@ def main(merge=False):
         lines.append(f"- {b}{tag}")
     orphan = referenced - {os.path.basename(s) for s in svgs}
     if orphan: problems.append(f"正文引用但缺失的图：{sorted(orphan)}")
-    out = os.path.join(ROOT, "build", "BOOK-STATS.md")
+    out = os.path.join(ROOT, "build", "output", "BOOK-STATS.md")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(problems) if problems else "校验通过：无问题")
     print(f"\n章节 {len(all_files)} 个，总汉字 {total:,}，SVG {len(svgs)} 张 → {out}")
 
     if merge:
-        cover = """# AI Agent 原理与实践
+        cover = """# 企业级 Harness 工程实践
 
 ![封面](../figures/fig-cover.svg)
 
 | 项目 | 内容 |
 |---|---|
 | 作者 | kimmking |
-| 日期 | 2026-11-16 |
-| 版本 | v0.1 |
+| 日期 | 2026-12-17 |
+| 版本 | v1 |
 | 规模 | 39 章 · 六篇 · 273,564 汉字 · 59 张 SVG 图 |
 
 ---
@@ -88,7 +88,7 @@ def main(merge=False):
                 # 合并版位于 build/ 下，图统一引用 ../figures/
                 t = re.sub(r"\]\((\.\/|\.\./)*(figures/fig-[\w\-\.]+\.svg)\)", r"](../\2)", t)
                 parts.append(t)
-        mo = os.path.join(ROOT, "build", "AI-Agent-原理与实践-合并版.md")
+        mo = os.path.join(ROOT, "build", "output", "AI-Agent-原理与实践-合并版.md")
         open(mo, "w", encoding="utf-8").write(cover + "".join(parts))
         print(f"合并版 → {mo}")
 

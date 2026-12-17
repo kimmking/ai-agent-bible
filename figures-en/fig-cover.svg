@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">Enterprise Harness Engineering in Practice — Cover v0.3</title>
-  <desc id="cover-desc">A4 tech-style cover: deep-space navy, glowing agent-loop orbit, metallic gradient title. Author kimmking · 2026-12-17 · v0.3.</desc>
+  <title id="cover-title">Enterprise Harness Engineering in Practice — Cover v1</title>
+  <desc id="cover-desc">A4 tech-style cover: deep-space navy, glowing agent-loop orbit, metallic gradient title. Author kimmking · 2026-12-17 · v1.</desc>
 
   <defs>
     <!-- 背景与氛围 -->
@@ -221,7 +221,7 @@
       </g>
     </g>
     <text x="450" y="1212" font-family="&quot;SF Mono&quot;,Menlo,Consolas,monospace"
-          font-size="14" letter-spacing="3" fill="#64748B">Author kimmking · 2026-12-17 · v0.3</text>
+          font-size="14" letter-spacing="3" fill="#64748B">Author kimmking · 2026-12-17 · v1</text>
   </g>
 
   <!-- 底部光带 -->

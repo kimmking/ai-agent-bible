@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">エンタープライズ Harness エンジニアリング実践 — 表紙 v0.3</title>
-  <desc id="cover-desc">A4 テック風表紙：ディープスペースネイビー、光るエージェントループ軌道、メタリックグラデーションタイトル。著者 kimmking · 2026-12-17 · v0.3。</desc>
+  <title id="cover-title">エンタープライズ Harness エンジニアリング実践 — 表紙 v1</title>
+  <desc id="cover-desc">A4 テック風表紙：ディープスペースネイビー、光るエージェントループ軌道、メタリックグラデーションタイトル。著者 kimmking · 2026-12-17 · v1。</desc>
 
   <defs>
     <!-- 背景与氛围 -->
@@ -221,7 +221,7 @@
       </g>
     </g>
     <text x="450" y="1212" font-family="&quot;SF Mono&quot;,Menlo,Consolas,&quot;PingFang SC&quot;,monospace"
-          font-size="14" letter-spacing="3" fill="#64748B">著者 kimmking · 2026-12-17 · v0.3</text>
+          font-size="14" letter-spacing="3" fill="#64748B">著者 kimmking · 2026-12-17 · v1</text>
   </g>
 
   <!-- 底部光带 -->

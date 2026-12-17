@@ -8,7 +8,7 @@ import os, re, html, base64, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS = os.path.join(ROOT, "manuscript")
 FIG = os.path.join(ROOT, "figures")
-OUT = os.path.join(ROOT, "build", "AI-Agent-原理与实践.html")
+OUT = os.path.join(ROOT, "build", "output", "AI-Agent-原理与实践.html")
 
 ORDER = [
     ("前言", [os.path.join(ROOT, "manuscript", "00-前言.md")]),
@@ -256,15 +256,15 @@ def main():
         open(os.path.join(FIG, "fig-cover.svg"), "rb").read()).decode("ascii")
     doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v0.3">
+<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v1">
 <title>企业级 Harness 工程实践</title><style>%s</style></head><body>
 <div id="progress"></div><button class="print-btn" id="printBtn">打印 / 存为 PDF</button>
 <nav id="sidebar"><h2>目录</h2><input id="search" placeholder="搜索章节…" autocomplete="off">
 %s</nav><main>
-<section class="cover"><img class="cover-art" alt="企业级 Harness 工程实践封面：作者 kimmking，2026-12-17，v0.3"
+<section class="cover"><img class="cover-art" alt="企业级 Harness 工程实践封面：作者 kimmking，2026-12-17，v1"
  src="data:image/svg+xml;base64,%s">
 <h1 class="sr-only">企业级 Harness 工程实践</h1>
-<p class="sr-only">作者 kimmking · 2026-12-17 · v0.3 · 39 章 · 273,564 汉字 · 59 张图</p></section>
+<p class="sr-only">作者 kimmking · 2026-12-17 · v1 · 39 章 · 273,564 汉字 · 59 张图</p></section>
 %s
 </main><script>%s</script></body></html>""" % (CSS, toc_html(toc_parts), cover_b64, "\n".join(body), JS)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

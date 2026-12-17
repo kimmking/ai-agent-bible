@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1273" width="900" height="1273" role="img" aria-labelledby="cover-title cover-desc">
-  <title id="cover-title">企业级 Harness 工程实践 — 封面 v0.3</title>
-  <desc id="cover-desc">A4 竖版科技风封面：深空导航蓝底、发光 Agent 循环轨道图、金属渐变标题，作者 kimmking · 2026-12-17 · v0.3。</desc>
+  <title id="cover-title">企业级 Harness 工程实践 — 封面 v1</title>
+  <desc id="cover-desc">A4 竖版科技风封面：深空导航蓝底、发光 Agent 循环轨道图、金属渐变标题，作者 kimmking · 2026-12-17 · v1。</desc>
 
   <defs>
     <!-- 背景与氛围 -->
@@ -221,7 +221,7 @@
       </g>
     </g>
     <text x="450" y="1212" font-family="&quot;SF Mono&quot;,Menlo,Consolas,&quot;PingFang SC&quot;,monospace"
-          font-size="14" letter-spacing="3" fill="#64748B">作者 kimmking · 2026-12-17 · v0.3</text>
+          font-size="14" letter-spacing="3" fill="#64748B">作者 kimmking · 2026-12-17 · v1</text>
   </g>
 
   <!-- 底部光带 -->

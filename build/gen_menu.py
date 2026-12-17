@@ -7,9 +7,9 @@ import os, re, html as H, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build")
-SRC = os.path.join(BUILD, "AI-Agent-原理与实践.html")
-PDF = os.path.join(BUILD, "AI-Agent-原理与实践.pdf")
-OUT = os.path.join(BUILD, "menu.html")
+SRC = os.path.join(BUILD, "output", "AI-Agent-原理与实践.html")
+PDF = os.path.join(BUILD, "output", "AI-Agent-原理与实践.pdf")
+OUT = os.path.join(BUILD, "output", "menu.html")
 BOOK = "AI-Agent-原理与实践.html"
 
 # ---- 1. 从 HTML 解析篇 / 章 / 节 ----
@@ -144,9 +144,9 @@ document.getElementById('printBtn').addEventListener('click',()=>window.print())
 """
 
 rows = []
-rows.append('<div class="masthead"><div class="bar"></div><h1>AI Agent 原理与实践 · 目录</h1>'
-            '<div class="meta">作者 <b>kimmking</b>　·　2026-11-16　·　<b>v0.1</b>　·　'
-            '39 章 / 六篇 / 750 个小节　·　页码对应《AI Agent 原理与实践》PDF（501 页）</div></div>')
+rows.append('<div class="masthead"><div class="bar"></div><h1>企业级 Harness 工程实践 · 目录</h1>'
+            '<div class="meta">作者 <b>kimmking</b>　·　2026-12-17　·　<b>v1</b>　·　'
+            '39 章 / 六篇 / 750 个小节　·　页码对应《企业级 Harness 工程实践》PDF（501 页）</div></div>')
 rows.append('<div class="wrap"><div class="tools"><input id="q" placeholder="搜索章节或小节…"><button id="printBtn">打印 / 存为 PDF</button></div>')
 n_ch = n_sec = 0
 for p in parts:
@@ -166,14 +166,14 @@ rows.append('<div class="foot">目录由 build/gen_menu.py 从全书 HTML 自动
 
 doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-       '<meta name="author" content="kimmking"><meta name="date" content="2026-11-16"><meta name="version" content="v0.1">'
-       '<title>AI Agent 原理与实践 · 目录</title><style>%s</style></head><body>%s<script>%s</script></body></html>'
+       '<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v1">'
+       '<title>企业级 Harness 工程实践 · 目录</title><style>%s</style></head><body>%s<script>%s</script></body></html>'
        % (CSS, "\n".join(rows), JS))
 open(OUT, "w", encoding="utf-8").write(doc)
 print("目录 HTML →", OUT, "%.0f KB" % (os.path.getsize(OUT) / 1024), "篇", len(parts), "章", n_ch, "节", n_sec)
 
 # 若 menu.pdf 已由 Chrome 打印生成，则补上篇级书签（可重复运行）
-MPDF = os.path.join(BUILD, "menu.pdf")
+MPDF = os.path.join(BUILD, "output", "menu.pdf")
 if os.path.exists(MPDF):
     from pypdf import PdfReader, PdfWriter
     marks = [(re.sub(r"<[^>]+>", "", t), int(p) - 1) for t, p in

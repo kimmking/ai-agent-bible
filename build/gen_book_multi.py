@@ -19,9 +19,9 @@ LANGS = {
     "en": {
         "ms": "manuscript-en", "fig": "figures-en",
         "title": "Enterprise Harness Engineering in Practice",
-        "html_out": "build/AI-Agent-Principles-and-Practice.en.html",
-        "pdf_out": "build/AI-Agent-Principles-and-Practice.en.pdf",
-        "merged_out": "build/AI-Agent-Principles-and-Practice-merged.en.md",
+        "html_out": "build/output/AI-Agent-Principles-and-Practice.en.html",
+        "pdf_out": "build/output/AI-Agent-Principles-and-Practice.en.pdf",
+        "merged_out": "build/output/AI-Agent-Principles-and-Practice-merged.en.md",
         "lang_attr": "en",
         "body_font": 'Georgia,"Times New Roman",serif',
         "ui_font": '-apple-system,"Helvetica Neue",Arial,sans-serif',
@@ -42,9 +42,9 @@ LANGS = {
     "ja": {
         "ms": "manuscript-ja", "fig": "figures-ja",
         "title": "エンタープライズ Harness エンジニアリング実践",
-        "html_out": "build/AI-Agent-Principles-and-Practice.ja.html",
-        "pdf_out": "build/AI-Agent-Principles-and-Practice.ja.pdf",
-        "merged_out": "build/AI-Agent-Principles-and-Practice-merged.ja.md",
+        "html_out": "build/output/AI-Agent-Principles-and-Practice.ja.html",
+        "pdf_out": "build/output/AI-Agent-Principles-and-Practice.ja.pdf",
+        "merged_out": "build/output/AI-Agent-Principles-and-Practice-merged.ja.md",
         "lang_attr": "ja",
         "body_font": '"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif',
         "ui_font": '"Hiragino Sans","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif',
@@ -186,7 +186,7 @@ def main_build(cfg):
     css = css.replace('-apple-system,"PingFang SC",sans-serif', cfg["ui_font"])
     doc = """<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v0.3">
+<meta name="author" content="kimmking"><meta name="date" content="2026-12-17"><meta name="version" content="v1">
 <title>%(title)s</title><style>%(css)s</style></head><body>
 <div id="progress"></div><button class="print-btn" id="printBtn">Print / Save as PDF</button>
 <nav id="sidebar"><h2>TOC</h2><input id="search" placeholder="Filter chapters…" autocomplete="off">
@@ -194,7 +194,7 @@ def main_build(cfg):
 <section class="cover"><img class="cover-art" alt="%(title)s cover"
  src="data:image/svg+xml;base64,%(cover)s">
 <h1 class="sr-only">%(title)s</h1>
-<p class="sr-only">Author kimmking · 2026-12-17 · v0.3</p></section>
+<p class="sr-only">Author kimmking · 2026-12-17 · v1</p></section>
 %(body)s
 </main><script>%(js)s</script></body></html>""" % dict(
         lang=cfg["lang_attr"], title=html.escape(cfg["title"]), css=css, toc=toc_html(toc_parts),
